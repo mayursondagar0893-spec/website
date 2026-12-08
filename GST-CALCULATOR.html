@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GST Calculator – Taxation Updates</title>
+<script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<meta name="description" content="Free GST Calculator — add or remove GST, CGST/SGST/UTGST/IGST split, s.170 rounding, rate comparison and amount in words. By taxationupdates.com"/>
+<meta property="og:title"       content="GST Calculator – Taxation Updates"/>
+<meta property="og:description" content="Add or remove GST in one click, with CGST/SGST/UTGST/IGST split, s.170 rounding and a rate-wise comparison."/>
+<meta property="og:type"        content="website"/>
+<meta property="og:url"         content="https://taxationupdates.com/GST-CALCULATOR.html"/>
+<meta property="og:image"       content="https://taxationupdates.com/og-cover.png"/>
+<meta name="twitter:card"        content="summary_large_image"/>
+<meta name="twitter:site"        content="@TaxationUpdates"/>
+<meta name="twitter:title"       content="GST Calculator – Taxation Updates"/>
+<meta name="twitter:description" content="Add or remove GST in one click, with CGST/SGST/UTGST/IGST split, s.170 rounding and a rate-wise comparison."/>
+<meta name="twitter:image"       content="https://taxationupdates.com/og-cover.png"/>
+<link rel="canonical"            href="https://taxationupdates.com/GST-CALCULATOR.html"/>
+<link rel="stylesheet" href="/brand-icons.css"/>
+<link rel="manifest" href="/manifest.json"/>
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png"/>
+<link rel="icon" type="image/svg+xml" href="/icons/logo.svg"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png"/>
+<meta name="theme-color" content="#adb11f"/>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YC101DVMH7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YC101DVMH7');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "GST Calculator",
+  "url": "https://taxationupdates.com/GST-CALCULATOR.html",
+  "description": "Add or remove GST with CGST/SGST/UTGST/IGST split, s.170 rounding and a rate-wise comparison.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+  "author": { "@type": "Person", "@id": "https://taxationupdates.com/#person", "name": "CA Mayur J Sondagar" }
+}
+</script>
+<script type="application/ld+json" id="faq-schema">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I add GST to a price?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Multiply the taxable value by the GST rate. GST = Taxable value × Rate ÷ 100, and Invoice value = Taxable value + GST. Example: on a taxable value of ₹10,000 at 18%, GST is ₹1,800 and the invoice value is ₹11,800. The taxable value is generally the transaction value under section 15 of the CGST Act, 2017." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I remove GST from a GST-inclusive price?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Use the reverse formula: GST = Inclusive price × Rate ÷ (100 + Rate), and Taxable value = Inclusive price × 100 ÷ (100 + Rate). Example: for ₹11,800 inclusive of 18% GST, GST is ₹1,800 and the taxable value is ₹10,000. Deducting 18% of ₹11,800 directly (₹2,124) is a common mistake." }
+    },
+    {
+      "@type": "Question",
+      "name": "When is CGST + SGST charged and when is IGST charged?",
+      "acceptedAnswer": { "@type": "Answer", "text": "If the location of the supplier and the place of supply are in the same State, the supply is intra-State and CGST + SGST apply in equal halves (in a Union territory without legislature, CGST + UTGST). If they are in different States or Union territories, the supply is inter-State and IGST applies at the full rate. Imports and supplies to or by an SEZ unit or developer are treated as inter-State supplies. See sections 7 and 8 of the IGST Act, 2017." }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the main GST rates from 22 September 2025?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Following the 56th GST Council meeting, the main slabs from 22 September 2025 are 5% (merit rate) and 18% (standard rate), with a special 40% rate for select luxury and sin goods. Nil rate, 3% (gold and silver) and 0.25% (rough precious stones) continue. The earlier 12% and 28% slabs were largely merged. The rate for a specific item depends on its HSN or SAC classification in the CBIC rate notifications, so always check the notification for your item." }
+    },
+    {
+      "@type": "Question",
+      "name": "How is GST rounded off?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Section 170 of the CGST Act, 2017 provides that tax, interest, penalty and other amounts payable are rounded off to the nearest rupee: 50 paise or more is rounded up to one rupee, and less than 50 paise is ignored. Turn on the rounding option in this calculator to apply this to each tax head separately." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is GST charged on the amount before or after discount?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A discount given before or at the time of supply and recorded in the invoice is excluded from the value of supply under section 15(3)(a) of the CGST Act, so GST is charged on the discounted price. A discount given after supply is excluded only if the conditions of section 15(3)(b) are met. Enter the price after an invoice-level discount in this calculator." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this calculator for reverse charge supplies?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Under reverse charge (section 9(3) or 9(4) of the CGST Act, and section 5(3) or 5(4) of the IGST Act) the tax is computed in the same way, but it is paid by the recipient and not collected by the supplier on the invoice." }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --primary:#ADB11F;
+  --olive:#73760f;
+  --olive-ink:#1f2006;
+  --olive-bg:#f6f6ec;
+  --olive-bdr:#d8da8a;
+  --bg:#f7f7f2;
+  --surface:#ffffff;
+  --surface2:#f3f3e8;
+  --border:#dfe0cc;
+  --text:#1c1c10;
+  --text2:#535436;
+  --accent:#73760f;
+  --bar-bg:#202010;
+  --bar-mut:#9fa070;
+  --bar-acc:#b6ba22;
+  --good:#2f6f2f;
+  --sh-sm:0 1px 3px rgba(0,0,0,.07);
+  --sh-md:0 6px 22px rgba(0,0,0,.08);
+  --radius:14px;
+  --nav-bg:rgba(32,32,16,.92);
+}
+[data-theme="dark"]{
+  --olive-bg:#1d1e0c;
+  --olive-bdr:#3f4018;
+  --bg:#0f0f08;
+  --surface:#181809;
+  --surface2:#20200e;
+  --border:#303118;
+  --text:#ebecd2;
+  --text2:#a9aa7c;
+  --accent:#c9cd3a;
+  --good:#8fd18f;
+  --sh-sm:0 1px 3px rgba(0,0,0,.3);
+  --sh-md:0 6px 22px rgba(0,0,0,.4);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+
+/* ── top bar ── */
+.hdr{position:sticky;top:0;z-index:300;height:54px;background:var(--nav-bg);backdrop-filter:blur(8px);border-bottom:2px solid var(--olive);display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.hdr-l{display:flex;align-items:center;gap:10px}
+.logo{display:inline-block;border-radius:7px;padding:.2rem .5rem;background:var(--primary);color:#fff;text-decoration:none;font:900 .7rem/1.15 'Playfair Display',serif;text-align:center}
+.logo sup{font-size:.5em}
+.hdr-t{display:flex;flex-direction:column;line-height:1.1}
+.hdr-t b{font-family:'Playfair Display',serif;color:#fff;font-size:1rem}
+.hdr-t span{font-size:.72rem;color:var(--bar-mut);letter-spacing:.5px;text-transform:uppercase}
+.hdr-r{display:flex;gap:6px}
+.tbtn{border-radius:8px;padding:6px 11px;font-size:.8rem;font-weight:600;cursor:pointer;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:rgba(255,255,255,.85);text-decoration:none;white-space:nowrap}
+.tbtn:hover{background:rgba(255,255,255,.14)}
+
+/* ── layout ── */
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 48px}
+.intro h1{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15}
+.intro h1 .hl{background:var(--primary);color:var(--olive-ink);padding:0 .3em;border-radius:6px}
+.intro p{color:var(--text2);margin-top:8px;max-width:680px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.badge{font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--olive-bg);border:1px solid var(--olive-bdr);color:var(--text2)}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;margin-top:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--sh-md);padding:22px}
+.card h2{font-size:1.05rem;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+
+/* ── inputs ── */
+.fld{margin-bottom:18px}
+.lbl{display:block;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text2);margin-bottom:7px}
+.amt-box{display:flex;align-items:center;border:2px solid var(--border);border-radius:12px;background:var(--surface2);padding:0 14px;transition:border-color .15s}
+.amt-box:focus-within{border-color:var(--primary)}
+.amt-box span{font-size:1.4rem;font-weight:700;color:var(--text2)}
+.amt-box input{flex:1;border:0;background:transparent;font-size:1.6rem;font-weight:700;padding:12px 8px;min-width:0;outline:none}
+.hint{font-size:.8rem;color:var(--text2);margin-top:6px;min-height:1.2em}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:4px;gap:4px}
+.seg.three{grid-template-columns:repeat(3,1fr)}
+.seg button{border:0;background:transparent;border-radius:9px;padding:9px 6px;font-size:.86rem;font-weight:600;cursor:pointer;color:var(--text2);line-height:1.25}
+.seg button small{display:block;font-weight:500;font-size:.72rem;opacity:.85}
+.seg button[aria-pressed="true"]{background:var(--primary);color:var(--olive-ink);box-shadow:var(--sh-sm)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1.5px solid var(--border);background:var(--surface);border-radius:10px;padding:8px 13px;font-weight:700;cursor:pointer;font-size:.92rem;min-width:56px}
+.chip:hover{border-color:var(--primary)}
+.chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--olive-ink)}
+.chip.legacy{border-style:dashed;color:var(--text2)}
+.chip.legacy[aria-pressed="true"]{color:var(--olive-ink)}
+.sub{font-size:.75rem;color:var(--text2);margin:10px 0 6px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:10px;background:var(--surface2);padding:0 10px}
+.mini input{width:100%;border:0;background:transparent;padding:9px 4px;font-weight:600;outline:none}
+.mini span{color:var(--text2);font-weight:600}
+.tog{display:flex;align-items:flex-start;gap:10px;font-size:.88rem;cursor:pointer}
+.tog input{width:18px;height:18px;margin-top:2px;accent-color:#73760f}
+
+/* ── result ── */
+.res{position:sticky;top:72px}
+.big{background:linear-gradient(145deg,#c9cd3a 0%,#ADB11F 45%,#999d1a 100%);color:var(--olive-ink);border-radius:12px;padding:18px;margin-bottom:14px}
+.big .k{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.6px;opacity:.8}
+.big .v{font-size:clamp(1.8rem,5vw,2.3rem);font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.big .w{font-size:.82rem;margin-top:4px;font-style:italic}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.brk td{padding:9px 4px;border-bottom:1px dashed var(--border);font-size:.94rem}
+.brk td:last-child{text-align:right;font-weight:700}
+.brk tr.tot td{border-bottom:0;border-top:2px solid var(--text);font-size:1.02rem;padding-top:11px}
+.brk tr.muted td{color:var(--text2);font-weight:500}
+.brk .tag{font-size:.7rem;font-weight:700;background:var(--olive-bg);border:1px solid var(--olive-bdr);border-radius:5px;padding:1px 6px;margin-left:6px;color:var(--text2)}
+.formula{margin-top:14px;background:var(--surface2);border-radius:10px;padding:12px;font-size:.82rem;color:var(--text2);font-family:ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{border:1.5px solid var(--border);background:var(--surface);border-radius:10px;padding:8px 13px;font-weight:600;font-size:.86rem;cursor:pointer;text-decoration:none;color:var(--text);display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--primary)}
+.btn.pri{background:var(--primary);border-color:var(--primary);color:var(--olive-ink)}
+
+/* ── compare ── */
+.cmp{margin-top:20px}
+.cmp table th{font-size:.75rem;text-transform:uppercase;letter-spacing:.5px;color:var(--text2);text-align:right;padding:8px 6px;border-bottom:2px solid var(--border)}
+.cmp table th:first-child,.cmp table td:first-child{text-align:left}
+.cmp table td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--border);font-size:.92rem}
+.cmp tbody tr{cursor:pointer}
+.cmp tbody tr:hover{background:var(--surface2)}
+.cmp tbody tr.on{background:var(--olive-bg);font-weight:700}
+.cmp .note{font-size:.78rem;color:var(--text2);margin-top:8px}
+.scroll{overflow-x:auto}
+
+/* ── faq ── */
+.faq{margin-top:28px}
+.faq h2{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:12px}
+.faq details{background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.faq summary{cursor:pointer;padding:14px 44px 14px 16px;font-weight:700;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:1.3rem;color:var(--accent)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 16px 16px;color:var(--text2)}
+.disc{margin-top:22px;font-size:.8rem;color:var(--text2);border-left:3px solid var(--primary);padding:8px 12px;background:var(--surface)}
+.foot{background:var(--bar-bg);color:var(--bar-mut);text-align:center;font-size:.78rem;padding:14px 10px;line-height:1.7}
+.foot a{color:var(--bar-acc);text-decoration:none;font-weight:600}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1f2006;color:#fff;padding:10px 18px;border-radius:10px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:600}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:560px){.lblx{display:none}.seg.three{grid-template-columns:1fr}.card{padding:16px}.res{position:static}}
+@media print{.hdr,.acts,.cmp,.faq,.foot,.badges,form .fld:not(.keep){display:none!important}.grid{grid-template-columns:1fr}.card{box-shadow:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style id="tu-a11y">
+/* ══ ACCESSIBILITY LAYER (tu-a11y) · skip link · focus ring · WCAG AA contrast ══ */
+:root{--tu-focus:#5b5d0b;--tu-grad:linear-gradient(145deg,#c9cd3a 0%,#ADB11F 45%,#999d1a 100%);}
+:root[data-theme="dark"],body.dark{--tu-focus:#dfe35a;}
+.tu-skip{position:fixed;left:12px;top:-80px;z-index:100000;background:#1f2006;color:#fff!important;padding:10px 18px;border-radius:10px;font:700 15px/1.2 'DM Sans',system-ui,sans-serif;text-decoration:none!important;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:top .15s}
+.tu-skip:focus{top:12px;outline:3px solid #dfe35a;outline-offset:2px}
+.tu-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+:focus-visible:not([data-tu-skip-target]){outline:3px solid var(--tu-focus)!important;outline-offset:2px}
+[data-tu-skip-target]:focus{outline:none}
+/* ══ PAGE TRANSITIONS (tu-motion) · cross-page fade/slide, progressive enhancement ══ */
+@view-transition{navigation:auto}
+@keyframes tu-vt-out{to{opacity:0;transform:translateY(-10px) scale(.985)}}
+@keyframes tu-vt-in{from{opacity:0;transform:translateY(14px)}}
+::view-transition-old(root){animation:tu-vt-out .22s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:tu-vt-in .38s cubic-bezier(.16,1,.3,1) .06s both}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+</head>
+<body>
+<a class="tu-skip" href="#main" onclick="var t=document.getElementById('main');if(t){event.preventDefault();t.focus({preventScroll:true});t.scrollIntoView();}">Skip to main content</a>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="tu-gst-sr" class="tu-sr-only" role="status"></div>
+
+<header class="hdr">
+  <div class="hdr-l">
+    <a href="/" class="logo" aria-label="Back to Home – Taxation Updates">Taxation<sup>®</sup><br/>Updates</a>
+    <div class="hdr-t"><b>GST Calculator</b><span>TaxationUpdates.com</span></div>
+  </div>
+  <div class="hdr-r">
+    <a class="tbtn" href="/" aria-label="Home"><span aria-hidden="true">🏠</span><span class="lblx"> Home</span></a>
+    <a class="tbtn" href="#faq"><span aria-hidden="true">❓</span><span class="lblx"> FAQ</span></a>
+    <button class="tbtn" id="theme-toggle" type="button" aria-label="Toggle dark mode"><span id="themeIc" aria-hidden="true">🌙</span><span class="lblx" id="themeLbl"> Dark</span></button>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1" data-tu-skip-target>
+  <section class="intro">
+    <h1>GST <span class="hl">Calculator</span></h1>
+    <p>Add GST to a price or take it out of a GST-inclusive price. See the CGST, SGST/UTGST or IGST split, round off under section 170, and compare every rate at once.</p>
+    <div class="badges">
+      <span class="badge">Rates effective 22 Sep 2025</span>
+      <span class="badge">CGST · SGST · UTGST · IGST</span>
+      <span class="badge">s.170 rounding</span>
+      <span class="badge">Works offline</span>
+    </div>
+  </section>
+
+  <div class="grid">
+    <form class="card" id="gstForm" onsubmit="return false" aria-label="GST inputs">
+      <h2><span aria-hidden="true">🧮</span> Enter details</h2>
+
+      <div class="fld keep">
+        <label class="lbl" for="amt">Amount</label>
+        <div class="amt-box"><span aria-hidden="true">₹</span><input id="amt" inputmode="decimal" autocomplete="off" placeholder="0" value="10,000" aria-describedby="amtHint"/></div>
+        <div class="hint" id="amtHint"></div>
+      </div>
+
+      <div class="fld">
+        <span class="lbl" id="modeL">Amount is</span>
+        <div class="seg" role="group" aria-labelledby="modeL">
+          <button type="button" data-mode="excl" aria-pressed="true">Excluding GST<small>Add GST</small></button>
+          <button type="button" data-mode="incl" aria-pressed="false">Including GST<small>Remove GST</small></button>
+        </div>
+      </div>
+
+      <div class="fld">
+        <span class="lbl" id="rateL">GST rate</span>
+        <div class="chips" role="group" aria-labelledby="rateL" id="rateChips">
+          <button type="button" class="chip" data-rate="0">0%</button>
+          <button type="button" class="chip" data-rate="0.25">0.25%</button>
+          <button type="button" class="chip" data-rate="3">3%</button>
+          <button type="button" class="chip" data-rate="5">5%</button>
+          <button type="button" class="chip" data-rate="18" aria-pressed="true">18%</button>
+          <button type="button" class="chip" data-rate="40">40%</button>
+        </div>
+        <div class="sub">Earlier slabs (invoices before 22 Sep 2025 or items still notified at these rates)</div>
+        <div class="chips" role="group" aria-label="Earlier GST rates">
+          <button type="button" class="chip legacy" data-rate="12">12%</button>
+          <button type="button" class="chip legacy" data-rate="28">28%</button>
+        </div>
+        <div class="row2" style="margin-top:12px">
+          <div>
+            <label class="lbl" for="custom">Custom rate</label>
+            <div class="mini"><input id="custom" inputmode="decimal" placeholder="e.g. 1.5" autocomplete="off"/><span>%</span></div>
+          </div>
+          <div>
+            <label class="lbl" for="cess">Cess (if any)</label>
+            <div class="mini"><input id="cess" inputmode="decimal" placeholder="0" autocomplete="off"/><span>%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fld">
+        <span class="lbl" id="typeL">Type of supply</span>
+        <div class="seg three" role="group" aria-labelledby="typeL">
+          <button type="button" data-type="intra" aria-pressed="true">Within State<small>CGST + SGST</small></button>
+          <button type="button" data-type="ut" aria-pressed="false">Within UT<small>CGST + UTGST</small></button>
+          <button type="button" data-type="inter" aria-pressed="false">Inter-State<small>IGST</small></button>
+        </div>
+        <div class="hint" id="typeHint"></div>
+      </div>
+
+      <div class="fld">
+        <label class="tog"><input type="checkbox" id="round"/> <span>Round each tax head to the nearest rupee <small style="color:var(--text2)">(s.170, CGST Act)</small></span></label>
+      </div>
+    </form>
+
+    <section class="card res" aria-labelledby="resH">
+      <h2 id="resH"><span aria-hidden="true">📄</span> Result</h2>
+      <div class="big">
+        <div class="k" id="bigK">Invoice value (incl. GST)</div>
+        <div class="v" id="bigV">₹0.00</div>
+        <div class="w" id="bigW"></div>
+      </div>
+      <table class="brk" aria-label="GST breakup"><tbody id="brk"></tbody></table>
+      <div class="formula" id="formula"></div>
+      <div class="acts">
+        <button type="button" class="btn pri" id="copyBtn"><span aria-hidden="true">📋</span> Copy</button>
+        <button type="button" class="btn" id="linkBtn"><span aria-hidden="true">🔗</span> Share link</button>
+        <a class="btn" id="waBtn" target="_blank" rel="noopener"><span aria-hidden="true">💬</span> WhatsApp</a>
+        <button type="button" class="btn" onclick="window.print()"><span aria-hidden="true">🖨️</span> Print</button>
+        <button type="button" class="btn" id="resetBtn"><span aria-hidden="true">↺</span> Reset</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="card cmp" aria-labelledby="cmpH">
+    <h2 id="cmpH"><span aria-hidden="true">📊</span> Same amount at every rate</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Rate</th><th scope="col">Taxable value</th><th scope="col">GST</th><th scope="col">Invoice value</th></tr></thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+    <div class="note">Tap a row to use that rate. Cess is not included in this table.</div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faqH">
+    <h2 id="faqH">Frequently asked questions</h2>
+    <details>
+      <summary>How do I add GST to a price?</summary>
+      <p>Multiply the taxable value by the GST rate. GST = Taxable value × Rate ÷ 100, and Invoice value = Taxable value + GST. Example: on a taxable value of ₹10,000 at 18%, GST is ₹1,800 and the invoice value is ₹11,800. The taxable value is generally the transaction value under section 15 of the CGST Act, 2017.</p>
+    </details>
+    <details>
+      <summary>How do I remove GST from a GST-inclusive price?</summary>
+      <p>Use the reverse formula: GST = Inclusive price × Rate ÷ (100 + Rate), and Taxable value = Inclusive price × 100 ÷ (100 + Rate). Example: for ₹11,800 inclusive of 18% GST, GST is ₹1,800 and the taxable value is ₹10,000. Deducting 18% of ₹11,800 directly (₹2,124) is a common mistake.</p>
+    </details>
+    <details>
+      <summary>When is CGST + SGST charged and when is IGST charged?</summary>
+      <p>If the location of the supplier and the place of supply are in the same State, the supply is intra-State and CGST + SGST apply in equal halves (in a Union territory without legislature, CGST + UTGST). If they are in different States or Union territories, the supply is inter-State and IGST applies at the full rate. Imports and supplies to or by an SEZ unit or developer are treated as inter-State supplies. See sections 7 and 8 of the IGST Act, 2017.</p>
+    </details>
+    <details>
+      <summary>What are the main GST rates from 22 September 2025?</summary>
+      <p>Following the 56th GST Council meeting, the main slabs from 22 September 2025 are 5% (merit rate) and 18% (standard rate), with a special 40% rate for select luxury and sin goods. Nil rate, 3% (gold and silver) and 0.25% (rough precious stones) continue. The earlier 12% and 28% slabs were largely merged. The rate for a specific item depends on its HSN or SAC classification in the CBIC rate notifications, so always check the notification for your item.</p>
+    </details>
+    <details>
+      <summary>How is GST rounded off?</summary>
+      <p>Section 170 of the CGST Act, 2017 provides that tax, interest, penalty and other amounts payable are rounded off to the nearest rupee: 50 paise or more is rounded up to one rupee, and less than 50 paise is ignored. Turn on the rounding option in this calculator to apply this to each tax head separately.</p>
+    </details>
+    <details>
+      <summary>Is GST charged on the amount before or after discount?</summary>
+      <p>A discount given before or at the time of supply and recorded in the invoice is excluded from the value of supply under section 15(3)(a) of the CGST Act, so GST is charged on the discounted price. A discount given after supply is excluded only if the conditions of section 15(3)(b) are met. Enter the price after an invoice-level discount in this calculator.</p>
+    </details>
+    <details>
+      <summary>Can I use this calculator for reverse charge supplies?</summary>
+      <p>Yes. Under reverse charge (section 9(3) or 9(4) of the CGST Act, and section 5(3) or 5(4) of the IGST Act) the tax is computed in the same way, but it is paid by the recipient and not collected by the supplier on the invoice.</p>
+    </details>
+  </section>
+
+  <p class="disc"><strong>Disclaimer:</strong> This calculator gives an arithmetical estimate for general information. The correct rate depends on the HSN/SAC classification and the CBIC rate notification in force on the date of supply. Please verify before raising an invoice or filing a return. See the <a href="/disclaimer.html">full disclaimer</a>.</p>
+</main>
+
+<footer class="foot">
+  GST Calculator · <a href="/">TaxationUpdates.com</a> · CA Mayur Sondagar · <a href="/#portfolio">All Tools</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/privacy-policy.html">Privacy</a> · <a href="#" class="wa-link" target="_blank" rel="noopener">💬 Chat on WhatsApp</a>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var S = { amt:10000, mode:'excl', rate:18, cess:0, type:'intra', round:false };
+  var CMP_RATES = [0.25, 3, 5, 12, 18, 28, 40];
+  var LEGACY = { 12:1, 28:1 };
+
+  /* ── number helpers ── */
+  function r2(x){ return Math.round((x + Number.EPSILON) * 100) / 100; }
+  function r170(x){ var p = r2(x); return Math.floor(p + 0.5); }        // ≥ 50 paise up, else down
+  function fmt(x){ return '₹' + x.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function pct(x){ return (+x.toFixed(4)) + '%'; }
+  function num(s){ s = String(s).replace(/[,₹\s]/g,''); var n = parseFloat(s); return isFinite(n) && n >= 0 ? n : 0; }
+
+  var ONES = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+  var TENS = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  function two(n){ return n < 20 ? ONES[n] : TENS[Math.floor(n/10)] + (n%10 ? ' ' + ONES[n%10] : ''); }
+  function three(n){ var h = Math.floor(n/100), r = n%100; return (h ? ONES[h] + ' Hundred' + (r ? ' ' : '') : '') + (r ? two(r) : ''); }
+  function words(n){
+    if (n === 0) return 'Zero';
+    var out = [], cr = Math.floor(n/1e7); n %= 1e7;
+    if (cr) out.push((cr > 999 ? words(cr) : three(cr)) + ' Crore');
+    var l = Math.floor(n/1e5); n %= 1e5; if (l) out.push(two(l) + ' Lakh');
+    var t = Math.floor(n/1e3); n %= 1e3; if (t) out.push(two(t) + ' Thousand');
+    if (n) out.push(three(n));
+    return out.join(' ');
+  }
+  function rupeesInWords(x){
+    var p = Math.round(x * 100), rs = Math.floor(p/100), ps = p % 100;
+    return 'Rupees ' + words(rs) + (ps ? ' and ' + two(ps) + ' Paise' : '') + ' Only';
+  }
+  function lakhHint(x){
+    if (x >= 1e7) return '≈ ₹' + (+(x/1e7).toFixed(2)) + ' crore';
+    if (x >= 1e5) return '≈ ₹' + (+(x/1e5).toFixed(2)) + ' lakh';
+    return '';
+  }
+
+  /* ── core calculation ── */
+  function compute(amt, mode, rate, cess, type, round){
+    var f = round ? r170 : r2;
+    var base, gst, cessAmt, h1, h2, ig;
+    if (mode === 'excl') base = amt;
+    else base = amt * 100 / (100 + rate + cess);
+    gst = base * rate / 100;
+    cessAmt = base * cess / 100;
+    if (type === 'inter'){ ig = f(gst); h1 = h2 = 0; }
+    else { h1 = f(gst/2); h2 = f(gst/2); ig = 0; }
+    cessAmt = f(cessAmt);
+    var tax = r2(h1 + h2 + ig);
+    if (mode === 'excl'){ base = r2(base); }
+    else { base = r2(amt - tax - cessAmt); }
+    return { base:base, h1:h1, h2:h2, ig:ig, gst:tax, cess:cessAmt, total:r2(base + tax + cessAmt) };
+  }
+
+  /* ── render ── */
+  var srT;
+  function render(){
+    var R = compute(S.amt, S.mode, S.rate, S.cess, S.type, S.round);
+    var half = pct(S.rate/2), full = pct(S.rate);
+    var rows = [];
+    rows.push(['Taxable value', R.base, '']);
+    if (S.type === 'inter') rows.push(['IGST', R.ig, full]);
+    else { rows.push(['CGST', R.h1, half]); rows.push([S.type === 'ut' ? 'UTGST' : 'SGST', R.h2, half]); }
+    if (S.cess) rows.push(['Cess', R.cess, pct(S.cess)]);
+    var html = rows.map(function(r){ return '<tr><td>' + r[0] + (r[2] ? '<span class="tag">' + r[2] + '</span>' : '') + '</td><td>' + fmt(r[1]) + '</td></tr>'; }).join('');
+    html += '<tr class="muted"><td>Total GST' + (S.cess ? ' + cess' : '') + '</td><td>' + fmt(r2(R.gst + R.cess)) + '</td></tr>';
+    html += '<tr class="tot"><td>Invoice value</td><td>' + fmt(R.total) + '</td></tr>';
+    $('brk').innerHTML = html;
+
+    if (S.mode === 'excl'){ $('bigK').textContent = 'Invoice value (incl. GST)'; $('bigV').textContent = fmt(R.total); $('bigW').textContent = rupeesInWords(R.total); }
+    else { $('bigK').textContent = 'Taxable value (excl. GST)'; $('bigV').textContent = fmt(R.base); $('bigW').textContent = rupeesInWords(R.base); }
+
+    var rc = S.rate + S.cess, a = S.amt.toLocaleString('en-IN');
+    $('formula').textContent = S.mode === 'excl'
+      ? 'GST = ' + a + ' × ' + rc + ' ÷ 100 = ' + fmt(r2(R.gst + R.cess)).slice(1) + '\nInvoice = ' + a + ' + ' + fmt(r2(R.gst + R.cess)).slice(1) + ' = ' + fmt(R.total).slice(1)
+      : 'GST = ' + a + ' × ' + rc + ' ÷ (100 + ' + rc + ') = ' + fmt(r2(R.gst + R.cess)).slice(1) + '\nTaxable = ' + a + ' − ' + fmt(r2(R.gst + R.cess)).slice(1) + ' = ' + fmt(R.base).slice(1);
+    if (S.round) $('formula').textContent += '\nEach tax head rounded to the nearest rupee (s.170).';
+
+    $('amtHint').textContent = lakhHint(S.amt);
+    $('typeHint').textContent = S.type === 'inter'
+      ? 'Supplier and place of supply in different States/UTs, imports, and SEZ supplies (s.7, IGST Act).'
+      : S.type === 'ut'
+      ? 'UTs without legislature, e.g. Chandigarh, Ladakh, Lakshadweep (s.8, IGST Act).'
+      : 'Supplier and place of supply in the same State (s.8, IGST Act).';
+
+    $('cmpBody').innerHTML = CMP_RATES.map(function(rt){
+      var c = compute(S.amt, S.mode, rt, 0, S.type, S.round);
+      return '<tr data-rate="' + rt + '"' + (rt === S.rate ? ' class="on"' : '') + ' tabindex="0" role="button" aria-label="Use ' + rt + '% rate"><td>' + rt + '%' + (LEGACY[rt] ? ' <span style="font-size:.72rem;color:var(--text2)">(earlier)</span>' : '') + '</td><td>' + fmt(c.base) + '</td><td>' + fmt(c.gst) + '</td><td>' + fmt(c.total) + '</td></tr>';
+    }).join('');
+
+    document.querySelectorAll('[data-mode]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.mode === S.mode); });
+    document.querySelectorAll('[data-type]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.type === S.type); });
+    document.querySelectorAll('.chip[data-rate]').forEach(function(b){ b.setAttribute('aria-pressed', +b.dataset.rate === S.rate); });
+
+    $('waBtn').href = 'https://wa.me/?text=' + encodeURIComponent(summary(R) + '\n' + shareUrl());
+    clearTimeout(srT);
+    srT = setTimeout(function(){
+      $('tu-gst-sr').textContent = 'Taxable value ' + fmt(R.base) + ', GST ' + fmt(R.gst) + ', invoice value ' + fmt(R.total) + '.';
+    }, 600);
+    LAST = R;
+  }
+  var LAST;
+
+  function summary(R){
+    var L = ['GST Calculation (' + pct(S.rate) + ', ' + (S.type === 'inter' ? 'IGST' : S.type === 'ut' ? 'CGST + UTGST' : 'CGST + SGST') + ')',
+      'Taxable value: ' + fmt(R.base)];
+    if (S.type === 'inter') L.push('IGST: ' + fmt(R.ig));
+    else { L.push('CGST: ' + fmt(R.h1)); L.push((S.type === 'ut' ? 'UTGST: ' : 'SGST: ') + fmt(R.h2)); }
+    if (S.cess) L.push('Cess: ' + fmt(R.cess));
+    L.push('Invoice value: ' + fmt(R.total));
+    L.push('— taxationupdates.com/GST-CALCULATOR.html');
+    return L.join('\n');
+  }
+  function shareUrl(){
+    var q = new URLSearchParams({ amt:S.amt, rate:S.rate, mode:S.mode, type:S.type });
+    if (S.cess) q.set('cess', S.cess);
+    if (S.round) q.set('round', '1');
+    return 'https://taxationupdates.com/GST-CALCULATOR.html?' + q.toString();
+  }
+  function toast(m){ var t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(function(){ t.classList.remove('show'); }, 1800); }
+  function copy(text, msg){
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
+      .then(function(){ toast(msg); })
+      .catch(function(){ var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); toast(msg); }catch(e){} ta.remove(); });
+  }
+
+  /* ── wiring ── */
+  var amtIn = $('amt');
+  amtIn.addEventListener('input', function(){
+    var raw = amtIn.value.replace(/[^\d.]/g,'');
+    var parts = raw.split('.'); if (parts.length > 2) raw = parts[0] + '.' + parts.slice(1).join('');
+    S.amt = num(raw);
+    var int = parts[0] ? Number(parts[0]).toLocaleString('en-IN') : '';
+    amtIn.value = raw.indexOf('.') > -1 ? int + '.' + raw.split('.')[1].slice(0,2) : int;
+    render();
+  });
+  document.querySelectorAll('[data-mode]').forEach(function(b){ b.addEventListener('click', function(){ S.mode = b.dataset.mode; render(); }); });
+  document.querySelectorAll('[data-type]').forEach(function(b){ b.addEventListener('click', function(){ S.type = b.dataset.type; render(); }); });
+  document.querySelectorAll('.chip[data-rate]').forEach(function(b){ b.addEventListener('click', function(){ S.rate = +b.dataset.rate; $('custom').value = ''; render(); }); });
+  $('custom').addEventListener('input', function(){ var v = this.value.trim(); if (v !== '' && num(v) <= 100) { S.rate = num(v); render(); } });
+  $('cess').addEventListener('input', function(){ var v = num(this.value); S.cess = v <= 300 ? v : 0; render(); });
+  $('round').addEventListener('change', function(){ S.round = this.checked; render(); });
+  function pickRow(e){ var tr = e.target.closest('tr[data-rate]'); if (!tr) return; S.rate = +tr.dataset.rate; $('custom').value = ''; render(); }
+  $('cmpBody').addEventListener('click', pickRow);
+  $('cmpBody').addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pickRow(e); } });
+  $('copyBtn').addEventListener('click', function(){ copy(summary(LAST), 'Copied to clipboard'); });
+  $('linkBtn').addEventListener('click', function(){ copy(shareUrl(), 'Link copied'); });
+  $('resetBtn').addEventListener('click', function(){
+    S = { amt:10000, mode:'excl', rate:18, cess:0, type:'intra', round:false };
+    amtIn.value = '10,000'; $('custom').value = ''; $('cess').value = ''; $('round').checked = false; render();
+  });
+
+  /* ── restore from shared link ── */
+  var q = new URLSearchParams(location.search);
+  if (q.has('amt')) { S.amt = num(q.get('amt')); amtIn.value = S.amt.toLocaleString('en-IN'); }
+  if (q.has('rate')) { var rr = num(q.get('rate')); if (rr <= 100) { S.rate = rr; if (!document.querySelector('.chip[data-rate="' + rr + '"]')) $('custom').value = rr; } }
+  if (q.get('mode') === 'incl') S.mode = 'incl';
+  if (['intra','ut','inter'].indexOf(q.get('type')) > -1) S.type = q.get('type');
+  if (q.has('cess')) { S.cess = num(q.get('cess')); $('cess').value = S.cess || ''; }
+  if (q.get('round') === '1') { S.round = true; $('round').checked = true; }
+
+  /* ── theme ── */
+  function syncTheme(){ var d = document.documentElement.getAttribute('data-theme') === 'dark'; $('themeIc').textContent = d ? '☀️' : '🌙'; $('themeLbl').textContent = d ? ' Light' : ' Dark'; }
+  (function(){ try{ var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); }catch(e){} syncTheme(); })();
+  $('theme-toggle').addEventListener('click', function(){
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var next = isDark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try{ localStorage.setItem('theme', next); }catch(e){}
+    syncTheme();
+  });
+
+  render();
+  window.tuGst = { compute: compute, rupeesInWords: rupeesInWords, r170: r170 };
+})();
+</script>
+<script src="/wa-init.js" defer></script>
+<script src="/tu-tabbar.js" defer></script>
+</body>
+</html>
