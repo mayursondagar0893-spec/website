@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>GST Calculator – Taxation Updates</title>
 <script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-<meta name="description" content="Free GST Calculator — add or remove GST, MRP-based and margin scheme GST, CGST/SGST/UTGST/IGST split, s.170 rounding and amount in words. By taxationupdates.com"/>
+<meta name="description" content="Free GST Calculator — add or remove GST, MRP-based, margin scheme and composition GST, CGST/SGST/UTGST/IGST split, s.170 rounding and amount in words. By taxationupdates.com"/>
 <meta property="og:title"       content="GST Calculator – Taxation Updates"/>
 <meta property="og:description" content="Add or remove GST in one click, with CGST/SGST/UTGST/IGST split, s.170 rounding and a rate-wise comparison."/>
 <meta property="og:type"        content="website"/>
@@ -109,7 +109,15 @@
       "name": "How is GST rounded off?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Section 170 of the CGST Act, 2017 provides that tax, interest, penalty and other amounts payable are rounded off to the nearest rupee: 50 paise or more is rounded up to one rupee, and less than 50 paise is ignored. Turn on the rounding option in this calculator to apply this to each tax head separately."
+        "text": "Section 170 of the CGST Act, 2017 provides that any amount payable by way of tax, interest, penalty, fine or other sum is rounded off to the nearest rupee: 50 paise or more is rounded up to one rupee, and less than 50 paise is ignored. This applies to the amount payable, for example in a return or challan. An invoice may show tax in rupees and paise; many businesses instead round off the invoice total and show the difference as a separate round-off line. This calculator offers both options."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is tax calculated under the composition scheme?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A composition taxpayer under section 10 of the CGST Act pays tax as a percentage of turnover in the State or Union territory, split equally between CGST and SGST/UTGST: 1% for manufacturers, 1% of the turnover of taxable supplies for traders and other eligible suppliers, 5% for restaurant services (Rule 7 of the CGST Rules), and 6% for suppliers opting under section 10(2A) (Notification No. 2/2019-Central Tax (Rate)). The tax cannot be collected from customers (section 10(4)), a bill of supply is issued instead of a tax invoice, and the tax is paid quarterly through Form CMP-08."
       }
     },
     {
@@ -196,6 +204,7 @@ button,input,select{font:inherit;color:inherit}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .badge{font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--olive-bg);border:1px solid var(--olive-bdr);color:var(--text2)}
 .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;margin-top:24px;align-items:start}
+.grid>*{min-width:0}
 @media(max-width:860px){.grid{grid-template-columns:1fr}}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--sh-md);padding:22px}
 .card h2{font-size:1.05rem;margin-bottom:14px;display:flex;align-items:center;gap:8px}
@@ -210,6 +219,10 @@ button,input,select{font:inherit;color:inherit}
 .hint{font-size:.8rem;color:var(--text2);margin-top:6px;min-height:1.2em}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:4px;gap:4px}
 .seg.three{grid-template-columns:repeat(3,1fr)}
+.seg.four{grid-template-columns:repeat(4,1fr)}
+.warn{font-size:.8rem;color:#8a4b00;margin-top:6px;min-height:0}
+[data-theme="dark"] .warn{color:#f0b35a}
+.sel{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis;border:1.5px solid var(--border);border-radius:10px;background:var(--surface2);padding:10px;font-weight:600}
 .seg button{border:0;background:transparent;border-radius:9px;padding:9px 6px;font-size:.86rem;font-weight:600;cursor:pointer;color:var(--text2);line-height:1.25}
 .seg button small{display:block;font-weight:500;font-size:.72rem;opacity:.85}
 .seg button[aria-pressed="true"]{background:var(--primary);color:var(--olive-ink);box-shadow:var(--sh-sm)}
@@ -242,7 +255,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .brk td:last-child{text-align:right;font-weight:700}
 .brk tr.tot td{border-bottom:0;border-top:2px solid var(--text);font-size:1.02rem;padding-top:11px}
 .brk tr.muted td{color:var(--text2);font-weight:500}
-.brk .tag{font-size:.7rem;font-weight:700;background:var(--olive-bg);border:1px solid var(--olive-bdr);border-radius:5px;padding:1px 6px;margin-left:6px;color:var(--text2)}
+.brk .tag{display:inline-block;white-space:nowrap;font-size:.7rem;font-weight:700;background:var(--olive-bg);border:1px solid var(--olive-bdr);border-radius:5px;padding:1px 6px;margin-left:6px;color:var(--text2)}
 .formula{margin-top:14px;background:var(--surface2);border-radius:10px;padding:12px;font-size:.82rem;color:var(--text2);font-family:ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .btn{border:1.5px solid var(--border);background:var(--surface);border-radius:10px;padding:8px 13px;font-weight:600;font-size:.86rem;cursor:pointer;text-decoration:none;color:var(--text);display:inline-flex;align-items:center;gap:6px}
@@ -274,7 +287,9 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .foot a{color:var(--bar-acc);text-decoration:none;font-weight:600}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1f2006;color:#fff;padding:10px 18px;border-radius:10px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:600}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-@media(max-width:560px){.row3{grid-template-columns:1fr 1fr}.row3>div:first-child{grid-column:1/-1}.lblx{display:none}.seg.three{grid-template-columns:1fr}.card{padding:16px}.res{position:static}}
+@media(max-width:560px){.seg.four{grid-template-columns:1fr 1fr}.row3{grid-template-columns:1fr 1fr}.row3>div:first-child{grid-column:1/-1}.lblx{display:none}.seg.three{grid-template-columns:1fr}.card{padding:16px}.res{position:static}}
+@media(max-width:350px){.hdr-t{display:none}}
+@media(max-width:400px){.hdr{padding:0 10px}.hdr-l{gap:8px}.tbtn{padding:6px 9px}.hdr-t b{font-size:.92rem}}
 @media print{.hdr,.acts,.cmp,.faq,.foot,.badges,form .fld:not(.keep){display:none!important}.grid{grid-template-columns:1fr}.card{box-shadow:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -316,13 +331,14 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 <main class="wrap" id="main" tabindex="-1" data-tu-skip-target>
   <section class="intro">
     <h1>GST <span class="hl">Calculator</span></h1>
-    <p>Add or remove GST, work back the taxable value from MRP, or compute GST on the margin for second-hand goods. See the CGST, SGST/UTGST or IGST split, round off under section 170, and compare every rate at once.</p>
+    <p>Add or remove GST, work back the taxable value from MRP, or compute GST on the margin for second-hand goods or composition tax on turnover. See the CGST, SGST/UTGST or IGST split, round off, and compare every rate at once.</p>
     <div class="badges">
       <span class="badge">Rates effective 22 Sep 2025</span>
       <span class="badge">CGST · SGST · UTGST · IGST</span>
       <span class="badge">MRP based</span>
       <span class="badge">Margin scheme – Rule 32(5)</span>
-      <span class="badge">s.170 rounding</span>
+      <span class="badge">Composition – s.10</span>
+      <span class="badge">Round-off options</span>
       <span class="badge">Works offline</span>
     </div>
   </section>
@@ -333,10 +349,11 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 
       <div class="fld">
         <span class="lbl" id="calcL">Calculation type</span>
-        <div class="seg three" role="group" aria-labelledby="calcL">
+        <div class="seg four" role="group" aria-labelledby="calcL">
           <button type="button" data-calc="std" aria-pressed="true">Standard<small>Add / remove GST</small></button>
           <button type="button" data-calc="mrp" aria-pressed="false">MRP based<small>Work back from MRP</small></button>
           <button type="button" data-calc="mar" aria-pressed="false">Margin scheme<small>Second-hand goods</small></button>
+          <button type="button" data-calc="comp" aria-pressed="false">Composition<small>Tax on turnover</small></button>
         </div>
       </div>
 
@@ -373,6 +390,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
               <div class="mini"><input id="disc" inputmode="decimal" autocomplete="off" placeholder="0"/><span>%</span></div>
             </div>
           </div>
+          <div class="hint" id="mrpHint"></div>
           <div class="hint">MRP includes all taxes. GST is charged on the price actually charged (s.15, CGST Act), so the taxable value is worked back from MRP less any discount shown on the invoice.</div>
         </div>
       </div>
@@ -391,14 +409,35 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
             </div>
           </div>
         </div>
-        <div class="fld">
+        <div class="hint" id="marHint"></div>
+        <div class="warn" id="marWarn" role="status"></div>
+        <div class="fld" style="margin-top:12px">
           <label class="tog"><input type="checkbox" id="spIncl" checked/> <span>Selling price includes GST <small style="color:var(--text2)">(GST worked back from the margin)</small></span></label>
-          <label class="tog" style="margin-top:10px"><input type="checkbox" id="dep"/> <span>Used motor vehicle on which depreciation was claimed under the Income-tax Act <small style="color:var(--text2)">(use depreciated value instead of purchase price)</small></span></label>
+          <label class="tog"><input type="checkbox" id="dep"/> <span>Used motor vehicle on which depreciation was claimed under the Income-tax Act <small style="color:var(--text2)">(use depreciated value instead of purchase price)</small></span></label>
           <div class="hint">Available only if no input tax credit was taken on the purchase (Rule 32(5), CGST Rules). If the margin is negative, it is ignored and no GST is payable.</div>
         </div>
       </div>
 
-      <div class="fld">
+      <!-- Composition -->
+      <div data-panel="comp" hidden>
+        <div class="fld keep">
+          <label class="lbl" for="turn">Turnover for the quarter</label>
+          <div class="amt-box"><span aria-hidden="true">₹</span><input id="turn" class="money" inputmode="decimal" autocomplete="off" value="5,00,000" aria-describedby="turnHint"/></div>
+          <div class="hint" id="turnHint"></div>
+        </div>
+        <div class="fld">
+          <label class="lbl" for="cat">Category of composition taxpayer</label>
+          <select id="cat" class="sel">
+            <option value="trader">Trader / other supplier – 1%</option>
+            <option value="mfr">Manufacturer – 1%</option>
+            <option value="rest">Restaurant service – 5%</option>
+            <option value="svc">Services / mixed – s.10(2A) – 6%</option>
+          </select>
+          <div class="hint">Rates under Rule 7 of the CGST Rules and, for s.10(2A), Notification No. 2/2019-Central Tax (Rate), each split equally between CGST and SGST/UTGST. A composition taxpayer cannot collect tax from customers (s.10(4)) and pays this amount quarterly through Form CMP-08.</div>
+        </div>
+      </div>
+
+      <div class="fld" id="rateFld">
         <span class="lbl" id="rateL">GST rate</span>
         <div class="chips" role="group" aria-labelledby="rateL">
           <button type="button" class="chip" data-rate="0">0%</button>
@@ -423,13 +462,14 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
         <div class="row2" style="margin-top:12px">
           <div>
             <label class="lbl" for="custom">Any other rate</label>
-            <div class="mini"><input id="custom" inputmode="decimal" placeholder="e.g. 6" autocomplete="off"/><span>%</span></div>
+            <div class="mini"><input id="custom" inputmode="decimal" placeholder="e.g. 6" autocomplete="off" aria-describedby="rateWarn"/><span>%</span></div>
           </div>
           <div>
             <label class="lbl" for="cess">Cess (if any)</label>
             <div class="mini"><input id="cess" inputmode="decimal" placeholder="0" autocomplete="off"/><span>%</span></div>
           </div>
         </div>
+        <div class="warn" id="rateWarn" role="status"></div>
       </div>
 
       <div class="fld">
@@ -437,13 +477,14 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
         <div class="seg three" role="group" aria-labelledby="typeL">
           <button type="button" data-type="intra" aria-pressed="true">Within State<small>CGST + SGST</small></button>
           <button type="button" data-type="ut" aria-pressed="false">Within UT<small>CGST + UTGST</small></button>
-          <button type="button" data-type="inter" aria-pressed="false">Inter-State<small>IGST</small></button>
+          <button type="button" data-type="inter" id="interBtn" aria-pressed="false">Inter-State<small>IGST</small></button>
         </div>
         <div class="hint" id="typeHint"></div>
       </div>
 
       <div class="fld">
-        <label class="tog"><input type="checkbox" id="round"/> <span>Round each tax head to the nearest rupee <small style="color:var(--text2)">(s.170, CGST Act)</small></span></label>
+        <label class="tog" id="invRoundL"><input type="checkbox" id="invRound"/> <span>Round off invoice value to the nearest rupee <small style="color:var(--text2)">(shown as a separate round-off line)</small></span></label>
+        <label class="tog"><input type="checkbox" id="round"/> <span>Round each tax amount to the nearest rupee <small style="color:var(--text2)">(s.170, CGST Act – applies to amounts payable, e.g. in a return or challan)</small></span></label>
       </div>
     </form>
 
@@ -466,7 +507,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
     </section>
   </div>
 
-  <section class="card cmp" aria-labelledby="cmpH">
+  <section class="card cmp" id="cmpSec" aria-labelledby="cmpH">
     <h2 id="cmpH"><span aria-hidden="true">📊</span> Same amount at every rate</h2>
     <div class="scroll">
       <table>
@@ -509,7 +550,11 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
     </details>
     <details>
       <summary>How is GST rounded off?</summary>
-      <p>Section 170 of the CGST Act, 2017 provides that tax, interest, penalty and other amounts payable are rounded off to the nearest rupee: 50 paise or more is rounded up to one rupee, and less than 50 paise is ignored. Turn on the rounding option in this calculator to apply this to each tax head separately.</p>
+      <p>Section 170 of the CGST Act, 2017 provides that any amount payable by way of tax, interest, penalty, fine or other sum is rounded off to the nearest rupee: 50 paise or more is rounded up to one rupee, and less than 50 paise is ignored. This applies to the amount payable, for example in a return or challan. An invoice may show tax in rupees and paise; many businesses instead round off the invoice total and show the difference as a separate round-off line. This calculator offers both options.</p>
+    </details>
+    <details>
+      <summary>How is tax calculated under the composition scheme?</summary>
+      <p>A composition taxpayer under section 10 of the CGST Act pays tax as a percentage of turnover in the State or Union territory, split equally between CGST and SGST/UTGST: 1% for manufacturers, 1% of the turnover of taxable supplies for traders and other eligible suppliers, 5% for restaurant services (Rule 7 of the CGST Rules), and 6% for suppliers opting under section 10(2A) (Notification No. 2/2019-Central Tax (Rate)). The tax cannot be collected from customers (section 10(4)), a bill of supply is issued instead of a tax invoice, and the tax is paid quarterly through Form CMP-08.</p>
     </details>
     <details>
       <summary>Is GST charged on the amount before or after discount?</summary>
@@ -533,10 +578,12 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
   'use strict';
   var $ = function(id){ return document.getElementById(id); };
   var DEF = { calc:'std', amt:10000, mode:'excl', rate:18, cess:0, type:'intra', round:false,
-              mrp:118, qty:1, disc:0, cost:400000, sp:450000, spIncl:true, dep:false };
+              mrp:118, qty:1, disc:0, cost:400000, sp:450000, spIncl:true, dep:false,
+              turn:500000, cat:'trader', invRound:false, chip:18 };
   var S = Object.assign({}, DEF);
   var CMP_RATES = [0.25, 3, 5, 12, 18, 28, 40];
   var LEGACY = { 12:1, 28:1 };
+  var COMP = { trader:[1,'Trader / other supplier'], mfr:[1,'Manufacturer'], rest:[5,'Restaurant service'], svc:[6,'s.10(2A)'] };
 
   /* ── number helpers ── */
   function r2(x){ return Math.round((x + Number.EPSILON) * 100) / 100; }
@@ -593,12 +640,29 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
   /* compute(state, rate, cess) → { base, gst, cess, total, rows, big, formula } */
   function compute(st, rate, cess){
     var R, rows = [], big, formula, rc = rate + cess;
+    if (st.calc === 'comp'){
+      var cr = COMP[st.cat][0], ct = st.type === 'ut' ? 'ut' : 'intra';
+      R = heads(st.turn * cr / 100, 0, ct, st.round);
+      R.base = st.turn; R.inv = r2(R.gst);
+      rows.push(['Turnover for the quarter', st.turn, COMP[st.cat][1], 'muted']);
+      rows.push(['CGST', R.h1, pct(cr/2)]);
+      rows.push([ct === 'ut' ? 'UTGST' : 'SGST', R.h2, pct(cr/2)]);
+      rows.push(['Tax payable (CMP-08)', R.gst, '', 'tot']);
+      big = ['Composition tax payable', R.gst];
+      formula = 'Tax = ' + indian(st.turn) + ' × ' + cr + ' ÷ 100 = ' + plain(R.gst)
+              + (st.cat === 'trader' ? '\nFor traders, exclude exempt supplies from turnover.' : '')
+              + '\nPaid from own funds – no tax is collected on the bill of supply.';
+      if (st.round) formula += '\nEach tax amount rounded to the nearest rupee (s.170).';
+      R.cess = 0; R.rows = rows; R.big = big; R.formula = formula;
+      return R;
+    }
     if (st.calc === 'mrp'){
       var listV = st.mrp * st.qty, dAmt = listV * st.disc / 100, gross = r2(listV - dAmt);
       R = backOut(gross, rate, cess, st.type, st.round);
       rows.push(['MRP × quantity', r2(listV), indian(st.mrp) + ' × ' + indian(st.qty), 'muted']);
       if (st.disc) { rows.push(['Less: discount on MRP', -r2(dAmt), pct(st.disc), 'muted']); rows.push(['Price charged (incl. GST)', gross, '', 'muted']); }
       rows.push(['Taxable value', R.base, st.qty > 1 ? fmt(r2(R.base / st.qty)) + '/unit' : '']);
+      if (st.qty > 1) R.perUnitGst = r2((R.gst + R.cess) / st.qty);
       R.inv = gross;
       big = ['Taxable value (excl. GST)', R.base];
       formula = 'Price charged = ' + indian(listV) + (st.disc ? ' − ' + pct(st.disc) : '') + ' = ' + plain(gross)
@@ -632,8 +696,13 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
     else { rows.push(['CGST', R.h1, half]); rows.push([st.type === 'ut' ? 'UTGST' : 'SGST', R.h2, half]); }
     if (cess) rows.push(['Cess', R.cess, pct(cess)]);
     rows.push(['Total GST' + (cess ? ' + cess' : ''), r2(R.gst + R.cess), '', 'muted']);
+    if (st.invRound && (st.calc === 'std' && st.mode === 'excl' || st.calc === 'mar' && !st.spIncl)){
+      var ro = r2(Math.round(R.inv) - R.inv);
+      if (ro) { rows.push(['Round off', ro, '', 'muted']); R.inv = r2(R.inv + ro); formula += '\nRound off ' + (ro > 0 ? '+' : '−') + plain(ro) + ' → invoice value ' + plain(R.inv); }
+    }
     rows.push(['Invoice value', R.inv, '', 'tot']);
-    if (st.round) formula += '\nEach tax head rounded to the nearest rupee (s.170).';
+    if (R.perUnitGst) formula += '\nGST per unit = ' + plain(R.perUnitGst);
+    if (st.round) formula += '\nEach tax amount rounded to the nearest rupee (s.170).';
     R.rows = rows; R.big = big; R.formula = formula;
     return R;
   }
@@ -641,6 +710,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
   /* ── render ── */
   var LAST, srT;
   function render(){
+    if (S.calc === 'comp' && S.type === 'inter') S.type = 'intra';
     var R = compute(S, S.rate, S.cess);
     $('brk').innerHTML = R.rows.map(function(r){
       return '<tr' + (r[3] ? ' class="' + r[3] + '"' : '') + '><td>' + r[0] + (r[2] ? '<span class="tag">' + r[2] + '</span>' : '') + '</td><td>' + fmt(r[1]) + '</td></tr>';
@@ -651,8 +721,17 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
     $('formula').textContent = R.formula;
 
     $('amtHint').textContent = lakhHint(S.amt);
+    $('mrpHint').textContent = S.mrp * S.qty >= 1e5 ? 'MRP × quantity ' + lakhHint(S.mrp * S.qty) : '';
+    $('marHint').textContent = S.sp >= 1e5 ? 'Selling price ' + lakhHint(S.sp) : '';
+    $('turnHint').textContent = lakhHint(S.turn);
+    $('marWarn').textContent = S.sp && S.sp < S.cost ? 'Selling price is below the ' + (S.dep ? 'depreciated value' : 'purchase price') + ': the margin is negative, so no GST is payable.' : '';
+    var comp = S.calc === 'comp';
+    $('rateFld').hidden = comp; $('cmpSec').hidden = comp; $('interBtn').hidden = comp;
+    $('invRoundL').hidden = comp || !(S.calc === 'std' && S.mode === 'excl' || S.calc === 'mar' && !S.spIncl);
     $('costL').textContent = S.dep ? 'Depreciated value' : 'Purchase price';
-    $('typeHint').textContent = S.type === 'inter'
+    $('typeHint').textContent = comp
+      ? 'A composition taxpayer cannot make inter-State outward supplies of goods (s.10(2)(c)).'
+      : S.type === 'inter'
       ? 'Supplier and place of supply in different States/UTs, imports, and SEZ supplies (s.7, IGST Act).'
       : S.type === 'ut'
       ? 'UTs without legislature, e.g. Chandigarh, Ladakh, Lakshadweep (s.8, IGST Act).'
@@ -678,19 +757,20 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
     }, 600);
   }
 
-  var CALC_NAME = { std:'Standard', mrp:'MRP based', mar:'Margin scheme' };
+  var CALC_NAME = { std:'Standard', mrp:'MRP based', mar:'Margin scheme', comp:'Composition' };
   function summary(R){
-    var L = ['GST Calculation – ' + CALC_NAME[S.calc] + ' (' + pct(S.rate) + ', ' + (S.type === 'inter' ? 'IGST' : S.type === 'ut' ? 'CGST + UTGST' : 'CGST + SGST') + ')'];
+    var L = ['GST Calculation – ' + CALC_NAME[S.calc] + ' (' + (S.calc === 'comp' ? pct(COMP[S.cat][0]) : pct(S.rate)) + ', ' + (S.type === 'inter' ? 'IGST' : S.type === 'ut' ? 'CGST + UTGST' : 'CGST + SGST') + ')'];
     R.rows.forEach(function(r){ L.push(r[0] + ': ' + fmt(r[1]) + (r[2] ? ' (' + r[2] + ')' : '')); });
     L.push('— taxationupdates.com/GST-CALCULATOR.html');
     return L.join('\n');
   }
-  var KEYS = { std:['amt','mode'], mrp:['mrp','qty','disc'], mar:['cost','sp','spIncl','dep'] };
+  var KEYS = { std:['amt','mode'], mrp:['mrp','qty','disc'], mar:['cost','sp','spIncl','dep'], comp:['turn','cat'] };
   function shareUrl(){
     var q = new URLSearchParams({ calc:S.calc, rate:S.rate, type:S.type });
     KEYS[S.calc].forEach(function(k){ q.set(k, typeof S[k] === 'boolean' ? (S[k] ? '1' : '0') : S[k]); });
     if (S.cess) q.set('cess', S.cess);
     if (S.round) q.set('round', '1');
+    if (S.invRound) q.set('invRound', '1');
     return 'https://taxationupdates.com/GST-CALCULATOR.html?' + q.toString();
   }
   function toast(m){ var t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(function(){ t.classList.remove('show'); }, 1800); }
@@ -715,18 +795,28 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
   function plainInput(id, key, max){
     $(id).addEventListener('input', function(){ var v = num(this.value); S[key] = v <= max ? v : 0; render(); });
   }
-  moneyInput('amt','amt'); moneyInput('mrp','mrp'); moneyInput('cost','cost'); moneyInput('sp','sp');
+  moneyInput('amt','amt'); moneyInput('mrp','mrp'); moneyInput('cost','cost'); moneyInput('sp','sp'); moneyInput('turn','turn');
   plainInput('disc','disc',100); plainInput('cess','cess',300);
   $('qty').addEventListener('input', function(){ S.qty = num(this.value) || 1; render(); });
-  $('custom').addEventListener('input', function(){ var v = this.value.trim(); if (v !== '' && num(v) <= 100) { S.rate = num(v); render(); } });
+  $('qty').addEventListener('blur', function(){ if (!num(this.value)) this.value = S.qty; });
+  $('custom').addEventListener('input', function(){
+    var v = this.value.trim(), n = num(v);
+    $('rateWarn').textContent = '';
+    if (v === '') S.rate = S.chip;                                  // cleared → back to the last chosen chip
+    else if (n > 100) { $('rateWarn').textContent = 'Enter a rate of 100% or less.'; return; }
+    else S.rate = n;
+    render();
+  });
   $('round').addEventListener('change', function(){ S.round = this.checked; render(); });
+  $('invRound').addEventListener('change', function(){ S.invRound = this.checked; render(); });
+  $('cat').addEventListener('change', function(){ S.cat = this.value; render(); });
   $('spIncl').addEventListener('change', function(){ S.spIncl = this.checked; render(); });
   $('dep').addEventListener('change', function(){ S.dep = this.checked; render(); });
   document.querySelectorAll('[data-calc]').forEach(function(b){ b.addEventListener('click', function(){ S.calc = b.dataset.calc; render(); }); });
   document.querySelectorAll('[data-mode]').forEach(function(b){ b.addEventListener('click', function(){ S.mode = b.dataset.mode; render(); }); });
   document.querySelectorAll('[data-type]').forEach(function(b){ b.addEventListener('click', function(){ S.type = b.dataset.type; render(); }); });
-  document.querySelectorAll('.chip[data-rate]').forEach(function(b){ b.addEventListener('click', function(){ S.rate = +b.dataset.rate; $('custom').value = ''; render(); }); });
-  function pickRow(e){ var tr = e.target.closest('tr[data-rate]'); if (!tr) return; S.rate = +tr.dataset.rate; $('custom').value = document.querySelector('.chip[data-rate="' + S.rate + '"]') ? '' : S.rate; render(); }
+  document.querySelectorAll('.chip[data-rate]').forEach(function(b){ b.addEventListener('click', function(){ S.rate = S.chip = +b.dataset.rate; $('custom').value = ''; $('rateWarn').textContent = ''; render(); }); });
+  function pickRow(e){ var tr = e.target.closest('tr[data-rate]'); if (!tr) return; S.rate = +tr.dataset.rate; if (document.querySelector('.chip[data-rate="' + S.rate + '"]')) S.chip = S.rate; $('custom').value = document.querySelector('.chip[data-rate="' + S.rate + '"]') ? '' : S.rate; render(); }
   $('cmpBody').addEventListener('click', pickRow);
   $('cmpBody').addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pickRow(e); } });
   $('copyBtn').addEventListener('click', function(){ copy(summary(LAST), 'Copied to clipboard'); });
@@ -735,7 +825,8 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
   function syncInputs(){
     $('amt').value = indian(S.amt); $('mrp').value = indian(S.mrp); $('qty').value = S.qty;
     $('disc').value = S.disc || ''; $('cost').value = indian(S.cost); $('sp').value = indian(S.sp);
-    $('cess').value = S.cess || ''; $('round').checked = S.round; $('spIncl').checked = S.spIncl; $('dep').checked = S.dep;
+    $('cess').value = S.cess || ''; $('round').checked = S.round; $('invRound').checked = S.invRound;
+    $('turn').value = indian(S.turn); $('cat').value = S.cat; $('rateWarn').textContent = ''; $('spIncl').checked = S.spIncl; $('dep').checked = S.dep;
     $('custom').value = document.querySelector('.chip[data-rate="' + S.rate + '"]') ? '' : S.rate;
   }
   $('resetBtn').addEventListener('click', function(){ var c = S.calc; S = Object.assign({}, DEF, { calc:c }); syncInputs(); render(); });
@@ -743,13 +834,14 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
   /* ── restore from shared link ── */
   var q = new URLSearchParams(location.search);
   if (KEYS[q.get('calc')]) S.calc = q.get('calc');
-  ['amt','mrp','cost','sp','disc','cess'].forEach(function(k){ if (q.has(k)) S[k] = num(q.get(k)); });
+  if (COMP[q.get('cat')]) S.cat = q.get('cat');
+  ['amt','mrp','cost','sp','disc','cess','turn'].forEach(function(k){ if (q.has(k)) S[k] = num(q.get(k)); });
   if (q.has('qty')) S.qty = num(q.get('qty')) || 1;
-  if (q.has('rate') && num(q.get('rate')) <= 100) S.rate = num(q.get('rate'));
+  if (q.has('rate') && num(q.get('rate')) <= 100) { S.rate = num(q.get('rate')); if (document.querySelector('.chip[data-rate="' + S.rate + '"]')) S.chip = S.rate; }
   if (q.get('mode') === 'incl') S.mode = 'incl';
   if (['intra','ut','inter'].indexOf(q.get('type')) > -1) S.type = q.get('type');
   if (q.has('spIncl')) S.spIncl = q.get('spIncl') === '1';
-  S.dep = q.get('dep') === '1'; S.round = q.get('round') === '1';
+  S.dep = q.get('dep') === '1'; S.round = q.get('round') === '1'; S.invRound = q.get('invRound') === '1';
   syncInputs();
 
   /* ── theme ── */
