@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>GST Calculator – Taxation Updates</title>
 <script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-<meta name="description" content="Free GST Calculator — add or remove GST, CGST/SGST/UTGST/IGST split, s.170 rounding, rate comparison and amount in words. By taxationupdates.com"/>
+<meta name="description" content="Free GST Calculator — add or remove GST, MRP-based and margin scheme GST, CGST/SGST/UTGST/IGST split, s.170 rounding and amount in words. By taxationupdates.com"/>
 <meta property="og:title"       content="GST Calculator – Taxation Updates"/>
 <meta property="og:description" content="Add or remove GST in one click, with CGST/SGST/UTGST/IGST split, s.170 rounding and a rate-wise comparison."/>
 <meta property="og:type"        content="website"/>
@@ -51,37 +51,82 @@
     {
       "@type": "Question",
       "name": "How do I add GST to a price?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Multiply the taxable value by the GST rate. GST = Taxable value × Rate ÷ 100, and Invoice value = Taxable value + GST. Example: on a taxable value of ₹10,000 at 18%, GST is ₹1,800 and the invoice value is ₹11,800. The taxable value is generally the transaction value under section 15 of the CGST Act, 2017." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the taxable value by the GST rate. GST = Taxable value × Rate ÷ 100, and Invoice value = Taxable value + GST. Example: on a taxable value of ₹10,000 at 18%, GST is ₹1,800 and the invoice value is ₹11,800. The taxable value is generally the transaction value under section 15 of the CGST Act, 2017."
+      }
     },
     {
       "@type": "Question",
       "name": "How do I remove GST from a GST-inclusive price?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Use the reverse formula: GST = Inclusive price × Rate ÷ (100 + Rate), and Taxable value = Inclusive price × 100 ÷ (100 + Rate). Example: for ₹11,800 inclusive of 18% GST, GST is ₹1,800 and the taxable value is ₹10,000. Deducting 18% of ₹11,800 directly (₹2,124) is a common mistake." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the reverse formula: GST = Inclusive price × Rate ÷ (100 + Rate), and Taxable value = Inclusive price × 100 ÷ (100 + Rate). Example: for ₹11,800 inclusive of 18% GST, GST is ₹1,800 and the taxable value is ₹10,000. Deducting 18% of ₹11,800 directly (₹2,124) is a common mistake."
+      }
     },
     {
       "@type": "Question",
       "name": "When is CGST + SGST charged and when is IGST charged?",
-      "acceptedAnswer": { "@type": "Answer", "text": "If the location of the supplier and the place of supply are in the same State, the supply is intra-State and CGST + SGST apply in equal halves (in a Union territory without legislature, CGST + UTGST). If they are in different States or Union territories, the supply is inter-State and IGST applies at the full rate. Imports and supplies to or by an SEZ unit or developer are treated as inter-State supplies. See sections 7 and 8 of the IGST Act, 2017." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If the location of the supplier and the place of supply are in the same State, the supply is intra-State and CGST + SGST apply in equal halves (in a Union territory without legislature, CGST + UTGST). If they are in different States or Union territories, the supply is inter-State and IGST applies at the full rate. Imports and supplies to or by an SEZ unit or developer are treated as inter-State supplies. See sections 7 and 8 of the IGST Act, 2017."
+      }
     },
     {
       "@type": "Question",
-      "name": "What are the main GST rates from 22 September 2025?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Following the 56th GST Council meeting, the main slabs from 22 September 2025 are 5% (merit rate) and 18% (standard rate), with a special 40% rate for select luxury and sin goods. Nil rate, 3% (gold and silver) and 0.25% (rough precious stones) continue. The earlier 12% and 28% slabs were largely merged. The rate for a specific item depends on its HSN or SAC classification in the CBIC rate notifications, so always check the notification for your item." }
+      "name": "What GST rates apply from 22 September 2025?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Following the 56th GST Council meeting, the main slabs from 22 September 2025 are 5% (merit rate) and 18% (standard rate), with a special 40% rate for select luxury and sin goods. Special rates continue for specific supplies, for example 3% on gold, silver and jewellery, 0.25% on rough precious and semi-precious stones, 0.1% on supplies to merchant exporters subject to the notified conditions, and 1.5% or 7.5% on residential construction with one-third of the amount deemed to be land value (effective 1% or 5%). The earlier 12% and 28% slabs were largely merged. The rate for a specific item depends on its HSN or SAC classification in the CBIC rate notifications, so always check the notification for your item."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is GST charged on MRP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. GST is charged on the transaction value, that is, the price actually paid or payable (section 15 of the CGST Act), not on MRP. MRP is the maximum retail price printed on a package under the Legal Metrology (Packaged Commodities) Rules, 2011, and it already includes all taxes. If goods are sold at MRP, Taxable value = MRP × 100 ÷ (100 + Rate). Example: an item with an MRP of ₹118 at 18% has a taxable value of ₹100 and GST of ₹18. If it is sold below MRP, use the price actually charged. Unlike the earlier central excise law, GST has no MRP-based valuation with abatement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the margin scheme for second-hand goods?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under Rule 32(5) of the CGST Rules, 2017, a person dealing in buying and selling second-hand goods (used goods sold as such or after minor processing that does not change their nature) who has not availed input tax credit on the purchase pays GST only on the margin: Value of supply = Selling price − Purchase price. If the margin is negative, it is ignored and no GST is payable. Example: a used phone bought for ₹10,000 and sold for ₹12,000 is taxed on a margin of ₹2,000."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is GST calculated on the sale of a used car under the margin scheme?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For old and used motor vehicles, the margin method was prescribed by Notification No. 8/2018-Central Tax (Rate). A registered person who has claimed depreciation on the vehicle under the Income-tax Act pays GST on the difference between the sale consideration and the depreciated value on the date of supply; if the difference is negative, it is ignored. Others take the selling price minus the purchase price. Check the notification in force on the date of sale for the applicable rate."
+      }
     },
     {
       "@type": "Question",
       "name": "How is GST rounded off?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Section 170 of the CGST Act, 2017 provides that tax, interest, penalty and other amounts payable are rounded off to the nearest rupee: 50 paise or more is rounded up to one rupee, and less than 50 paise is ignored. Turn on the rounding option in this calculator to apply this to each tax head separately." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Section 170 of the CGST Act, 2017 provides that tax, interest, penalty and other amounts payable are rounded off to the nearest rupee: 50 paise or more is rounded up to one rupee, and less than 50 paise is ignored. Turn on the rounding option in this calculator to apply this to each tax head separately."
+      }
     },
     {
       "@type": "Question",
       "name": "Is GST charged on the amount before or after discount?",
-      "acceptedAnswer": { "@type": "Answer", "text": "A discount given before or at the time of supply and recorded in the invoice is excluded from the value of supply under section 15(3)(a) of the CGST Act, so GST is charged on the discounted price. A discount given after supply is excluded only if the conditions of section 15(3)(b) are met. Enter the price after an invoice-level discount in this calculator." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A discount given before or at the time of supply and recorded in the invoice is excluded from the value of supply under section 15(3)(a) of the CGST Act, so GST is charged on the discounted price. A discount given after supply is excluded only if the conditions of section 15(3)(b) are met. Enter the price after an invoice-level discount in this calculator."
+      }
     },
     {
       "@type": "Question",
       "name": "Can I use this calculator for reverse charge supplies?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Under reverse charge (section 9(3) or 9(4) of the CGST Act, and section 5(3) or 5(4) of the IGST Act) the tax is computed in the same way, but it is paid by the recipient and not collected by the supplier on the invoice." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Under reverse charge (section 9(3) or 9(4) of the CGST Act, and section 5(3) or 5(4) of the IGST Act) the tax is computed in the same way, but it is paid by the recipient and not collected by the supplier on the invoice."
+      }
     }
   ]
 }
@@ -176,6 +221,10 @@ button,input,select{font:inherit;color:inherit}
 .chip.legacy[aria-pressed="true"]{color:var(--olive-ink)}
 .sub{font-size:.75rem;color:var(--text2);margin:10px 0 6px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1.3fr .8fr 1fr;gap:12px}
+[hidden]{display:none!important}
+.mini span[aria-hidden]{margin-right:2px}
+.tog+.tog{margin-top:10px}
 .mini{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:10px;background:var(--surface2);padding:0 10px}
 .mini input{width:100%;border:0;background:transparent;padding:9px 4px;font-weight:600;outline:none}
 .mini span{color:var(--text2);font-weight:600}
@@ -225,7 +274,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .foot a{color:var(--bar-acc);text-decoration:none;font-weight:600}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1f2006;color:#fff;padding:10px 18px;border-radius:10px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:600}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-@media(max-width:560px){.lblx{display:none}.seg.three{grid-template-columns:1fr}.card{padding:16px}.res{position:static}}
+@media(max-width:560px){.row3{grid-template-columns:1fr 1fr}.row3>div:first-child{grid-column:1/-1}.lblx{display:none}.seg.three{grid-template-columns:1fr}.card{padding:16px}.res{position:static}}
 @media print{.hdr,.acts,.cmp,.faq,.foot,.badges,form .fld:not(.keep){display:none!important}.grid{grid-template-columns:1fr}.card{box-shadow:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -267,10 +316,12 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 <main class="wrap" id="main" tabindex="-1" data-tu-skip-target>
   <section class="intro">
     <h1>GST <span class="hl">Calculator</span></h1>
-    <p>Add GST to a price or take it out of a GST-inclusive price. See the CGST, SGST/UTGST or IGST split, round off under section 170, and compare every rate at once.</p>
+    <p>Add or remove GST, work back the taxable value from MRP, or compute GST on the margin for second-hand goods. See the CGST, SGST/UTGST or IGST split, round off under section 170, and compare every rate at once.</p>
     <div class="badges">
       <span class="badge">Rates effective 22 Sep 2025</span>
       <span class="badge">CGST · SGST · UTGST · IGST</span>
+      <span class="badge">MRP based</span>
+      <span class="badge">Margin scheme – Rule 32(5)</span>
       <span class="badge">s.170 rounding</span>
       <span class="badge">Works offline</span>
     </div>
@@ -280,39 +331,99 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
     <form class="card" id="gstForm" onsubmit="return false" aria-label="GST inputs">
       <h2><span aria-hidden="true">🧮</span> Enter details</h2>
 
-      <div class="fld keep">
-        <label class="lbl" for="amt">Amount</label>
-        <div class="amt-box"><span aria-hidden="true">₹</span><input id="amt" inputmode="decimal" autocomplete="off" placeholder="0" value="10,000" aria-describedby="amtHint"/></div>
-        <div class="hint" id="amtHint"></div>
+      <div class="fld">
+        <span class="lbl" id="calcL">Calculation type</span>
+        <div class="seg three" role="group" aria-labelledby="calcL">
+          <button type="button" data-calc="std" aria-pressed="true">Standard<small>Add / remove GST</small></button>
+          <button type="button" data-calc="mrp" aria-pressed="false">MRP based<small>Work back from MRP</small></button>
+          <button type="button" data-calc="mar" aria-pressed="false">Margin scheme<small>Second-hand goods</small></button>
+        </div>
       </div>
 
-      <div class="fld">
-        <span class="lbl" id="modeL">Amount is</span>
-        <div class="seg" role="group" aria-labelledby="modeL">
-          <button type="button" data-mode="excl" aria-pressed="true">Excluding GST<small>Add GST</small></button>
-          <button type="button" data-mode="incl" aria-pressed="false">Including GST<small>Remove GST</small></button>
+      <!-- Standard -->
+      <div data-panel="std">
+        <div class="fld keep">
+          <label class="lbl" for="amt">Amount</label>
+          <div class="amt-box"><span aria-hidden="true">₹</span><input id="amt" class="money" inputmode="decimal" autocomplete="off" placeholder="0" value="10,000" aria-describedby="amtHint"/></div>
+          <div class="hint" id="amtHint"></div>
+        </div>
+        <div class="fld">
+          <span class="lbl" id="modeL">Amount is</span>
+          <div class="seg" role="group" aria-labelledby="modeL">
+            <button type="button" data-mode="excl" aria-pressed="true">Excluding GST<small>Add GST</small></button>
+            <button type="button" data-mode="incl" aria-pressed="false">Including GST<small>Remove GST</small></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MRP based -->
+      <div data-panel="mrp" hidden>
+        <div class="fld keep">
+          <div class="row3">
+            <div>
+              <label class="lbl" for="mrp">MRP per unit</label>
+              <div class="mini"><span aria-hidden="true">₹</span><input id="mrp" class="money" inputmode="decimal" autocomplete="off" value="118"/></div>
+            </div>
+            <div>
+              <label class="lbl" for="qty">Quantity</label>
+              <div class="mini"><input id="qty" inputmode="decimal" autocomplete="off" value="1"/></div>
+            </div>
+            <div>
+              <label class="lbl" for="disc">Discount on MRP</label>
+              <div class="mini"><input id="disc" inputmode="decimal" autocomplete="off" placeholder="0"/><span>%</span></div>
+            </div>
+          </div>
+          <div class="hint">MRP includes all taxes. GST is charged on the price actually charged (s.15, CGST Act), so the taxable value is worked back from MRP less any discount shown on the invoice.</div>
+        </div>
+      </div>
+
+      <!-- Margin scheme -->
+      <div data-panel="mar" hidden>
+        <div class="fld keep">
+          <div class="row2">
+            <div>
+              <label class="lbl" for="cost" id="costL">Purchase price</label>
+              <div class="mini"><span aria-hidden="true">₹</span><input id="cost" class="money" inputmode="decimal" autocomplete="off" value="4,00,000"/></div>
+            </div>
+            <div>
+              <label class="lbl" for="sp">Selling price</label>
+              <div class="mini"><span aria-hidden="true">₹</span><input id="sp" class="money" inputmode="decimal" autocomplete="off" value="4,50,000"/></div>
+            </div>
+          </div>
+        </div>
+        <div class="fld">
+          <label class="tog"><input type="checkbox" id="spIncl" checked/> <span>Selling price includes GST <small style="color:var(--text2)">(GST worked back from the margin)</small></span></label>
+          <label class="tog" style="margin-top:10px"><input type="checkbox" id="dep"/> <span>Used motor vehicle on which depreciation was claimed under the Income-tax Act <small style="color:var(--text2)">(use depreciated value instead of purchase price)</small></span></label>
+          <div class="hint">Available only if no input tax credit was taken on the purchase (Rule 32(5), CGST Rules). If the margin is negative, it is ignored and no GST is payable.</div>
         </div>
       </div>
 
       <div class="fld">
         <span class="lbl" id="rateL">GST rate</span>
-        <div class="chips" role="group" aria-labelledby="rateL" id="rateChips">
+        <div class="chips" role="group" aria-labelledby="rateL">
           <button type="button" class="chip" data-rate="0">0%</button>
-          <button type="button" class="chip" data-rate="0.25">0.25%</button>
-          <button type="button" class="chip" data-rate="3">3%</button>
           <button type="button" class="chip" data-rate="5">5%</button>
           <button type="button" class="chip" data-rate="18" aria-pressed="true">18%</button>
           <button type="button" class="chip" data-rate="40">40%</button>
         </div>
-        <div class="sub">Earlier slabs (invoices before 22 Sep 2025 or items still notified at these rates)</div>
+        <div class="sub">Special rates (e.g. supplies to merchant exporters, precious stones, gold &amp; jewellery, residential construction)</div>
+        <div class="chips" role="group" aria-label="Special GST rates">
+          <button type="button" class="chip" data-rate="0.1">0.1%</button>
+          <button type="button" class="chip" data-rate="0.25">0.25%</button>
+          <button type="button" class="chip" data-rate="1">1%</button>
+          <button type="button" class="chip" data-rate="1.5">1.5%</button>
+          <button type="button" class="chip" data-rate="3">3%</button>
+          <button type="button" class="chip" data-rate="7.5">7.5%</button>
+        </div>
+        <div class="sub">Earlier slabs (supplies before 22 Sep 2025, or items still notified at these rates)</div>
         <div class="chips" role="group" aria-label="Earlier GST rates">
           <button type="button" class="chip legacy" data-rate="12">12%</button>
           <button type="button" class="chip legacy" data-rate="28">28%</button>
         </div>
         <div class="row2" style="margin-top:12px">
           <div>
-            <label class="lbl" for="custom">Custom rate</label>
-            <div class="mini"><input id="custom" inputmode="decimal" placeholder="e.g. 1.5" autocomplete="off"/><span>%</span></div>
+            <label class="lbl" for="custom">Any other rate</label>
+            <div class="mini"><input id="custom" inputmode="decimal" placeholder="e.g. 6" autocomplete="off"/><span>%</span></div>
           </div>
           <div>
             <label class="lbl" for="cess">Cess (if any)</label>
@@ -363,7 +474,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
         <tbody id="cmpBody"></tbody>
       </table>
     </div>
-    <div class="note">Tap a row to use that rate. Cess is not included in this table.</div>
+    <div class="note">Uses the calculation type and amounts entered above. Tap a row to use that rate. Cess is not included in this table.</div>
   </section>
 
   <section class="faq" id="faq" aria-labelledby="faqH">
@@ -381,8 +492,20 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
       <p>If the location of the supplier and the place of supply are in the same State, the supply is intra-State and CGST + SGST apply in equal halves (in a Union territory without legislature, CGST + UTGST). If they are in different States or Union territories, the supply is inter-State and IGST applies at the full rate. Imports and supplies to or by an SEZ unit or developer are treated as inter-State supplies. See sections 7 and 8 of the IGST Act, 2017.</p>
     </details>
     <details>
-      <summary>What are the main GST rates from 22 September 2025?</summary>
-      <p>Following the 56th GST Council meeting, the main slabs from 22 September 2025 are 5% (merit rate) and 18% (standard rate), with a special 40% rate for select luxury and sin goods. Nil rate, 3% (gold and silver) and 0.25% (rough precious stones) continue. The earlier 12% and 28% slabs were largely merged. The rate for a specific item depends on its HSN or SAC classification in the CBIC rate notifications, so always check the notification for your item.</p>
+      <summary>What GST rates apply from 22 September 2025?</summary>
+      <p>Following the 56th GST Council meeting, the main slabs from 22 September 2025 are 5% (merit rate) and 18% (standard rate), with a special 40% rate for select luxury and sin goods. Special rates continue for specific supplies, for example 3% on gold, silver and jewellery, 0.25% on rough precious and semi-precious stones, 0.1% on supplies to merchant exporters subject to the notified conditions, and 1.5% or 7.5% on residential construction with one-third of the amount deemed to be land value (effective 1% or 5%). The earlier 12% and 28% slabs were largely merged. The rate for a specific item depends on its HSN or SAC classification in the CBIC rate notifications, so always check the notification for your item.</p>
+    </details>
+    <details>
+      <summary>Is GST charged on MRP?</summary>
+      <p>No. GST is charged on the transaction value, that is, the price actually paid or payable (section 15 of the CGST Act), not on MRP. MRP is the maximum retail price printed on a package under the Legal Metrology (Packaged Commodities) Rules, 2011, and it already includes all taxes. If goods are sold at MRP, Taxable value = MRP × 100 ÷ (100 + Rate). Example: an item with an MRP of ₹118 at 18% has a taxable value of ₹100 and GST of ₹18. If it is sold below MRP, use the price actually charged. Unlike the earlier central excise law, GST has no MRP-based valuation with abatement.</p>
+    </details>
+    <details>
+      <summary>What is the margin scheme for second-hand goods?</summary>
+      <p>Under Rule 32(5) of the CGST Rules, 2017, a person dealing in buying and selling second-hand goods (used goods sold as such or after minor processing that does not change their nature) who has not availed input tax credit on the purchase pays GST only on the margin: Value of supply = Selling price − Purchase price. If the margin is negative, it is ignored and no GST is payable. Example: a used phone bought for ₹10,000 and sold for ₹12,000 is taxed on a margin of ₹2,000.</p>
+    </details>
+    <details>
+      <summary>How is GST calculated on the sale of a used car under the margin scheme?</summary>
+      <p>For old and used motor vehicles, the margin method was prescribed by Notification No. 8/2018-Central Tax (Rate). A registered person who has claimed depreciation on the vehicle under the Income-tax Act pays GST on the difference between the sale consideration and the depreciated value on the date of supply; if the difference is negative, it is ignored. Others take the selling price minus the purchase price. Check the notification in force on the date of sale for the applicable rate.</p>
     </details>
     <details>
       <summary>How is GST rounded off?</summary>
@@ -409,16 +532,20 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 (function(){
   'use strict';
   var $ = function(id){ return document.getElementById(id); };
-  var S = { amt:10000, mode:'excl', rate:18, cess:0, type:'intra', round:false };
+  var DEF = { calc:'std', amt:10000, mode:'excl', rate:18, cess:0, type:'intra', round:false,
+              mrp:118, qty:1, disc:0, cost:400000, sp:450000, spIncl:true, dep:false };
+  var S = Object.assign({}, DEF);
   var CMP_RATES = [0.25, 3, 5, 12, 18, 28, 40];
   var LEGACY = { 12:1, 28:1 };
 
   /* ── number helpers ── */
   function r2(x){ return Math.round((x + Number.EPSILON) * 100) / 100; }
-  function r170(x){ var p = r2(x); return Math.floor(p + 0.5); }        // ≥ 50 paise up, else down
-  function fmt(x){ return '₹' + x.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function r170(x){ return Math.floor(r2(x) + 0.5); }          // s.170: 50 paise or more up, else down
+  function fmt(x){ return (x < 0 ? '−₹' : '₹') + Math.abs(x).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function plain(x){ return Math.abs(x).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}); }
   function pct(x){ return (+x.toFixed(4)) + '%'; }
   function num(s){ s = String(s).replace(/[,₹\s]/g,''); var n = parseFloat(s); return isFinite(n) && n >= 0 ? n : 0; }
+  function indian(n){ return n.toLocaleString('en-IN', {maximumFractionDigits:2}); }
 
   var ONES = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
   var TENS = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
@@ -443,84 +570,125 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
     return '';
   }
 
-  /* ── core calculation ── */
-  function compute(amt, mode, rate, cess, type, round){
-    var f = round ? r170 : r2;
-    var base, gst, cessAmt, h1, h2, ig;
-    if (mode === 'excl') base = amt;
-    else base = amt * 100 / (100 + rate + cess);
-    gst = base * rate / 100;
-    cessAmt = base * cess / 100;
-    if (type === 'inter'){ ig = f(gst); h1 = h2 = 0; }
-    else { h1 = f(gst/2); h2 = f(gst/2); ig = 0; }
-    cessAmt = f(cessAmt);
-    var tax = r2(h1 + h2 + ig);
-    if (mode === 'excl'){ base = r2(base); }
-    else { base = r2(amt - tax - cessAmt); }
-    return { base:base, h1:h1, h2:h2, ig:ig, gst:tax, cess:cessAmt, total:r2(base + tax + cessAmt) };
+  /* ── tax engine ──
+     addTax : value is exclusive of GST → tax on top
+     backOut: gross is inclusive of GST + cess → taxable value = gross × 100 ÷ (100 + rate + cess) */
+  function heads(gst, cessRaw, type, round){
+    var f = round ? r170 : r2, h = { h1:0, h2:0, ig:0 };
+    if (type === 'inter') h.ig = f(gst); else { h.h1 = f(gst/2); h.h2 = f(gst/2); }
+    h.cess = f(cessRaw);
+    h.gst = r2(h.h1 + h.h2 + h.ig);
+    return h;
+  }
+  function addTax(value, rate, cess, type, round){
+    var h = heads(value * rate / 100, value * cess / 100, type, round);
+    h.base = r2(value); h.total = r2(h.base + h.gst + h.cess); return h;
+  }
+  function backOut(gross, rate, cess, type, round){
+    var raw = gross * 100 / (100 + rate + cess);
+    var h = heads(raw * rate / 100, raw * cess / 100, type, round);
+    h.base = r2(gross - h.gst - h.cess); h.total = r2(gross); return h;
+  }
+
+  /* compute(state, rate, cess) → { base, gst, cess, total, rows, big, formula } */
+  function compute(st, rate, cess){
+    var R, rows = [], big, formula, rc = rate + cess;
+    if (st.calc === 'mrp'){
+      var listV = st.mrp * st.qty, dAmt = listV * st.disc / 100, gross = r2(listV - dAmt);
+      R = backOut(gross, rate, cess, st.type, st.round);
+      rows.push(['MRP × quantity', r2(listV), indian(st.mrp) + ' × ' + indian(st.qty), 'muted']);
+      if (st.disc) { rows.push(['Less: discount on MRP', -r2(dAmt), pct(st.disc), 'muted']); rows.push(['Price charged (incl. GST)', gross, '', 'muted']); }
+      rows.push(['Taxable value', R.base, st.qty > 1 ? fmt(r2(R.base / st.qty)) + '/unit' : '']);
+      R.inv = gross;
+      big = ['Taxable value (excl. GST)', R.base];
+      formula = 'Price charged = ' + indian(listV) + (st.disc ? ' − ' + pct(st.disc) : '') + ' = ' + plain(gross)
+              + '\nTaxable value = ' + plain(gross) + ' × 100 ÷ (100 + ' + rc + ') = ' + plain(R.base)
+              + '\nGST = ' + plain(gross) + ' − ' + plain(R.base) + ' = ' + plain(r2(R.gst + R.cess));
+    } else if (st.calc === 'mar'){
+      var margin = r2(st.sp - st.cost), m = Math.max(margin, 0);
+      R = st.spIncl ? backOut(m, rate, cess, st.type, st.round) : addTax(m, rate, cess, st.type, st.round);
+      rows.push(['Selling price', st.sp, st.spIncl ? 'incl. GST' : 'excl. GST', 'muted']);
+      rows.push([st.dep ? 'Less: depreciated value' : 'Less: purchase price', -st.cost, '', 'muted']);
+      rows.push(['Margin', margin, margin < 0 ? 'negative – ignored' : '', 'muted']);
+      rows.push(['Taxable value (on margin)', R.base, '']);
+      R.inv = st.spIncl ? st.sp : r2(st.sp + R.gst + R.cess);
+      big = ['GST payable on margin', r2(R.gst + R.cess)];
+      formula = 'Margin = ' + indian(st.sp) + ' − ' + indian(st.cost) + ' = ' + (margin < 0 ? '−' : '') + plain(margin)
+              + (margin <= 0 ? '\nMargin is nil or negative → value of supply is nil, no GST payable.'
+              : st.spIncl ? '\nTaxable value = ' + plain(m) + ' × 100 ÷ (100 + ' + rc + ') = ' + plain(R.base) + '\nGST = ' + plain(m) + ' − ' + plain(R.base) + ' = ' + plain(r2(R.gst + R.cess))
+              : '\nGST = ' + plain(m) + ' × ' + rc + ' ÷ 100 = ' + plain(r2(R.gst + R.cess)));
+    } else {
+      R = st.mode === 'excl' ? addTax(st.amt, rate, cess, st.type, st.round) : backOut(st.amt, rate, cess, st.type, st.round);
+      rows.push(['Taxable value', R.base, '']);
+      R.inv = R.total;
+      big = st.mode === 'excl' ? ['Invoice value (incl. GST)', R.total] : ['Taxable value (excl. GST)', R.base];
+      var a = indian(st.amt), g = plain(r2(R.gst + R.cess));
+      formula = st.mode === 'excl'
+        ? 'GST = ' + a + ' × ' + rc + ' ÷ 100 = ' + g + '\nInvoice = ' + a + ' + ' + g + ' = ' + plain(R.total)
+        : 'GST = ' + a + ' × ' + rc + ' ÷ (100 + ' + rc + ') = ' + g + '\nTaxable = ' + a + ' − ' + g + ' = ' + plain(R.base);
+    }
+    var half = pct(rate/2);
+    if (st.type === 'inter') rows.push(['IGST', R.ig, pct(rate)]);
+    else { rows.push(['CGST', R.h1, half]); rows.push([st.type === 'ut' ? 'UTGST' : 'SGST', R.h2, half]); }
+    if (cess) rows.push(['Cess', R.cess, pct(cess)]);
+    rows.push(['Total GST' + (cess ? ' + cess' : ''), r2(R.gst + R.cess), '', 'muted']);
+    rows.push(['Invoice value', R.inv, '', 'tot']);
+    if (st.round) formula += '\nEach tax head rounded to the nearest rupee (s.170).';
+    R.rows = rows; R.big = big; R.formula = formula;
+    return R;
   }
 
   /* ── render ── */
-  var srT;
+  var LAST, srT;
   function render(){
-    var R = compute(S.amt, S.mode, S.rate, S.cess, S.type, S.round);
-    var half = pct(S.rate/2), full = pct(S.rate);
-    var rows = [];
-    rows.push(['Taxable value', R.base, '']);
-    if (S.type === 'inter') rows.push(['IGST', R.ig, full]);
-    else { rows.push(['CGST', R.h1, half]); rows.push([S.type === 'ut' ? 'UTGST' : 'SGST', R.h2, half]); }
-    if (S.cess) rows.push(['Cess', R.cess, pct(S.cess)]);
-    var html = rows.map(function(r){ return '<tr><td>' + r[0] + (r[2] ? '<span class="tag">' + r[2] + '</span>' : '') + '</td><td>' + fmt(r[1]) + '</td></tr>'; }).join('');
-    html += '<tr class="muted"><td>Total GST' + (S.cess ? ' + cess' : '') + '</td><td>' + fmt(r2(R.gst + R.cess)) + '</td></tr>';
-    html += '<tr class="tot"><td>Invoice value</td><td>' + fmt(R.total) + '</td></tr>';
-    $('brk').innerHTML = html;
-
-    if (S.mode === 'excl'){ $('bigK').textContent = 'Invoice value (incl. GST)'; $('bigV').textContent = fmt(R.total); $('bigW').textContent = rupeesInWords(R.total); }
-    else { $('bigK').textContent = 'Taxable value (excl. GST)'; $('bigV').textContent = fmt(R.base); $('bigW').textContent = rupeesInWords(R.base); }
-
-    var rc = S.rate + S.cess, a = S.amt.toLocaleString('en-IN');
-    $('formula').textContent = S.mode === 'excl'
-      ? 'GST = ' + a + ' × ' + rc + ' ÷ 100 = ' + fmt(r2(R.gst + R.cess)).slice(1) + '\nInvoice = ' + a + ' + ' + fmt(r2(R.gst + R.cess)).slice(1) + ' = ' + fmt(R.total).slice(1)
-      : 'GST = ' + a + ' × ' + rc + ' ÷ (100 + ' + rc + ') = ' + fmt(r2(R.gst + R.cess)).slice(1) + '\nTaxable = ' + a + ' − ' + fmt(r2(R.gst + R.cess)).slice(1) + ' = ' + fmt(R.base).slice(1);
-    if (S.round) $('formula').textContent += '\nEach tax head rounded to the nearest rupee (s.170).';
+    var R = compute(S, S.rate, S.cess);
+    $('brk').innerHTML = R.rows.map(function(r){
+      return '<tr' + (r[3] ? ' class="' + r[3] + '"' : '') + '><td>' + r[0] + (r[2] ? '<span class="tag">' + r[2] + '</span>' : '') + '</td><td>' + fmt(r[1]) + '</td></tr>';
+    }).join('');
+    $('bigK').textContent = R.big[0];
+    $('bigV').textContent = fmt(R.big[1]);
+    $('bigW').textContent = rupeesInWords(R.big[1]);
+    $('formula').textContent = R.formula;
 
     $('amtHint').textContent = lakhHint(S.amt);
+    $('costL').textContent = S.dep ? 'Depreciated value' : 'Purchase price';
     $('typeHint').textContent = S.type === 'inter'
       ? 'Supplier and place of supply in different States/UTs, imports, and SEZ supplies (s.7, IGST Act).'
       : S.type === 'ut'
       ? 'UTs without legislature, e.g. Chandigarh, Ladakh, Lakshadweep (s.8, IGST Act).'
       : 'Supplier and place of supply in the same State (s.8, IGST Act).';
 
-    $('cmpBody').innerHTML = CMP_RATES.map(function(rt){
-      var c = compute(S.amt, S.mode, rt, 0, S.type, S.round);
-      return '<tr data-rate="' + rt + '"' + (rt === S.rate ? ' class="on"' : '') + ' tabindex="0" role="button" aria-label="Use ' + rt + '% rate"><td>' + rt + '%' + (LEGACY[rt] ? ' <span style="font-size:.72rem;color:var(--text2)">(earlier)</span>' : '') + '</td><td>' + fmt(c.base) + '</td><td>' + fmt(c.gst) + '</td><td>' + fmt(c.total) + '</td></tr>';
+    var rates = CMP_RATES.indexOf(S.rate) > -1 || S.rate === 0 ? CMP_RATES : CMP_RATES.concat(S.rate).sort(function(a,b){ return a - b; });
+    $('cmpBody').innerHTML = rates.map(function(rt){
+      var c = compute(S, rt, 0);
+      return '<tr data-rate="' + rt + '"' + (rt === S.rate ? ' class="on"' : '') + ' tabindex="0" role="button" aria-label="Use ' + rt + '% rate"><td>' + rt + '%' + (LEGACY[rt] ? ' <span style="font-size:.72rem;color:var(--text2)">(earlier)</span>' : '') + '</td><td>' + fmt(c.base) + '</td><td>' + fmt(c.gst) + '</td><td>' + fmt(c.inv) + '</td></tr>';
     }).join('');
 
+    document.querySelectorAll('[data-calc]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.calc === S.calc); });
+    document.querySelectorAll('[data-panel]').forEach(function(p){ p.hidden = p.dataset.panel !== S.calc; });
     document.querySelectorAll('[data-mode]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.mode === S.mode); });
     document.querySelectorAll('[data-type]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.type === S.type); });
     document.querySelectorAll('.chip[data-rate]').forEach(function(b){ b.setAttribute('aria-pressed', +b.dataset.rate === S.rate); });
 
+    LAST = R;
     $('waBtn').href = 'https://wa.me/?text=' + encodeURIComponent(summary(R) + '\n' + shareUrl());
     clearTimeout(srT);
     srT = setTimeout(function(){
-      $('tu-gst-sr').textContent = 'Taxable value ' + fmt(R.base) + ', GST ' + fmt(R.gst) + ', invoice value ' + fmt(R.total) + '.';
+      $('tu-gst-sr').textContent = R.big[0] + ' ' + fmt(R.big[1]) + '. Total GST ' + fmt(r2(R.gst + R.cess)) + ', invoice value ' + fmt(R.inv) + '.';
     }, 600);
-    LAST = R;
   }
-  var LAST;
 
+  var CALC_NAME = { std:'Standard', mrp:'MRP based', mar:'Margin scheme' };
   function summary(R){
-    var L = ['GST Calculation (' + pct(S.rate) + ', ' + (S.type === 'inter' ? 'IGST' : S.type === 'ut' ? 'CGST + UTGST' : 'CGST + SGST') + ')',
-      'Taxable value: ' + fmt(R.base)];
-    if (S.type === 'inter') L.push('IGST: ' + fmt(R.ig));
-    else { L.push('CGST: ' + fmt(R.h1)); L.push((S.type === 'ut' ? 'UTGST: ' : 'SGST: ') + fmt(R.h2)); }
-    if (S.cess) L.push('Cess: ' + fmt(R.cess));
-    L.push('Invoice value: ' + fmt(R.total));
+    var L = ['GST Calculation – ' + CALC_NAME[S.calc] + ' (' + pct(S.rate) + ', ' + (S.type === 'inter' ? 'IGST' : S.type === 'ut' ? 'CGST + UTGST' : 'CGST + SGST') + ')'];
+    R.rows.forEach(function(r){ L.push(r[0] + ': ' + fmt(r[1]) + (r[2] ? ' (' + r[2] + ')' : '')); });
     L.push('— taxationupdates.com/GST-CALCULATOR.html');
     return L.join('\n');
   }
+  var KEYS = { std:['amt','mode'], mrp:['mrp','qty','disc'], mar:['cost','sp','spIncl','dep'] };
   function shareUrl(){
-    var q = new URLSearchParams({ amt:S.amt, rate:S.rate, mode:S.mode, type:S.type });
+    var q = new URLSearchParams({ calc:S.calc, rate:S.rate, type:S.type });
+    KEYS[S.calc].forEach(function(k){ q.set(k, typeof S[k] === 'boolean' ? (S[k] ? '1' : '0') : S[k]); });
     if (S.cess) q.set('cess', S.cess);
     if (S.round) q.set('round', '1');
     return 'https://taxationupdates.com/GST-CALCULATOR.html?' + q.toString();
@@ -533,39 +701,56 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
   }
 
   /* ── wiring ── */
-  var amtIn = $('amt');
-  amtIn.addEventListener('input', function(){
-    var raw = amtIn.value.replace(/[^\d.]/g,'');
-    var parts = raw.split('.'); if (parts.length > 2) raw = parts[0] + '.' + parts.slice(1).join('');
-    S.amt = num(raw);
-    var int = parts[0] ? Number(parts[0]).toLocaleString('en-IN') : '';
-    amtIn.value = raw.indexOf('.') > -1 ? int + '.' + raw.split('.')[1].slice(0,2) : int;
-    render();
-  });
+  function moneyInput(id, key){
+    var el = $(id);
+    el.addEventListener('input', function(){
+      var raw = el.value.replace(/[^\d.]/g,''), parts = raw.split('.');
+      if (parts.length > 2) raw = parts[0] + '.' + parts.slice(1).join('');
+      S[key] = num(raw);
+      var int = parts[0] ? Number(parts[0]).toLocaleString('en-IN') : '';
+      el.value = raw.indexOf('.') > -1 ? int + '.' + raw.split('.')[1].slice(0,2) : int;
+      render();
+    });
+  }
+  function plainInput(id, key, max){
+    $(id).addEventListener('input', function(){ var v = num(this.value); S[key] = v <= max ? v : 0; render(); });
+  }
+  moneyInput('amt','amt'); moneyInput('mrp','mrp'); moneyInput('cost','cost'); moneyInput('sp','sp');
+  plainInput('disc','disc',100); plainInput('cess','cess',300);
+  $('qty').addEventListener('input', function(){ S.qty = num(this.value) || 1; render(); });
+  $('custom').addEventListener('input', function(){ var v = this.value.trim(); if (v !== '' && num(v) <= 100) { S.rate = num(v); render(); } });
+  $('round').addEventListener('change', function(){ S.round = this.checked; render(); });
+  $('spIncl').addEventListener('change', function(){ S.spIncl = this.checked; render(); });
+  $('dep').addEventListener('change', function(){ S.dep = this.checked; render(); });
+  document.querySelectorAll('[data-calc]').forEach(function(b){ b.addEventListener('click', function(){ S.calc = b.dataset.calc; render(); }); });
   document.querySelectorAll('[data-mode]').forEach(function(b){ b.addEventListener('click', function(){ S.mode = b.dataset.mode; render(); }); });
   document.querySelectorAll('[data-type]').forEach(function(b){ b.addEventListener('click', function(){ S.type = b.dataset.type; render(); }); });
   document.querySelectorAll('.chip[data-rate]').forEach(function(b){ b.addEventListener('click', function(){ S.rate = +b.dataset.rate; $('custom').value = ''; render(); }); });
-  $('custom').addEventListener('input', function(){ var v = this.value.trim(); if (v !== '' && num(v) <= 100) { S.rate = num(v); render(); } });
-  $('cess').addEventListener('input', function(){ var v = num(this.value); S.cess = v <= 300 ? v : 0; render(); });
-  $('round').addEventListener('change', function(){ S.round = this.checked; render(); });
-  function pickRow(e){ var tr = e.target.closest('tr[data-rate]'); if (!tr) return; S.rate = +tr.dataset.rate; $('custom').value = ''; render(); }
+  function pickRow(e){ var tr = e.target.closest('tr[data-rate]'); if (!tr) return; S.rate = +tr.dataset.rate; $('custom').value = document.querySelector('.chip[data-rate="' + S.rate + '"]') ? '' : S.rate; render(); }
   $('cmpBody').addEventListener('click', pickRow);
   $('cmpBody').addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pickRow(e); } });
   $('copyBtn').addEventListener('click', function(){ copy(summary(LAST), 'Copied to clipboard'); });
   $('linkBtn').addEventListener('click', function(){ copy(shareUrl(), 'Link copied'); });
-  $('resetBtn').addEventListener('click', function(){
-    S = { amt:10000, mode:'excl', rate:18, cess:0, type:'intra', round:false };
-    amtIn.value = '10,000'; $('custom').value = ''; $('cess').value = ''; $('round').checked = false; render();
-  });
+
+  function syncInputs(){
+    $('amt').value = indian(S.amt); $('mrp').value = indian(S.mrp); $('qty').value = S.qty;
+    $('disc').value = S.disc || ''; $('cost').value = indian(S.cost); $('sp').value = indian(S.sp);
+    $('cess').value = S.cess || ''; $('round').checked = S.round; $('spIncl').checked = S.spIncl; $('dep').checked = S.dep;
+    $('custom').value = document.querySelector('.chip[data-rate="' + S.rate + '"]') ? '' : S.rate;
+  }
+  $('resetBtn').addEventListener('click', function(){ var c = S.calc; S = Object.assign({}, DEF, { calc:c }); syncInputs(); render(); });
 
   /* ── restore from shared link ── */
   var q = new URLSearchParams(location.search);
-  if (q.has('amt')) { S.amt = num(q.get('amt')); amtIn.value = S.amt.toLocaleString('en-IN'); }
-  if (q.has('rate')) { var rr = num(q.get('rate')); if (rr <= 100) { S.rate = rr; if (!document.querySelector('.chip[data-rate="' + rr + '"]')) $('custom').value = rr; } }
+  if (KEYS[q.get('calc')]) S.calc = q.get('calc');
+  ['amt','mrp','cost','sp','disc','cess'].forEach(function(k){ if (q.has(k)) S[k] = num(q.get(k)); });
+  if (q.has('qty')) S.qty = num(q.get('qty')) || 1;
+  if (q.has('rate') && num(q.get('rate')) <= 100) S.rate = num(q.get('rate'));
   if (q.get('mode') === 'incl') S.mode = 'incl';
   if (['intra','ut','inter'].indexOf(q.get('type')) > -1) S.type = q.get('type');
-  if (q.has('cess')) { S.cess = num(q.get('cess')); $('cess').value = S.cess || ''; }
-  if (q.get('round') === '1') { S.round = true; $('round').checked = true; }
+  if (q.has('spIncl')) S.spIncl = q.get('spIncl') === '1';
+  S.dep = q.get('dep') === '1'; S.round = q.get('round') === '1';
+  syncInputs();
 
   /* ── theme ── */
   function syncTheme(){ var d = document.documentElement.getAttribute('data-theme') === 'dark'; $('themeIc').textContent = d ? '☀️' : '🌙'; $('themeLbl').textContent = d ? ' Light' : ' Dark'; }
@@ -579,7 +764,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
   });
 
   render();
-  window.tuGst = { compute: compute, rupeesInWords: rupeesInWords, r170: r170 };
+  window.tuGst = { compute: compute, rupeesInWords: rupeesInWords, r170: r170, DEF: DEF };
 })();
 </script>
 <script src="/wa-init.js" defer></script>
