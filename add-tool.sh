@@ -126,26 +126,16 @@ index = read(index_path)
 if filename in index:
     print(f"  [index]     '{filename}' already in index.html — skipped")
 else:
-    # Count existing cards to pick the next t-class (cycles t1→t2→t3)
-    card_count = len(re.findall(r'class="portfolio-card', index))
-    t_class = f"t{(card_count % 3) + 1}"
-
     new_card = (
-        f'    <a href="{filename}" class="portfolio-card reveal">\n'
-        f'      <div class="p-thumb {t_class}">{emoji}</div>\n'
-        f'      <div class="p-body"><div class="p-tag">Tool</div>'
-        f'<h3>{tool_name}</h3><p>{description}</p></div>\n'
-        f'    </a>\n'
+        f'      <a href="/{filename}" class="portfolio-card">'
+        f'<h3>{tool_name}</h3><p>{description}</p></a>\n'
     )
-
-    # Insert before the closing tag of portfolio-grid
-    # The unique anchor is the </div> that closes .portfolio-grid followed by </section>
-    ANCHOR = '  </div>\n</section>\n\n\n<!-- ══════════ BLOG'
+    ANCHOR = '      <!-- add-tool: new cards go above this line -->'
     if ANCHOR in index:
-        index = index.replace(ANCHOR, new_card + '  </div>\n</section>\n\n\n<!-- ══════════ BLOG')
-        print(f"  [index]     Portfolio card inserted (class={t_class}, emoji={emoji})")
+        index = index.replace(ANCHOR, new_card + ANCHOR)
+        print("  [index]     Tool entry inserted")
     else:
-        print(f"  [index]     ⚠️  Could not find portfolio-grid anchor — add card manually")
+        print("  [index]     ⚠️  Could not find the add-tool marker — add the entry manually")
 
 write(index_path, index)
 

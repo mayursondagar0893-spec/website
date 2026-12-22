@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GSTR-2B Reconciliation – Taxation Updates</title>
+  <meta name="description" content="Match your purchase register with GSTR-2B in the browser: matches, value differences, missing invoices, supplier messages and an Excel working paper. Files are never uploaded."/>
+  <meta property="og:title" content="GSTR-2B Reconciliation – Taxation Updates"/>
+  <meta property="og:description" content="Match your purchase register with GSTR-2B in the browser: matches, value differences, missing invoices, supplier messages and an Excel working paper. Files are never uploaded."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://taxationupdates.com/GST-2B-RECONCILIATION.html"/>
+  <meta property="og:image" content="https://taxationupdates.com/og-cover.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:site" content="@TaxationUpdates"/>
+  <meta name="twitter:title" content="GSTR-2B Reconciliation – Taxation Updates"/>
+  <meta name="twitter:description" content="Match your purchase register with GSTR-2B in the browser: matches, value differences, missing invoices, supplier messages and an Excel working paper. Files are never uploaded."/>
+  <meta name="twitter:image" content="https://taxationupdates.com/og-cover.png"/>
+  <link rel="canonical" href="https://taxationupdates.com/GST-2B-RECONCILIATION.html"/>
+  <link rel="stylesheet" href="/brand-icons.css"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png"/>
+  <link rel="icon" type="image/svg+xml" href="/icons/logo.svg"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png"/>
+  <meta name="theme-color" content="#adb11f"/>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YC101DVMH7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YC101DVMH7');
+  </script>
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"GSTR-2B Reconciliation","url":"https://taxationupdates.com/GST-2B-RECONCILIATION.html","description":"Match your purchase register with GSTR-2B in the browser: matches, value differences, missing invoices, supplier messages and an Excel working paper. Files are never uploaded.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Person","@id":"https://taxationupdates.com/#person","name":"CA Mayur J Sondagar"}}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --paper:#f5f7ef; --sheet:#ffffff; --ink:#1c2010; --soft:#565c44; --rule:#d5dac3; --rule-strong:#a4ab8a;
+  --brand:#adb11f; --brand-ink:#5b5e0c; --tint:#eaedcf; --alert:#9c3519; --good:#246b3c; --review:#8a5a00;
+  --font:'Anek Latin',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --nav-bg:rgba(245,247,239,.94);
+  /* names used by shared markup */
+  --olive-ink:var(--brand-ink); --text-soft:var(--soft); --text:var(--ink);
+}
+[data-theme="dark"]{
+  --paper:#14170e; --sheet:#1d2115; --ink:#eef0e0; --soft:#aeb399; --rule:#353b27; --rule-strong:#626a4a;
+  --brand:#b9bd2e; --brand-ink:#d3d74e; --tint:#2c311b; --alert:#f39b80; --good:#8fd3a4; --review:#f0c36a; --nav-bg:rgba(20,23,14,.94);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--font);font-size:1.0625rem;line-height:1.55;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand-ink)}
+h1,h2,h3{font-weight:600;line-height:1.14;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(1.65rem,1.25rem + 1.5vw,2.35rem);font-stretch:108%}
+::selection{background:var(--brand);color:#1c2010}
+.wrap{width:min(1160px,100% - 2.5rem);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;padding:.55rem 1.25rem;border-radius:10px;border:1px solid var(--rule-strong);background:var(--sheet);color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--brand);border-color:var(--brand);color:#1c2010}
+.btn.main:hover{background:#bec23a;border-color:#bec23a}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+/* nav */
+#main-nav{position:sticky;top:0;z-index:200;background:var(--nav-bg);border-bottom:1px solid transparent;transition:border-color .2s}
+#main-nav.scrolled{border-bottom-color:var(--rule)}
+.nav-in{display:flex;align-items:center;gap:1.75rem;min-height:68px}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ink);font-weight:600;margin-right:auto;white-space:nowrap}
+.brand img{width:40px;height:40px;border-radius:9px;display:block}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{color:var(--soft);text-decoration:none;font-weight:500;padding:.4rem 0}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--ink)}
+.icon-btn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:10px;border:0;background:transparent;color:var(--soft)}
+.icon-btn:hover{background:var(--tint);color:var(--ink)}
+.icon-btn svg{width:21px;height:21px}
+.nav-act{display:flex;align-items:center;gap:.2rem}
+#dark-toggle .sun,[data-theme="dark"] #dark-toggle .moon{display:none}
+[data-theme="dark"] #dark-toggle .sun{display:block}
+@media(max-width:920px){.nav-links{display:none}}
+/* footer */
+footer{border-top:1px solid var(--rule);padding:2.2rem 0 2.6rem;color:var(--soft);font-size:.95rem}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.6rem}
+.foot a{color:var(--soft)}.foot a:hover{color:var(--ink)}
+.foot .soc{display:flex;gap:.3rem;margin-left:auto}
+.foot .soc a{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;color:var(--ink)}
+.foot .soc a:hover{background:var(--tint)}
+.foot .soc svg{width:19px;height:19px;fill:currentColor}
+main{padding-bottom:5rem}
+.top{padding:clamp(1.8rem,1rem + 3vw,3.4rem) 0 1.8rem}
+h1{font-size:clamp(2rem,1.3rem + 2.8vw,3.2rem);font-stretch:112%;letter-spacing:-.02em}
+.lede{color:var(--soft);font-size:1.13rem;margin-top:.8rem;max-width:60ch}
+.load{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.drop{position:relative;border:1.5px dashed var(--rule-strong);border-radius:16px;padding:1.5rem;background:var(--sheet);min-height:172px;display:flex;flex-direction:column;justify-content:center;transition:border-color .15s,background .15s;cursor:pointer}
+.drop:hover,.drop.over{border-color:var(--brand-ink);background:var(--tint)}
+.drop.done{border-style:solid;border-color:var(--brand)}
+.drop.bad{border-color:var(--alert)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.drop:focus-within{outline:3px solid var(--tu-focus);outline-offset:2px}
+.drop h2{font-size:1.3rem;font-stretch:100%}
+.drop p{color:var(--soft);margin-top:.3rem}
+.drop .st{color:var(--ink);font-weight:600}
+.drop.bad .st{color:var(--alert)}
+.bar{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:center;margin-top:1.2rem}
+.bar label{display:flex;align-items:center;gap:.6rem}
+.bar input[type=number]{width:92px;border:1.5px solid var(--rule-strong);background:var(--sheet);border-radius:9px;padding:.4rem .7rem;min-height:46px;font-variant-numeric:tabular-nums}
+.link{border:0;background:none;color:var(--brand-ink);text-decoration:underline;padding:.6rem 0;font-weight:500}
+.map{margin-top:1.4rem;background:var(--sheet);border:1px solid var(--rule);border-radius:16px;padding:1.3rem 1.5rem 1.5rem}
+.map h2{font-size:1.25rem;font-stretch:100%}
+.map>p{color:var(--soft);margin:.2rem 0 1rem}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.8rem 1rem}
+.fields label{font-weight:500}
+select,.find{display:block;width:100%;margin-top:.2rem;border:1.5px solid var(--rule-strong);background:var(--sheet);border-radius:9px;padding:.4rem .7rem;min-height:44px}
+.fields .miss select{border-color:var(--alert)}
+.warn{color:var(--alert);margin-top:.9rem}
+#result{scroll-margin-top:84px}
+/* headline position: books, 2B, difference */
+.pos{display:grid;grid-template-columns:1fr 1fr 1.25fr;margin-top:2.6rem;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule)}
+.pos div{padding:1rem 1.4rem 1.1rem 0}.pos div+div{padding-left:1.4rem;border-left:1px solid var(--rule)}
+.pos span{color:var(--soft);display:block}
+.pos b{font-size:clamp(1.35rem,.9rem + 1.7vw,2.2rem);font-stretch:106%;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.25}
+.pos .d b{border-bottom:4px double currentColor}
+.fine{color:var(--soft);font-size:.97rem;margin-top:.7rem;max-width:80ch}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:1.8rem 0 1rem}
+.tabs button{border:1px solid var(--rule);background:transparent;border-radius:10px;padding:.5rem .95rem;text-align:left;line-height:1.3;min-height:58px;color:var(--soft)}
+.tabs button b{display:block;color:var(--ink);font-weight:600}
+.tabs button:hover{border-color:var(--rule-strong)}
+.tabs button[aria-pressed=true]{background:var(--sheet);border-color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.9rem}
+.tools .find{width:min(320px,100%);margin:0}
+.tools .sp{flex:1}
+.tbl{overflow-x:auto;border:1px solid var(--rule);border-radius:14px;background:var(--sheet)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums lining-nums;font-size:1rem;line-height:1.35}
+th{text-align:left;font-weight:500;color:var(--soft);padding:.65rem .8rem;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+td{padding:.65rem .8rem;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.r{text-align:right;white-space:nowrap}
+td small{display:block;color:var(--soft);font-size:.92rem}
+td .none{color:var(--soft)}
+.off{color:var(--alert);font-weight:600}
+.badge{font-weight:600;white-space:nowrap}
+.badge.matched{color:var(--good)}.badge.mismatch,.badge.books{color:var(--alert)}.badge.review{color:var(--review)}.badge[class~="2b"]{color:var(--brand-ink)}
+.act{white-space:nowrap}
+.act .btn{min-height:38px;padding:.2rem .75rem;font-size:.97rem}
+.act .btn+.btn{margin-left:.35rem}
+td input[type=checkbox]{width:20px;height:20px;accent-color:var(--brand);margin:.1rem}
+.empty{padding:2.4rem 1.2rem;text-align:center;color:var(--soft)}
+.more{display:block;margin:1rem auto 0}
+.picker{position:sticky;bottom:1rem;z-index:150;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;background:var(--ink);color:var(--paper);border-radius:12px;padding:.6rem .6rem .6rem 1.1rem;margin-top:1rem}
+.picker .sp{flex:1}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.4rem,3vw,2.8rem);margin-top:3.6rem;border-top:1px solid var(--rule);padding-top:2.2rem}
+.how h2{font-size:1.24rem;font-stretch:100%}
+.how p{color:var(--soft);margin-top:.35rem}
+dialog{margin:auto;border:1px solid var(--rule-strong);border-radius:16px;background:var(--sheet);color:var(--ink);padding:1.3rem 1.5rem;width:min(640px,calc(100vw - 2rem))}
+dialog::backdrop{background:rgba(18,21,10,.55)}
+dialog h2{font-size:1.3rem;font-stretch:100%}
+dialog textarea{width:100%;height:min(46vh,360px);margin:.9rem 0;border:1.5px solid var(--rule-strong);background:var(--paper);border-radius:10px;padding:.8rem;line-height:1.45;resize:vertical}
+dialog .acts{display:flex;gap:.5rem;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:760px){
+  .wrap{width:calc(100% - 2rem)}.nav-in{min-height:58px}
+  .load,.how{grid-template-columns:minmax(0,1fr)}.drop{min-height:130px;padding:1.1rem 1.2rem}
+  .pos{grid-template-columns:1fr 1fr}.pos .d{grid-column:1/-1;border-left:0!important;padding-left:0!important;border-top:1px solid var(--rule)}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-1rem;padding-inline:1rem;scrollbar-width:none}.tabs button{white-space:nowrap}
+  .tools .find{width:100%}
+  .picker{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+  .foot .soc{margin-left:0}
+  /* table → one block per document */
+  .tbl{border:0;background:none;overflow:visible}
+  .tbl thead{display:none}.tbl table,.tbl tbody{display:block}
+  .tbl tr{display:grid;grid-template-columns:1fr 1fr;gap:.45rem 1rem;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:.85rem 1rem;margin-bottom:.6rem}
+  .tbl td{display:block;border:0;padding:0;text-align:left!important}
+  .tbl td.wide{grid-column:1/-1}
+  .tbl td[data-l]::before{content:attr(data-l);display:block;color:var(--soft);font-size:.9rem}
+  .tbl td:empty{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{#main-nav,.top,.load,.bar,.tools,.how,footer,.tabs,.act{display:none!important}}
+</style>
+<script>(function(){var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
+<style id="tu-a11y">
+/* ══ ACCESSIBILITY LAYER (tu-a11y) · skip link · focus ring · WCAG AA contrast ══ */
+:root{--tu-focus:#5b5d0b;--tu-grad:linear-gradient(145deg,#c9cd3a 0%,#ADB11F 45%,#999d1a 100%);}
+:root[data-theme="dark"],body.dark{--tu-focus:#dfe35a;}
+.tu-skip{position:fixed;left:12px;top:-80px;z-index:100000;background:#1f2006;color:#fff!important;padding:10px 18px;border-radius:10px;font:700 15px/1.2 'DM Sans',system-ui,sans-serif;text-decoration:none!important;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:top .15s}
+.tu-skip:focus{top:12px;outline:3px solid #dfe35a;outline-offset:2px}
+.tu-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+:focus-visible:not([data-tu-skip-target],#ask-in,#cmdk-input){outline:3px solid var(--tu-focus)!important;outline-offset:2px}
+[data-tu-skip-target]:focus{outline:none}
+/* Text on olive (#ADB11F) fills: dark ink instead of white (white was 1.8–2.3:1) */
+.nav-cta,.kh-cta,.form-btn,.mob-cta,.cta-btn,.add-btn,.btn-open,.fb-analyse,.wiz-next,.btn-dl,.btn-primary,.site-topnav-btn.home,.site-topnav-btn.current,.site-topnav-btn.active,.site-topnav-btn[aria-current="page"],.tool-nav a.tnb-active,.blog-cat,h1 .highlight{color:#1f2006!important;text-shadow:0 1px 0 rgba(255,255,255,.28)!important}
+[data-theme="dark"] .site-topnav-btn.current,body.dark .site-topnav-btn.current{color:#1f2006!important;text-shadow:0 1px 0 rgba(255,255,255,.28)!important}
+[data-theme="dark"] .footer-name{color:#ecedc6}
+
+:root,[data-theme="dark"]{--olive-grad:linear-gradient(145deg,#c9cd3a 0%,#ADB11F 45%,#999d1a 100%);}
+html:not([data-theme="dark"]) .check-icon,.tc-chip.on,a.pill:hover,.btn-ghost:hover{color:#1f2006!important;text-shadow:none!important}
+/* ══ PAGE TRANSITIONS (tu-motion) · cross-page fade/slide, progressive enhancement ══ */
+@view-transition{navigation:auto}
+@keyframes tu-vt-out{to{opacity:0;transform:translateY(-10px) scale(.985)}}
+@keyframes tu-vt-in{from{opacity:0;transform:translateY(14px)}}
+::view-transition-old(root){animation:tu-vt-out .22s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:tu-vt-in .38s cubic-bezier(.16,1,.3,1) .06s both}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+</head>
+<body>
+<a class="tu-skip" href="#main" onclick="var t=document.getElementById('main');if(t){event.preventDefault();t.focus({preventScroll:true});t.scrollIntoView();}">Skip to main content</a>
+<header id="main-nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/"><img src="/icons/logo.svg" alt="Taxation Updates" width="40" height="40"/><span>CA Mayur Sondagar</span></a>
+    <nav aria-label="Main">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/#portfolio">Tools</a></li>
+        <li><a href="/Compliance_Calendar_FY2627.html">Due dates</a></li>
+        <li><a href="/#blog">Articles</a></li>
+        <li><a href="/KNOWLEDGE-HUB.html">Knowledge hub</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-act">
+      <button type="button" class="icon-btn" id="dark-toggle" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1" data-tu-skip-target>
+<div class="wrap">
+  <div class="top">
+    <h1>GSTR-2B reconciliation</h1>
+    <p class="lede">Compare your purchase register with GSTR-2B and see what matches, what differs and what your suppliers have not reported. Both files are read inside your browser and are never uploaded.</p>
+  </div>
+
+  <div class="load">
+    <div class="drop" id="drop-g">
+      <h2>GSTR-2B</h2><p>The Excel file downloaded from the GST portal. Add more than one month if you need to.</p><p class="st" id="st-g" role="status"></p>
+      <input type="file" id="file-g" accept=".xlsx,.xls" multiple aria-label="Choose GSTR-2B Excel files"/>
+    </div>
+    <div class="drop" id="drop-b">
+      <h2>Purchase register</h2><p>Excel or CSV from Tally, Busy, Zoho or your own sheet. Columns are detected for you.</p><p class="st" id="st-b" role="status"></p>
+      <input type="file" id="file-b" accept=".xlsx,.xls,.csv" aria-label="Choose purchase register file"/>
+    </div>
+  </div>
+
+  <section class="map" id="map" hidden aria-labelledby="map-t">
+    <h2 id="map-t">Check the columns</h2>
+    <p>These were read from your register. Change any that are wrong.</p>
+    <div class="fields" id="fields"></div>
+    <p class="warn" id="map-warn" role="alert" hidden></p>
+  </section>
+
+  <div class="bar">
+    <button type="button" class="btn main" id="go" disabled>Reconcile</button>
+    <label for="tol">Ignore differences up to ₹ <input type="number" id="tol" value="1" min="0" max="1000" step="1" inputmode="numeric"/></label>
+    <button type="button" class="link" id="sample">Try it with sample data</button>
+  </div>
+
+  <section id="result" hidden aria-label="Reconciliation result" tabindex="-1">
+    <div class="pos">
+      <div><span>GST in your books</span><b id="p-b"></b></div>
+      <div><span>GST in GSTR-2B</span><b id="p-g"></b></div>
+      <div class="d"><span id="p-dl">Difference</span><b id="p-d"></b></div>
+    </div>
+    <p class="fine" id="p-note"></p>
+    <div class="tabs" id="tabs" role="group" aria-label="Show"></div>
+    <div class="tools">
+      <input type="search" class="find" id="find" placeholder="Supplier, GSTIN or invoice number" aria-label="Filter results"/>
+      <button type="button" class="btn" id="accept-all" hidden>Accept all shown</button>
+      <span class="sp"></span>
+      <button type="button" class="btn" id="undo" hidden>Undo</button>
+      <button type="button" class="btn main" id="export" onclick="exportWorkingPaper()">Download working paper</button>
+    </div>
+    <div class="tbl" id="tbl"></div>
+    <button type="button" class="btn more" id="more" hidden></button>
+    <div class="picker" id="picker" hidden><span id="pick-t"></span><span class="sp"></span><button type="button" class="btn main" id="pick-go">Match these two</button><button type="button" class="btn" id="pick-x">Clear</button></div>
+    <p class="tu-sr-only" id="live" role="status"></p>
+  </section>
+
+  <section class="how" aria-label="How it works">
+    <div><h2>What counts as a match</h2><p>Only the same supplier GSTIN and invoice number, with taxable value and each tax head within your limit. Capitals, dashes and slashes are ignored.</p></div>
+    <div><h2>What goes to review</h2><p>Numbers written another way, a different number with the same amounts and date, or another GSTIN of the supplier. These wait for you to accept or reject them.</p></div>
+    <div><h2>What it doesn’t decide</h2><p>Whether credit can be claimed. Section 16(2)(aa) of the CGST Act, 2017 and rule 36(4) look to what the supplier has reported. Blocked credits under section 17(5), receipt of goods and payment within 180 days still need your check.</p></div>
+  </section>
+</div>
+</main>
+<dialog id="msg" aria-labelledby="msg-t"><h2 id="msg-t"></h2><textarea id="msg-b" aria-label="Message to supplier"></textarea><div class="acts"><button type="button" class="btn main" id="msg-c">Copy message</button><a class="btn" id="msg-w" target="_blank" rel="noopener noreferrer">Open in WhatsApp</a><button type="button" class="btn" id="msg-x">Close</button></div></dialog>
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 CA Mayur J Sondagar</span>
+    <a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/disclaimer.html">Disclaimer</a><a href="/privacy-policy.html">Privacy</a>
+    <div class="soc">
+      <a href="https://twitter.com/TaxationUpdates" target="_blank" rel="noopener noreferrer" aria-label="X"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a href="https://www.linkedin.com/in/taxation-updates-ca-mayur-j-sondagar-936772219" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+      <a class="wa-link" href="#" target="_blank" aria-label="WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+    </div>
+  </div>
+</footer>
+<script src="/gst-recon.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const inr = (n) => (n < 0 ? '− ' : '') + '₹' + Math.abs(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const dmy = (d) => d ? d.split('-').reverse().join('-') : '';
+const KIND = { INV: 'Invoice', CN: 'Credit note', DN: 'Debit note' };
+const ST = { matched: 'Matched', mismatch: 'Values differ', review: 'Needs review', books: 'Not in GSTR-2B', '2b': 'Not in books' };
+const S = { twoB: null, register: null, rows: [], view: 'mismatch', q: '', shown: 100, pick: {}, undo: [], sample: false };
+
+/* theme + nav */
+$('dark-toggle').setAttribute('aria-checked', String(document.documentElement.getAttribute('data-theme') === 'dark'));
+$('dark-toggle').addEventListener('click', () => { const n = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); localStorage.setItem('theme', n); $('dark-toggle').setAttribute('aria-checked', String(n === 'dark')); });
+addEventListener('scroll', () => $('main-nav').classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+/* ── Files ── */
+function state(side, text, bad) { $('st-' + side).textContent = text; const d = $('drop-' + side); d.classList.toggle('bad', !!bad); d.classList.toggle('done', !bad && !!text && !/^Reading/.test(text)); ready(); }
+const sheetRows = (ws) => XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '', blankrows: true });
+async function openBook(file) {
+  await tuNeed(['xlsx']);
+  const csv = /\.csv$/i.test(file.name);                    /* raw: keep 05/11/2026 as typed, not as a US date */
+  return csv ? XLSX.read(await file.text(), { type: 'string', raw: true }) : XLSX.read(await file.arrayBuffer(), { type: 'array', cellDates: false });
+}
+function clearSample() { if (S.sample) { S.sample = false; S.twoB = S.register = null; state('g', ''); state('b', ''); $('map').hidden = true; } $('result').hidden = true; }
+
+async function load2B(files) {
+  if (!files.length) return; clearSample(); S.twoB = null; state('g', 'Reading ' + (files.length > 1 ? files.length + ' files' : files[0].name) + '…');
+  try {
+    const all = { docs: [], amended: [], period: [], gstin: '' };
+    for (const f of files) {
+      const wb = await openBook(f), sheets = {}; wb.SheetNames.forEach((n) => { sheets[n] = sheetRows(wb.Sheets[n]); });
+      const r = parse2B(sheets);
+      if (!r.sheets.length) return state('g', f.name + ' is not a GSTR-2B Excel file: no B2B sheet was found. Download it again from Returns, GSTR-2B, Download Excel.', true);
+      if (all.gstin && r.gstin && all.gstin !== r.gstin) return state('g', 'These files belong to two GSTINs (' + all.gstin + ' and ' + r.gstin + '). Reconcile one at a time.', true);
+      all.gstin = all.gstin || r.gstin; all.docs.push(...r.docs); all.amended.push(...r.amended); if (r.period) all.period.push(r.period);
+    }
+    const seen = new Set(), dup = all.docs.some((d) => { const k = d.gstin + normInvoice(d.no) + d.kind; if (seen.has(k)) return true; seen.add(k); });
+    if (dup) return state('g', 'The same invoice appears in more than one of these files. Check that you did not pick one month twice.', true);
+    S.twoB = all;
+    state('g', all.docs.length + ' documents read' + (all.period.length ? ', ' + all.period.join(', ') : '') + (all.gstin ? ', GSTIN ' + all.gstin : ''));
+  } catch (e) { state('g', readError(e), true); }
+}
+const readError = (e) => /load/i.test(e && e.message) ? 'The Excel reader could not load. Check your internet connection and choose the file again.' : 'This file could not be opened. If it has a password, save a copy without one and try again.';
+
+async function loadBooks(file) {
+  if (!file) return; clearSample(); S.register = null; $('map').hidden = true; state('b', 'Reading ' + file.name + '…');
+  try {
+    const wb = await openBook(file); let best = null;
+    wb.SheetNames.forEach((n) => { const rows = sheetRows(wb.Sheets[n]), d = detectRegister(rows), k = Object.keys(d.map).length; if (rows.length > 1 && (!best || k > best.k)) best = { rows, ...d, k }; });
+    if (!best) return state('b', 'This file has no rows. Choose the purchase register export.', true);
+    S.register = best; drawMap(); state('b', file.name);
+  } catch (e) { state('b', readError(e), true); }
+}
+
+function drawMap() {
+  const box = $('fields'), r = S.register, head = r.rows[r.headerRow] || []; box.textContent = '';
+  RECON_FIELDS.forEach((f) => {
+    const l = el('label', '', f.t + (f.req ? '' : ' (optional)')), s = el('select'); s.dataset.k = f.k;
+    s.append(new Option('Not in my file', '')); head.forEach((h, i) => { if (String(h).trim()) s.append(new Option(String(h).trim(), i)); });
+    s.value = r.map[f.k] === undefined ? '' : r.map[f.k];
+    s.onchange = () => { if (s.value === '') delete r.map[f.k]; else r.map[f.k] = +s.value; ready(); };
+    l.append(s); box.append(l);
+  });
+  $('map').hidden = false; ready();
+}
+
+function ready() {
+  let ok = !!S.twoB && !!S.register; const w = $('map-warn');
+  if (S.register && !$('map').hidden) {
+    const m = S.register.map, miss = RECON_FIELDS.filter((f) => f.req && m[f.k] === undefined), tax = ['igst', 'cgst', 'sgst'].some((k) => m[k] !== undefined);
+    document.querySelectorAll('#fields label').forEach((l) => l.classList.toggle('miss', miss.some((f) => f.k === l.querySelector('select').dataset.k)));
+    const t = miss.length ? 'Choose a column for ' + miss.map((f) => f.t.replace('Taxable', 'taxable').replace('Supplier', 'supplier').replace('Invoice', 'invoice')).join(', ') + '.' : !tax ? 'Choose at least one tax column: IGST, CGST or SGST.' : '';
+    w.textContent = t; w.hidden = !t; if (t) ok = false;
+  }
+  $('go').disabled = !ok;
+}
+['g', 'b'].forEach((k) => {
+  const d = $('drop-' + k), i = $('file-' + k), take = (f) => k === 'g' ? load2B([...f]) : loadBooks(f[0]);
+  i.addEventListener('change', () => { take(i.files); });
+  i.addEventListener('click', () => { i.value = ''; });
+  ['dragenter', 'dragover'].forEach((e) => d.addEventListener(e, (x) => { x.preventDefault(); d.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach((e) => d.addEventListener(e, (x) => { x.preventDefault(); d.classList.remove('over'); }));
+  d.addEventListener('drop', (e) => { if (e.dataTransfer.files.length) take(e.dataTransfer.files); });
+});
+
+/* ── Reconcile ── */
+$('go').addEventListener('click', () => {
+  const p = S.sample ? S.register.parsed : parseRegister(S.register.rows, S.register.headerRow, S.register.map);
+  if (!p.docs.length) { $('map-warn').textContent = 'No invoices could be read with these columns. Check the GSTIN and invoice number columns.'; $('map-warn').hidden = false; $('map').hidden = false; return; }
+  S.skipped = p.skipped; S.rows = reconcile(S.twoB.docs, p.docs, { tol: Math.max(0, +$('tol').value || 0) });
+  S.undo = []; S.pick = {}; S.q = $('find').value = ''; S.shown = 100;
+  const t = reconTotals(S.rows).count; S.view = ['review', 'mismatch', 'books', '2b'].find((k) => t[k]) || 'matched';
+  $('result').hidden = false; draw(); $('result').focus({ preventScroll: true }); $('result').scrollIntoView();
+  if (window.gtag) gtag('event', 'gst_recon_run', { sample: S.sample });
+});
+$('tol').addEventListener('change', () => { if (!$('result').hidden && !S.undo.length) $('go').click(); });
+
+function visible() {
+  const q = S.q.toLowerCase(), hit = (d) => d && (d.gstin + ' ' + d.name + ' ' + d.no).toLowerCase().includes(q);
+  if (S.view === 'amended') return S.twoB.amended.filter((d) => !q || hit(d));
+  if (S.view === 'suppliers') return reconSuppliers(S.rows).filter((s) => !q || (s.gstin + ' ' + s.name).toLowerCase().includes(q));
+  return S.rows.filter((r) => r.status === S.view && (!q || hit(r.b) || hit(r.g)));
+}
+
+function draw() {
+  const t = reconTotals(S.rows);
+  $('p-b').textContent = inr(t.books); $('p-g').textContent = inr(t.twoB); $('p-d').textContent = inr(Math.abs(t.diff));
+  $('p-dl').textContent = Math.abs(t.diff) < .01 ? 'No difference' : t.diff > 0 ? 'More in books than in GSTR-2B' : 'More in GSTR-2B than in books';
+  const n = []; n.push('Credit notes are deducted.'); if (t.rcm) n.push(t.rcm + ' reverse-charge document' + (t.rcm > 1 ? 's are' : ' is') + ' listed but left out of these totals.');
+  if (S.twoB.amended.length) n.push(S.twoB.amended.length + ' amended document' + (S.twoB.amended.length > 1 ? 's are' : ' is') + ' listed separately and not matched.');
+  if (S.skipped.length) n.push(S.skipped.length + ' register row' + (S.skipped.length > 1 ? 's were' : ' was') + ' left out (' + [...new Set(S.skipped.map((x) => x.why.toLowerCase().replace('gstin', 'GSTIN')))].join(', ') + '). The working paper lists ' + (S.skipped.length > 1 ? 'them.' : 'it.'));
+  $('p-note').textContent = n.join(' ');
+  const tabs = $('tabs'); tabs.textContent = '';
+  const add = (k, a, b) => { const x = el('button'); x.type = 'button'; x.setAttribute('aria-pressed', String(S.view === k)); x.append(el('b', '', a), document.createTextNode(b)); x.onclick = () => { S.view = k; S.shown = 100; draw(); $('tabs').querySelector('[aria-pressed=true]').focus(); }; tabs.append(x); };
+  ['matched', 'review', 'mismatch', 'books', '2b'].forEach((k) => add(k, t.count[k] + ' ' + ({ review: 'to review' }[k] || ST[k].toLowerCase().replace('gstr-2b', 'GSTR-2B')), inr(t.tax[k])));
+  if (S.twoB.amended.length) add('amended', S.twoB.amended.length + ' amended', 'in GSTR-2B');
+  add('suppliers', 'By supplier', reconSuppliers(S.rows).length + ' suppliers');
+  $('undo').hidden = !S.undo.length;
+  drawTable(); drawPick();
+}
+
+const DOC = (d) => { const f = document.createDocumentFragment(); if (!d) { f.append(el('span', 'none', 'Not found')); return f; } f.append(document.createTextNode(d.no)); f.append(el('small', '', [dmy(d.date), d.kind !== 'INV' ? KIND[d.kind] : '', d.rcm ? 'reverse charge' : ''].filter(Boolean).join(', '))); return f; };
+function td(label, cls, x) { const c = el('td', cls); if (label) c.dataset.l = label; if (x instanceof Node) c.append(x); else c.textContent = x; return c; }
+function drawTable() {
+  const list = visible(), box = $('tbl'), part = list.slice(0, S.shown); box.textContent = '';
+  $('accept-all').hidden = S.view !== 'review' || !list.length; $('accept-all').textContent = 'Accept ' + (list.length === 1 ? 'this one' : 'all ' + list.length);
+  $('more').hidden = list.length <= S.shown; $('more').textContent = 'Show ' + Math.min(200, list.length - S.shown) + ' more of ' + list.length;
+  $('live').textContent = list.length + ' shown';
+  if (!list.length) { box.append(el('p', 'empty', S.q ? 'Nothing here matches “' + S.q + '”.' : { matched: 'No exact matches. Check that both files cover the same month.', review: 'Nothing is waiting for review.', mismatch: 'Every matched invoice agrees on value.', books: 'Every invoice in your books is in GSTR-2B.', '2b': 'Everything in GSTR-2B is in your books.' }[S.view] || 'Nothing to show.')); return; }
+  const t = el('table'), h = el('thead'), hr = el('tr'), b = el('tbody'); h.append(hr); t.append(h, b); box.append(t);
+  const heads = (a) => a.forEach((x) => { const c = el('th', x[1] || '', x[0]); c.scope = 'col'; hr.append(c); });
+  if (S.view === 'suppliers') {
+    heads([['Supplier'], ['GST in books', 'r'], ['GST in GSTR-2B', 'r'], ['Difference', 'r'], ['Open items', 'r'], ['']]);
+    part.forEach((s) => {
+      const r = el('tr'), n = document.createDocumentFragment(); n.append(document.createTextNode(s.name || s.gstin), el('small', '', s.gstin));
+      r.append(td('', 'wide', n), td('In books', 'r', inr(s.books)), td('In GSTR-2B', 'r', inr(s.twoB)), td('Difference', 'r' + (Math.abs(s.diff) > 1 ? ' off' : ''), inr(s.diff)), td('Open items', 'r', String(s.open)));
+      const a = td('', 'act wide', ''), m = supplierMessage(s, S.twoB.period.join(', ')); if (m) { const x = el('button', 'btn', 'Write message'); x.type = 'button'; x.onclick = () => message(s, m); a.append(x); } r.append(a); b.append(r);
+    });
+    return;
+  }
+  if (S.view === 'amended') {
+    heads([['Supplier'], ['Document'], ['Taxable value', 'r'], ['Tax', 'r'], ['Note']]);
+    part.forEach((d) => { const r = el('tr'), n = document.createDocumentFragment(); n.append(document.createTextNode(d.name || d.gstin), el('small', '', d.gstin)); r.append(td('', 'wide', n), td('Document', '', DOC(d)), td('Taxable value', 'r', inr(d.taxable)), td('Tax', 'r', inr(rcTax(d))), td('', 'wide', 'Revises an earlier document. Compare with the month it was first reported.')); b.append(r); });
+    return;
+  }
+  const lone = S.view === 'books' || S.view === '2b';
+  heads(lone ? [[''], ['Supplier'], ['Document'], ['Taxable value', 'r'], ['Tax', 'r'], ['Note']] : [['Supplier'], ['In books'], ['In GSTR-2B'], ['Taxable value', 'r'], ['Tax', 'r'], ['Why'], ['']]);
+  const two = (x, y) => { const f = document.createDocumentFragment(), d = Math.abs(x - y) > (+$('tol').value || 0); f.append(el('span', d ? 'off' : '', inr(x))); if (d) f.append(el('small', '', 'GSTR-2B ' + inr(y))); return f; };
+  part.forEach((r) => {
+    const d = r.b || r.g, tr = el('tr'), n = document.createDocumentFragment(); n.append(document.createTextNode((r.g && r.g.name) || (r.b && r.b.name) || d.gstin), el('small', '', d.gstin));
+    if (lone) {
+      const c = el('input'); c.type = 'checkbox'; c.checked = S.pick[S.view] === r; c.setAttribute('aria-label', 'Select ' + d.no + ' to match by hand'); c.onchange = () => { S.pick[S.view] = c.checked ? r : null; drawTable(); drawPick(); };
+      tr.append(td('', '', c), td('', '', n), td('Document', '', DOC(d)), td('Taxable value', 'r', inr(d.taxable)), td('Tax', 'r', inr(rcTax(d))), td('', 'wide', r.why.join('. ')));
+    } else {
+      tr.append(td('', 'wide', n), td('In books', '', DOC(r.b)), td('In GSTR-2B', '', DOC(r.g)), td('Taxable value', 'r', two(r.b.taxable, r.g.taxable)), td('Tax', 'r', two(rcTax(r.b), rcTax(r.g))), td('', 'wide', r.why.join('. ')));
+      const a = td('', 'act wide', ''), btn = (x, f) => { const e = el('button', 'btn', x); e.type = 'button'; e.setAttribute('aria-label', x + ' ' + r.b.no); e.onclick = f; a.append(e); };
+      if (r.status === 'review') btn('Accept', () => change(() => accept(r)));
+      if (r.status === 'review') btn('Reject', () => change(() => split(r))); else if (r.manual) btn('Unmatch', () => change(() => split(r)));
+      tr.append(a);
+    }
+    b.append(tr);
+  });
+}
+$('more').onclick = () => { S.shown += 200; drawTable(); };
+$('find').addEventListener('input', () => { S.q = $('find').value.trim(); S.shown = 100; drawTable(); });
+
+/* ── Decisions: every change can be undone ── */
+function change(f) { S.undo.push(S.rows.slice()); f(); draw(); }
+function replaceRow(r, w) { S.rows = S.rows.flatMap((x) => x === r ? w : [x]); }
+function joined(b, g, why) { const diff = rcCompare(b, g, Math.max(0, +$('tol').value || 0)); return { id: 0, b, g, status: diff.length ? 'mismatch' : 'matched', why: [why].concat(diff, rcNotes(b, g)), manual: true }; }
+function accept(r) { replaceRow(r, [joined(r.b, r.g, 'Accepted by you: ' + (r.why[0] || '').replace(/^./, (c) => c.toLowerCase()).replace(/^gSTIN/, 'GSTIN'))]); }
+function split(r) { replaceRow(r, [{ id: 0, b: r.b, g: null, status: 'books', why: rcNotes(r.b, null) }, { id: 0, b: null, g: r.g, status: '2b', why: rcNotes(null, r.g) }]); }
+$('undo').onclick = () => { S.rows = S.undo.pop(); S.pick = {}; draw(); };
+$('accept-all').onclick = () => { const l = visible(); change(() => l.forEach(accept)); };
+function drawPick() {
+  const a = S.pick.books, b = S.pick['2b']; $('picker').hidden = !a && !b;
+  $('pick-t').textContent = a && b ? a.b.no + ' in books with ' + b.g.no + ' in GSTR-2B' : a ? a.b.no + ' selected. Now pick its partner under “Not in books”.' : b ? b.g.no + ' selected. Now pick its partner under “Not in GSTR-2B”.' : '';
+  $('pick-go').hidden = !(a && b);
+}
+$('pick-x').onclick = () => { S.pick = {}; draw(); };
+$('pick-go').onclick = () => { const a = S.pick.books, b = S.pick['2b']; change(() => { S.rows = S.rows.filter((x) => x !== b); replaceRow(a, [joined(a.b, b.g, 'Matched by you')]); S.pick = {}; }); };
+
+/* ── Supplier message ── */
+function message(s, m) { $('msg-t').textContent = 'Message to ' + (s.name || s.gstin); $('msg-b').value = m; $('msg-c').textContent = 'Copy message'; $('msg').showModal(); }
+$('msg-w').addEventListener('click', () => { $('msg-w').href = 'https://wa.me/?text=' + encodeURIComponent($('msg-b').value); });
+$('msg-w').href = 'https://wa.me/';
+$('msg-c').onclick = () => { $('msg-b').select(); navigator.clipboard.writeText($('msg-b').value).then(() => { $('msg-c').textContent = 'Copied'; }).catch(() => { $('msg-c').textContent = 'Press Ctrl C to copy'; }); };
+$('msg-x').onclick = () => $('msg').close();
+
+/* ── Working paper ── */
+function exportWorkingPaper() {
+  const wb = XLSX.utils.book_new(), t = reconTotals(S.rows);
+  const put = (name, aoa, w) => { const ws = XLSX.utils.aoa_to_sheet(aoa); ws['!cols'] = w.map((x) => ({ wch: x })); if (aoa.length > 2) ws['!autofilter'] = name === 'Summary' ? undefined : { ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: aoa.length - 1, c: aoa[0].length - 1 } }) }; if (!ws['!autofilter']) delete ws['!autofilter']; XLSX.utils.book_append_sheet(wb, ws, name); };
+  put('Summary', [['GSTR-2B reconciliation' + (S.sample ? ' (SAMPLE DATA)' : '')], ['GSTIN', S.twoB.gstin || ''], ['GSTR-2B period', S.twoB.period.join(', ')], ['Prepared on', dmy(isoToday())], ['Difference ignored up to (₹)', +$('tol').value || 0], [],
+    ['', 'Documents', 'GST (₹)'], ...['matched', 'review', 'mismatch', 'books', '2b'].map((k) => [ST[k], t.count[k], t.tax[k]]), [],
+    ['GST in books', '', t.books], ['GST in GSTR-2B', '', t.twoB], ['Difference', '', t.diff], [], ['Credit notes are deducted. Reverse-charge documents are left out of the amounts: ' + t.rcm], ['This paper lists differences. ITC eligibility (sections 16 and 17(5), CGST Act, 2017) needs separate review.']], [46, 14, 18]);
+  const H = ['Status', 'GSTIN', 'Supplier', 'Type', 'Reverse charge', 'Books: number', 'Books: date', 'Books: taxable', 'Books: IGST', 'Books: CGST', 'Books: SGST', 'Books: cess', '2B: number', '2B: date', '2B: taxable', '2B: IGST', '2B: CGST', '2B: SGST', '2B: cess', 'Tax difference', '2B: ITC available', '2B: supplier filed on', 'Remarks'];
+  const v = (d) => d ? [d.no, dmy(d.date), d.taxable, d.igst, d.cgst, d.sgst, d.cess] : ['', '', '', '', '', '', ''];
+  const row = (r) => { const d = r.b || r.g; return [ST[r.status], d.gstin, (r.g && r.g.name) || (r.b && r.b.name) || '', KIND[(r.g || r.b).kind], (r.g || r.b).rcm ? 'Yes' : 'No', ...v(r.b), ...v(r.g), rcRound((r.b ? rcTax(r.b) : 0) - (r.g ? rcTax(r.g) : 0)), r.g ? r.g.itc : '', r.g ? dmy(r.g.filed) : '', r.why.join('. ')]; };
+  const W = [16, 18, 30, 12, 9, 20, 12, 13, 12, 12, 12, 10, 20, 12, 13, 12, 12, 12, 10, 13, 10, 13, 50], ord = ['mismatch', 'review', 'books', '2b', 'matched'];
+  put('All documents', [H, ...S.rows.slice().sort((a, b) => ord.indexOf(a.status) - ord.indexOf(b.status)).map(row)], W);
+  put('By supplier', [['GSTIN', 'Supplier', 'GST in books', 'GST in GSTR-2B', 'Difference', 'Open items'], ...reconSuppliers(S.rows).map((s) => [s.gstin, s.name, s.books, s.twoB, s.diff, s.open])], [18, 32, 15, 15, 15, 11]);
+  if (S.twoB.amended.length) put('Amended in 2B', [['GSTIN', 'Supplier', 'Type', 'Number', 'Date', 'Taxable', 'IGST', 'CGST', 'SGST', 'Cess'], ...S.twoB.amended.map((d) => [d.gstin, d.name, KIND[d.kind], ...v(d)])], [18, 30, 12, 20, 12, 13, 12, 12, 12, 10]);
+  if (S.skipped.length) put('Rows left out', [['Register row', 'Reason', 'Text'], ...S.skipped.map((x) => [x.line, x.why, x.text])], [12, 28, 40]);
+  XLSX.writeFile(wb, 'GSTR-2B-reconciliation' + (S.sample ? '-SAMPLE' : S.twoB.gstin ? '-' + S.twoB.gstin : '') + '.xlsx');
+}
+function isoToday() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+addEventListener('beforeunload', (e) => { if (S.undo.length) e.preventDefault(); });
+
+/* ── Sample data: invented suppliers and numbers ── */
+$('sample').addEventListener('click', () => {
+  const chk = (s) => '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((c) => s + c).find(validGstin);
+  const A = [['27AAAAA0001A1Z', 'Sample Electricals'], ['27BBBBB0002B1Z', 'Sample Stationers'], ['24CCCCC0003C1Z', 'Sample Steel Traders'], ['27DDDDD0004D1Z', 'Sample Transport'], ['29EEEEE0005E1Z', 'Sample Software'], ['27EEEEE0005E1Z', 'Sample Software']].map((x) => [chk(x[0]), x[1]]);
+  const D = (s, no, day, tx, rate, o) => { const inter = !/^27/.test(A[s][0]), t = tx * rate / 100; return { gstin: A[s][0], name: A[s][1], no, date: '2026-11-' + String(day).padStart(2, '0'), kind: 'INV', rcm: false, taxable: tx, igst: inter ? t : 0, cgst: inter ? 0 : t / 2, sgst: inter ? 0 : t / 2, cess: 0, itc: 'Yes', itcWhy: '', filed: '2026-12-10', ...o }; };
+  S.sample = true;
+  S.twoB = { period: ['November 2026 (sample)'], gstin: '', docs: [D(0, 'SE/0412/26-27', 3, 100000, 18), D(0, 'SE/0437/26-27', 14, 46500, 18), D(0, 'SE/CN/021', 25, 8000, 18, { kind: 'CN' }), D(1, 'INV/087/26-27', 6, 25000, 18), D(1, 'INV/094/26-27', 19, 12400, 18), D(2, 'ST-2211', 9, 310000, 18), D(2, 'ST-2260', 21, 185000, 18), D(3, 'LR/5519', 11, 40000, 5, { rcm: true }), D(4, 'BLR-7781', 15, 60000, 18), D(1, 'INV/101/26-27', 28, 9800, 18)],
+    amended: [D(2, 'ST-1984', 30, 92000, 18, { date: '2026-10-30' })] };
+  S.register = { parsed: { skipped: [{ line: 14, why: 'No GSTIN', text: 'Local purchase, unregistered' }], docs: [D(0, 'SE/0412/26-27', 3, 100000, 18), D(0, 'SE/0437/26-27', 14, 64500, 18), D(0, 'SE/CN/021', 25, 8000, 18, { kind: 'CN' }), D(1, '87', 6, 25000, 18), D(1, 'INV-094-26-27', 19, 12400, 18), D(2, 'ST-2211', 9, 310000, 18, { igst: 0, cgst: 27900, sgst: 27900 }), D(2, 'ST-2260', 22, 185000, 18), D(3, 'LR/5519', 11, 40000, 5, { rcm: true }), D(5, 'BLR-7781', 15, 60000, 18, { igst: 10800, cgst: 0, sgst: 0 }), D(1, 'KT-119', 24, 52000, 18), D(3, 'LR/5602', 27, 18000, 5, { rcm: true })] } };
+  $('map').hidden = true; state('g', 'Sample GSTR-2B, 10 documents'); state('b', 'Sample register, 11 documents'); $('go').click();
+});
+</script>
+<script>
+/* Lazy library loader (tuLazy): SheetJS loads on first use, not with the page */
+(function(){
+  var URLS={xlsx:'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'}, P={};
+  function load(k){ if(P[k]) return P[k]; P[k]=new Promise(function(ok,no){ if(k==='xlsx'&&window.XLSX) return ok(); var s=document.createElement('script'); s.src=URLS[k]; s.onload=ok; s.onerror=function(){P[k]=null; s.remove(); no(new Error('load failed'));}; document.head.appendChild(s); }); return P[k]; }
+  window.tuNeed=function(a){return Promise.all(a.map(load));};
+  var run=window.exportWorkingPaper, b=document.getElementById('export');
+  window.exportWorkingPaper=function(){ b.disabled=true; tuNeed(['xlsx']).then(run).catch(function(){ document.getElementById('live').textContent='Download failed'; alert('The Excel library could not load. Check your internet connection and try again.'); }).finally(function(){b.disabled=false;}); };
+  ['drop-g','drop-b','export'].forEach(function(id){ var e=document.getElementById(id); ['pointerenter','focusin','touchstart'].forEach(function(t){ e.addEventListener(t,function(){tuNeed(['xlsx']).catch(function(){});},{once:true,passive:true}); }); });
+})();
+</script>
+<script src="/wa-init.js" defer></script>
+<script src="/tu-tabbar.js" defer></script>
+</body>
+</html>
