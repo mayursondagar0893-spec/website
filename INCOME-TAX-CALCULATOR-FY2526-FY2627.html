@@ -22,6 +22,8 @@
   <link rel="icon" type="image/svg+xml" href="/icons/logo.svg"/>
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png"/>
 <meta name="theme-color" content="#adb11f"/>
+<script>/* #salary=1800000 or #income=… from the homepage ask box. Read and removed before analytics loads, so the figure is never sent. */
+(function(){var m=/^#(salary|income)=(\d{1,12})$/.exec(location.hash);if(m){window.TU_PREFILL={k:m[1],v:+m[2]};history.replaceState(null,'',location.pathname+location.search);}})();</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YC101DVMH7"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -3323,7 +3325,12 @@ function setYear(yr){
 document.addEventListener('DOMContentLoaded', function(){
   applyYear(ACTIVE_YEAR);
   var savedTab = localStorage.getItem('itc-tab');
-  if(savedTab) showTab(savedTab);
+  if(window.TU_PREFILL){
+    showTab('calc');
+    var pf=window.TU_PREFILL, set=function(id,v){document.getElementById(id).value=v.toLocaleString('en-IN');};
+    set('grossSalary',pf.k==='salary'?pf.v:0); set('otherIncome',pf.k==='income'?pf.v:0);
+    calc();
+  } else if(savedTab) showTab(savedTab);
 });
 
 </script>

@@ -1013,6 +1013,54 @@ section[id]{scroll-margin-top:var(--jump-offset,0px);}
 }
 @media (max-width: 350px){ .logo-name{display:none} }
 </style>
+<style id="tu-ask">
+/* ══ Ask a Tax Question: answers from /ask-engine.js, styled like the Smart Tax Check cards ══ */
+#ask{background:var(--section-alt)}
+.ask-form{display:flex;gap:.7rem;max-width:760px;margin:0 auto 1.5rem;background:var(--card-bg);border:1.5px solid var(--glass-border);border-radius:50px;padding:.45rem .45rem .45rem 1.4rem;box-shadow:var(--shadow-3d)}
+.ask-form:focus-within{border-color:var(--olive)}
+#ask{scroll-margin-top:var(--jump-offset,80px)}#ask-form{scroll-margin-top:calc(var(--jump-offset,80px) + 12px)}
+.ask-form input{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font:500 1.02rem 'DM Sans',sans-serif;min-height:46px}
+.ask-form input::placeholder{color:var(--text-soft);opacity:1}
+.ask-form input:focus-visible{outline:none!important}
+.ask-form:has(input:focus-visible){outline:3px solid var(--tu-focus);outline-offset:2px}
+.ask-form button{border:0;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;padding:.6rem 1.5rem}
+.ask-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;max-width:1180px;margin:0 auto;align-items:start}
+.ask-h{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--olive-deep);margin:0 0 .5rem}
+[data-theme="dark"] .ask-h{color:var(--text)}
+.ask-topics{list-style:none;margin:0;padding:0}
+.ask-topics li{padding:.75rem 0;border-top:1px solid var(--glass-border)}
+.ask-topics li:first-child{border-top:0;padding-top:.3rem}
+.ask-topics b{display:block;font-size:.95rem;color:var(--text)}
+.ask-topics span{display:block;font-size:.86rem;line-height:1.5;color:var(--text-mid);margin:.1rem 0 .45rem}
+.ask-topics .tc-chip,.ask-acts .tc-chip{text-align:left;min-height:34px;text-decoration:none;display:inline-flex;align-items:center}
+.ask-not{margin:.6rem 0 0;font-size:.84rem;line-height:1.55;border-radius:12px;padding:.7rem .85rem;border:1px solid rgba(245,158,11,.45);background:rgba(245,158,11,.12);color:var(--text-mid)}
+.ask-not a{color:var(--olive-ink);font-weight:700}
+.ask-eg{display:inline-block;font-size:.74rem;font-weight:700;color:var(--olive-ink);background:var(--olive-pale);border:1px solid var(--glass-border);padding:.15rem .65rem;border-radius:50px;margin-bottom:.5rem}
+.ask-calc{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+.ask-calc td{padding:.5rem 0;border-top:1px solid var(--glass-border);vertical-align:top;color:var(--text-mid)}
+.ask-calc tr:first-child td{border-top:0}
+.ask-calc td:last-child{text-align:right;padding-left:1rem;font-weight:600;color:var(--text);white-space:nowrap}
+.ask-calc tr.txt td:last-child{white-space:normal}
+.ask-calc small{display:block;font-size:.78rem;font-weight:400;color:var(--text-soft)}
+.ask-calc tr.sub td{font-weight:700;color:var(--text)}
+.ask-calc tr.total td{font-weight:800;font-size:1.12rem;color:#1f2006;background:var(--olive-brand);border:0;padding:.7rem .85rem}
+.ask-calc tr.total td:first-child{white-space:nowrap;border-radius:12px 0 0 12px}
+.ask-calc tr.total td:last-child{border-radius:0 12px 12px 0}
+.ask-note{font-size:.88rem;line-height:1.55;color:var(--text);margin:.8rem 0 0}
+.ask-basis{font-size:.78rem;line-height:1.55;color:var(--text-soft);margin:.5rem 0 0}
+.ask-acts{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
+.ask-tool{display:block;text-decoration:none;color:var(--text-mid);font-size:.88rem;padding:.7rem 0;border-top:1px solid var(--glass-border)}
+.ask-tool b{display:block;color:var(--olive-ink);font-size:.98rem}
+@media (max-width:920px){
+  .ask-grid{grid-template-columns:minmax(0,1fr)}
+  /* before the first question: what it covers comes first; after it, the answer does */
+  .ask-grid:not(.asked) .ask-cover{order:-1}
+}
+@media (max-width:480px){
+  .ask-form{padding-left:1.1rem;gap:.4rem}
+  .ask-form button{padding:.6rem 1.1rem}
+}
+</style>
 <style id="tu-a11y">
 /* ══ ACCESSIBILITY LAYER (tu-a11y) · skip link · focus ring · WCAG AA contrast ══ */
 :root{--tu-focus:#5b5d0b;--tu-grad:linear-gradient(145deg,#c9cd3a 0%,#ADB11F 45%,#999d1a 100%);}
@@ -1071,6 +1119,7 @@ html:not([data-theme="dark"]) .check-icon,.tc-chip.on,.tc-res.big,.tc-res.big sm
 <!-- Sticky section tabs (phones/tablets) -->
 <nav class="section-tabs" id="section-tabs" aria-label="Jump to section">
   <a href="#hero">Home</a>
+  <a href="#ask">Ask</a>
   <a href="#about">About</a>
   <a href="#portfolio">Content</a>
   <a href="#tax-check">Tax Check</a>
@@ -1082,6 +1131,7 @@ html:not([data-theme="dark"]) .check-icon,.tc-chip.on,.tc-res.big,.tc-res.big sm
 
 <!-- Mobile drawer -->
 <div class="mobile-drawer" id="drawer">
+  <a href="#ask"          class="dl">Ask a Question</a>
   <a href="#about"        class="dl">About</a>
   <a href="#portfolio"    class="dl">Content</a>
   <a href="#tax-check"    class="dl">Tax Check</a>
@@ -1134,6 +1184,35 @@ html:not([data-theme="dark"]) .check-icon,.tc-chip.on,.tc-res.big,.tc-res.big sm
     <div class="due-hd"><h2 id="due-next-title">📅 Due next</h2><a href="/Compliance_Calendar_FY2627.html">Full calendar →</a></div>
     <ul class="due-list" id="due-list"></ul>
     <p class="due-note">Statutory due dates. Check for any CBDT / CBIC extension before relying on them.</p>
+  </div>
+</section>
+
+
+<!-- ══════════ ASK A TAX QUESTION ══════════ -->
+<section id="ask" aria-labelledby="ask-title">
+  <div class="tc-head reveal">
+    <div class="section-tag">Ask</div>
+    <h2 class="section-title" id="ask-title">Ask a Tax Question</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Type a question or tap an example. You get the figure, the working and the section. Your question stays in your browser.</p>
+  </div>
+  <form class="ask-form" id="ask-form" role="search" aria-label="Ask a tax question">
+    <input id="ask-in" type="text" aria-label="Your question" placeholder="Tax on 18 lakh salary" autocomplete="off" spellcheck="false" maxlength="200" enterkeyhint="go"/>
+    <button type="submit" class="btn-primary">Ask</button>
+  </form>
+  <div class="ask-grid" id="ask-grid">
+    <div class="tc-card" id="ask-out" aria-live="polite"></div>
+    <div class="tc-card ask-cover" id="ask-cover">
+      <h3 class="ask-h">What you can ask</h3>
+      <ul class="ask-topics">
+        <li><b>Income tax</b><span>New Regime tax for a resident individual, FY 2025-26 and Tax Year 2026-27.</span><button type="button" class="tc-chip">Tax on 18 lakh salary</button></li>
+        <li><b>TDS and TCS</b><span>Rate, limit, section and payment code for residents, Tax Year 2026-27.</span><button type="button" class="tc-chip">TDS on 2 lakh professional fees</button></li>
+        <li><b>GST amount</b><span>CGST, SGST or IGST at the rate you type.</span><button type="button" class="tc-chip">GST at 18% on 50,000</button></li>
+        <li><b>Due dates</b><span>GST, TDS, income tax, PF, ESIC and company law, FY 2026-27.</span><button type="button" class="tc-chip">GSTR-3B due date</button></li>
+        <li><b>Old and new section numbers</b><span>Commonly used sections of the 1961 Act and their 2025 Act numbers.</span><button type="button" class="tc-chip">Section 80C</button></li>
+      </ul>
+      <p class="ask-not"><b>Not covered:</b> Old Regime tax, capital gains, HUFs, firms, companies, non-residents, other years, GST rates by HSN, and advice on your own case. For Old Regime and capital gains, use the <a href="INCOME-TAX-CALCULATOR-FY2526-FY2627.html">full calculator</a>.</p>
+    </div>
   </div>
 </section>
 
@@ -1206,6 +1285,7 @@ html:not([data-theme="dark"]) .check-icon,.tc-chip.on,.tc-res.big,.tc-res.big sm
       <div class="p-thumb t1">📚</div>
       <div class="p-body"><div class="p-tag">Resource</div><h3>Knowledge Hub</h3><p>Curated library of GST & Income Tax knowledge links from leading tax professionals — search, browse by author and share on WhatsApp</p></div>
     </a>
+    <!-- add-tool: new cards go above this line -->
   </div>
 </section>
 
@@ -1703,6 +1783,7 @@ I really admire how you present complex things in so simple manner @TaxationUpda
     {g:'Tools',ic:'🔄',t:'Form 10-IEA Reference',d:'Tax regime switching — 64 scenarios & Smart Finder',u:'FORM-10-IEA-REFERENCE.html',k:'form 10-iea 10iea regime switch opt out business income 115bac(6) scenario'},
     {g:'Tools',ic:'💡',t:'CA Prompt Library',d:'Ready AI prompts for tax professionals',u:'CA-Prompt-Library.html',k:'ai prompt chatgpt claude gpt notice reply drafting audit gst income tax'},
     {g:'Tools',ic:'📚',t:'Knowledge Hub',d:'Curated GST & Income Tax links by author',u:'KNOWLEDGE-HUB.html',k:'knowledge hub links gst portal cbic income tax india articles authors'},
+    {g:'On this page',ic:'💬',t:'Ask a Tax Question',d:'Tax, TDS, GST, due dates and section numbers',u:'#ask',k:'ask question answer working section'},
     {g:'On this page',ic:'⚡',t:'Smart Tax Check',d:'Instant New Regime tax estimate with 3D slab chart',u:'#tax-check',k:'quick estimate tax check slab chart how much tax 12 lakh zero tax marginal relief ready reckoner'},
     {g:'On this page',ic:'👤',t:'About CA Mayur J Sondagar',d:'Background & expertise',u:'#about',k:'about mayur sondagar ca chartered accountant mumbai'},
     {g:'On this page',ic:'🛠️',t:'All tools & content',d:'Featured work & topics',u:'#portfolio',k:'tools content featured work'},
@@ -1863,6 +1944,58 @@ document.addEventListener('DOMContentLoaded', function () {
     list.appendChild(li);
   });
   box.hidden = false;
+});
+</script>
+<script src="/tds-data.js" defer></script>
+<script src="/ask-engine.js" defer></script>
+<script>
+/* Ask box: answers come from /ask-engine.js. The question text is never sent to analytics. */
+document.addEventListener('DOMContentLoaded', function () {
+  if (typeof ask !== 'function' || typeof TDS_DATA === 'undefined' || typeof COMPLIANCE_DATA === 'undefined') return;
+  var $ = function (id) { return document.getElementById(id); }, box = $('ask-in'), out = $('ask-out'), ctx = { tds: TDS_DATA, compliance: COMPLIANCE_DATA };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function chip(text, fn) { var b = el('button', 'tc-chip', text); b.type = 'button'; b.onclick = fn; return b; }
+  function plain(a) {
+    return [a.title].concat(a.rows.map(function (r) { return r.l + (r.n ? ' (' + r.n + ')' : '') + ': ' + r.v + (r.w ? ', ' + r.w : ''); }), a.note, a.basis, 'taxationupdates.com').filter(Boolean).join('\n');
+  }
+  function show(a, example) {
+    out.textContent = '';
+    if (example) out.append(el('span', 'ask-eg', 'Example answer'));
+    out.append(el('h3', 'ask-h', a.title));
+    if (a.rows.length) {
+      var t = el('table', 'ask-calc'), tb = el('tbody'); t.append(tb);
+      a.rows.forEach(function (r) {
+        var tr = el('tr', r.total ? 'total' : r.sub ? 'sub' : r.text ? 'txt' : ''), l = el('td', '', r.l), v = el('td', '', r.v);
+        if (r.n) l.append(el('small', '', r.n)); if (r.w) v.append(el('small', '', r.w));
+        tr.append(l, v); tb.append(tr);
+      });
+      out.append(t);
+    }
+    if (a.note) out.append(el('p', 'ask-note', a.note));
+    if (a.kind === 'tools') a.links.forEach(function (k) { var h = el('a', 'ask-tool', k.d); h.href = k.u; h.prepend(el('b', '', k.t)); out.append(h); });
+    if (a.basis) out.append(el('p', 'ask-basis', a.basis));
+    var acts = el('div', 'ask-acts');
+    if (a.kind !== 'tools') a.links.forEach(function (k) {
+      if (k.a) acts.append(chip(k.t, function () { openArticlePreview(k.a, k.at); }));
+      else { var n = el('a', 'tc-chip', k.t); n.href = k.u; acts.append(n); }
+    });
+    (a.follow || []).forEach(function (q) { acts.append(chip(q, function () { run(q); })); });
+    if (a.rows.length && navigator.clipboard) {
+      var c = chip('Copy answer', function () { navigator.clipboard.writeText(plain(a)).then(function () { c.textContent = 'Copied'; setTimeout(function () { c.textContent = 'Copy answer'; }, 1600); }); });
+      acts.append(c);
+    }
+    if (acts.children.length) out.append(acts);
+  }
+  function run(q) {
+    var a = ask(q, ctx); box.value = q; if (!a) { box.focus(); return; }
+    $('ask-grid').classList.add('asked'); show(a);
+    if (window.gtag) gtag('event', 'ask_box', { answer_kind: a.kind });
+    var top = $('ask-form').getBoundingClientRect().top, r = out.getBoundingClientRect();
+    if (top < 0 || r.top > innerHeight * .6) $('ask-form').scrollIntoView({ block: 'start' });
+  }
+  $('ask-form').addEventListener('submit', function (e) { e.preventDefault(); run(box.value); });
+  $('ask-cover').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) run(b.textContent); });
+  show(ask('Tax on 18 lakh salary', ctx), true);
 });
 </script>
 <script src="/tu-tabbar.js" defer></script>

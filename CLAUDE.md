@@ -33,7 +33,7 @@ If `npm test` says `vitest: not found`, run `npm install` first (`node_modules` 
 ./update-sitemap-dates.sh
 ```
 
-### Test suite (8 files)
+### Test suite (9 files)
 
 | File | Environment | What it tests |
 |---|---|---|
@@ -45,8 +45,9 @@ If `npm test` says `vitest: not found`, run `npm install` first (`node_modules` 
 | `tests/dark-mode.test.js` | **jsdom** | `localStorage` persistence and theme toggle logic |
 | `tests/compliance-data.test.js` | Node | Row shape of `COMPLIANCE_DATA`, `upcomingDeadlines`, `isoDate`, `daysUntil` from `compliance-data.js` |
 | `tests/tu-tabbar.test.js` | **jsdom** | `tabKeyFor` page → tab mapping, `ITEMS`, `mount` (5 links, `aria-current`, idempotent), `isPageNav` (top loading-bar link filter) and `addSpeculationRules` / `SPECULATION_RULES` (prefetch rules) from `tu-tabbar.js` |
+| `tests/ask-engine.test.js` | Node | `newRegimeTax`, amount/section parsing, `ask()` answers and refusals, and that `TDS_CALC` limits equal `tds-data.js` |
 
-After editing any shared JS file (`challan-parser.js`, `contact-form.js`, `prompt-filter.js`, `compliance-data.js`, `tu-tabbar.js`, `wa-init.js`, `sw.js`) run `npm test` before committing.
+After editing any shared JS file (`ask-engine.js`, `tds-data.js`, `challan-parser.js`, `contact-form.js`, `prompt-filter.js`, `compliance-data.js`, `tu-tabbar.js`, `wa-init.js`, `sw.js`) run `npm test` before committing.
 
 ---
 
@@ -64,9 +65,11 @@ Each HTML tool is fully self-contained: its CSS lives in `<style>` tags and its 
 | `prompt-filter.js` | Filter/sort/bookmark, placeholder fill, output options and recent-prompts helpers for the prompt library — used by `CA-Prompt-Library.html` and tests | No |
 | `compliance-data.js` | FY 2026-27 due-date rows (`COMPLIANCE_DATA`) + `upcomingDeadlines()` — the **only** copy of the calendar data; used by `Compliance_Calendar_FY2627.html` (`const DATA = COMPLIANCE_DATA`) and the homepage "Due next" card | **Yes** |
 | `tu-tabbar.js` | Mobile bottom tab bar (Home · Tools · Tax Check · Calendar · Contact), ≤768px only. Also injects the top page-loading bar (`.tu-loadbar`, all widths). Self-injects its CSS + markup; loaded on **every page** with `<script src="/tu-tabbar.js" defer></script>` before `</body>` | **Yes** |
+| `tds-data.js` | TDS/TCS section-code rows (`TDS_DATA`) — the **only** copy; used by `TDS-SECTION-CODE.html` (`const ALL_DATA = TDS_DATA`) and the ask box | **Yes** |
+| `ask-engine.js` | Homepage ask box: `ask()` answers from site data only (no AI, no network), plus `newRegimeTax()` and `SECTION_MAP` (from the published section-comparison PDF) | **Yes** |
 
 ### Dual-module pattern (critical)
-The `*.js` files above (`challan-parser.js`, `contact-form.js`, `prompt-filter.js`, `compliance-data.js`, `tu-tabbar.js`) end with:
+The `*.js` files above (`challan-parser.js`, `contact-form.js`, `prompt-filter.js`, `compliance-data.js`, `tu-tabbar.js`, `tds-data.js`, `ask-engine.js`) end with:
 ```js
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { ... };
@@ -84,11 +87,11 @@ Placement is flexible — the theme init can appear either:
 Both are valid as long as the `localStorage` key is `'theme'` and the attribute is `data-theme`.
 
 ### PWA / Service Worker
-`sw.js` pre-caches tool pages for offline use. Current `CACHE_NAME`: **`taxationupdates-v14`**.  
+`sw.js` pre-caches tool pages for offline use. Current `CACHE_NAME`: **`taxationupdates-v15`**.  
 Strategy: network-first for HTML, cache-first for everything else (same-origin only).  
 Bump the version number whenever you add/rename a cached file. The script `add-tool.sh` does this automatically.
 
-Current `PRECACHE_URLS` (as of `taxationupdates-v14`):
+Current `PRECACHE_URLS` (as of `taxationupdates-v15`):
 ```
 /                                       /index.html
 /TDS-SECTION-CODE.html                  /CA-Prompt-Library.html
@@ -100,6 +103,7 @@ Current `PRECACHE_URLS` (as of `taxationupdates-v14`):
 /FORM-10-IEA-REFERENCE.html             /INCOME-TAX-CALCULATOR-FY2526-FY2627.html
 /KNOWLEDGE-HUB.html                     /icons/logo.svg
 /compliance-data.js                     /tu-tabbar.js
+/tds-data.js                            /ask-engine.js
 ```
 
 ### Other static files
@@ -135,7 +139,13 @@ Article files (PDF/JPEG) live in `/articles/` and are served directly by GitHub 
 
 ### Homepage smart features (index.html)
 - **Smart Tax Check** (`#tax-check`): live New Regime estimate, 3D slab chart and ready-reckoner table. Slabs, ₹75,000 standard deduction, the s.87A/s.156 rebate (₹60,000 up to ₹12 L, with marginal relief) and 4% cess must stay in sync with `INCOME-TAX-CALCULATOR-FY2526-FY2627.html` (`NR`, `rebN`). Surcharge (10% / 15% / 25% with marginal relief at ₹50 L / ₹1 Cr / ₹2 Cr) mirrors `srN` / `mrN` in the calculator for normal-rate income. It deliberately excludes special-rate income (s.111A/112A), the Old Regime and non-individuals.
+- **Ask a Tax Question** (`#ask`, directly under the hero; `ask-engine.js`): order of attempts is due dates → TDS code/section → TDS by kind of payment → GST at a rate the user gives → New Regime tax → form name → matching tools → "no answer". It must refuse rather than guess (Old Regime amounts, capital gains, companies, non-residents, other years). The "What you can ask" and "Not covered" text must match what the engine does. Never send the question text to analytics. If a limit or rate changes, edit `tds-data.js` and `TDS_CALC` together (a test compares them). `newRegimeTax()` must match the Smart Tax Check and the calculator.
+- **Calculator hand-off:** ask-box links use `#salary=N` / `#income=N`; the calculator reads and removes the hash before analytics loads.
 - **Command palette** (`#cmdk`, Ctrl/⌘+K or `/`): edit the `ITEMS` array when adding a tool, section or article.
+- **Look:** the owner reviewed and rejected a full homepage redesign. Keep the existing olive/3D look and add to it.
+
+### On hold: GSTR-2B reconciliation
+A finished browser-only tool (page, engine, tests) was removed at the owner's request. Restore it from commit `88a6f38` only when asked.
 
 ### Mobile navigation (every page)
 - **Bottom tab bar** comes from `/tu-tabbar.js` (≤768px). It sits at `z-index:400` — above sticky headers, below every modal (≥500). It adds `body{padding-bottom}` and lifts `#btt, #scrollTopBtn, #toast, .toast, #resultToast` with `margin-bottom`; if a new page has another bottom-anchored floating element, add its selector to `LIFT_SELECTORS`. The bar's positioning uses `!important` because some pages style bare `nav {}`.
@@ -212,7 +222,7 @@ When the user says "add this tool" / "integrate this" / pastes HTML:
 
 3. **Save** the file to the repo root.
 
-4. **Run the integration script** — it bumps the `sw.js` cache version, adds the file to `PRECACHE_URLS`, adds the URL to `sitemap.xml` (then refreshes every `<lastmod>` via `update-sitemap-dates.sh`), and inserts a portfolio card in `index.html`:
+4. **Run the integration script** — it bumps the `sw.js` cache version, adds the file to `PRECACHE_URLS`, adds the URL to `sitemap.xml` (then refreshes every `<lastmod>` via `update-sitemap-dates.sh`), and inserts a portfolio card in `index.html` above the `add-tool:` marker:
    ```bash
    ./add-tool.sh FILENAME.html "Tool Name" "One-line description" "emoji"
    ```
