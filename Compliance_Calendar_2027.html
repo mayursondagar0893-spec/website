@@ -332,10 +332,9 @@ td:last-child{border-right:none}
 [data-theme="dark"] .month-exp-btn:hover{background:rgba(255,255,255,.1)}
 .month-sep td{background:var(--surface2)!important;padding:0;border-top:2px solid var(--border2);border-bottom:2px solid var(--border2)}
 /* AGM row highlight */
-.agm-row{background:color-mix(in srgb,#d97706 6%,var(--surface));border-top:1px dashed #d97706;overflow-x:hidden;flex-wrap:nowrap;gap:8px}
+.agm-row{background:color-mix(in srgb,#d97706 6%,var(--surface));border-top:1px dashed #d97706;flex-wrap:wrap;gap:8px}
 [data-theme="dark"] .agm-row{background:color-mix(in srgb,#d97706 10%,var(--surface))}
-.agm-note{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
-@media(max-width:640px){.agm-note{display:none}}
+.agm-note{font-size:12.5px;color:var(--muted);line-height:1.5;flex:1;min-width:240px}
 .month-sep-lbl{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;text-align:center}
 .month-sep-lbl::before,.month-sep-lbl::after{content:'';flex:1;height:1.5px;background:var(--border2)}
 .month-sep-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;display:inline-block}
@@ -929,9 +928,9 @@ a:hover .logo-box::after,a:hover .stn-logo-box::after,.nav-logo:hover .logo-box:
     </div>
     <div class="filter-row agm-row" id="agmRow">
       <span class="filter-lbl" style="color:#d97706;font-weight:700;white-space:nowrap;width:auto;min-width:unset;margin-right:10px">🏢 AGM Date</span>
-      <input type="date" id="agmDateInp" class="form-inp" style="width:150px;flex-shrink:0;padding:4px 10px;font-size:13px;font-family:'JetBrains Mono',monospace;font-weight:600;border-color:#d97706;color:var(--text)" onchange="onAgmChange(this.value)" title="AGM date — due dates for AOC-4, MGT-7, ADT-1 update automatically"/>
-      <span class="agm-note">AOC-4 / MGT-7 / ADT-1 auto-update · <em>(Applicable for Corporate Entities only)</em></span>
-      <button class="pill" style="font-size:12.5px;border-color:#d97706;color:#d97706;flex-shrink:0;margin-left:auto" onclick="resetAgmDate()" title="Reset to 30 Sep 2027">↺ Reset</button>
+      <input type="date" id="agmDateInp" class="form-inp" style="width:150px;flex-shrink:0;padding:4px 10px;font-size:13px;font-family:'JetBrains Mono',monospace;font-weight:600;border-color:#d97706;color:var(--text)" onchange="onAgmChange(this.value)" min="2027-04-01" max="2027-12-31" aria-label="AGM date" aria-describedby="agmNote" title="Enter your AGM date — ADT-1, AOC-4 and MGT-7 / 7A due dates are calculated from it"/>
+      <span class="agm-note" id="agmNote" role="status"></span>
+      <button class="pill" id="agmClear" style="font-size:12.5px;border-color:#d97706;color:#d97706;flex-shrink:0;margin-left:auto;display:none" onclick="clearAgmDate()" title="Clear AGM date">✕ Clear</button>
     </div>
   </div>
 
@@ -1014,9 +1013,10 @@ a:hover .logo-box::after,a:hover .stn-logo-box::after,.nav-logo:hover .logo-box:
   </div>
 </div>
 
+<script src="/compliance-data.js?v=2027"></script>
 <script>
 // ══════════════════════════════════════════════
-//  DATA — CALENDAR YEAR 2027 (145 DEADLINES)
+//  DATA — CALENDAR YEAR 2027 (142 DEADLINES)
 //  Period: January 2027 – December 2027
 //  Taxation Updates · CA Mayur J. Sondagar
 // ══════════════════════════════════════════════
@@ -1040,170 +1040,19 @@ const MONTH_COLORS=[
 ];
 
 const CUSTOM_KEY = 'cc_2027_custom';
+// First visit: bring over 2027 entries the user added in the earlier FY 2026-27 calendar.
+if(localStorage.getItem(CUSTOM_KEY)===null){
+  try{
+    const prev=JSON.parse(localStorage.getItem('cc_fy2627_custom')||'[]').filter(x=>x.d>='2027-01-01');
+    if(prev.length) localStorage.setItem(CUSTOM_KEY,JSON.stringify(prev));
+  }catch(e){}
+}
 let customEntries = JSON.parse(localStorage.getItem(CUSTOM_KEY)||'[]');
 function saveCustomEntries(){ localStorage.setItem(CUSTOM_KEY,JSON.stringify(customEntries)) }
-function allRows(){ return [...DATA,...customEntries] }
+function allRows(){ return [...DATA,...agmRows(),...customEntries] }
 
-// 2027 deadline rows (calendar year Jan–Dec 2027). AGM-based rows are recomputed from the AGM date.
-const DATA = [
-  // ── JANUARY 2027 ──
-  {id:1, d:'2027-01-07', n:'TDS/TCS Payment', p:'December 2026', c:'TDS/TCS'},
-  {id:2, d:'2027-01-10', n:'GSTR 7 / GSTR 8', p:'December 2026', c:'GST'},
-  {id:3, d:'2027-01-11', n:'GSTR 1 (Monthly)', p:'December 2026', c:'GST'},
-  {id:4, d:'2027-01-13', n:'GSTR 5 / GSTR 6', p:'December 2026', c:'GST'},
-  {id:5, d:'2027-01-13', n:'GSTR 1 Q3 FY 26-27 (QRMP)', p:'Oct–Dec 2026', c:'GST'},
-  {id:6, d:'2027-01-15', n:'PF / ESIC Payment', p:'December 2026', c:'PF/ESIC'},
-  {id:7, d:'2027-01-18', n:'GST CMP-08', p:'Q3 FY 2026-27', c:'GST'},
-  {id:8, d:'2027-01-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'December 2026', c:'GST'},
-  {id:9, d:'2027-01-22', n:'GSTR 3B Q3 FY 26-27 (QRMP Grp A)', p:'Q3 FY 2026-27', c:'GST'},
-  {id:10, d:'2027-01-24', n:'GSTR 3B Q3 FY 26-27 (QRMP Grp B)', p:'Q3 FY 2026-27', c:'GST'},
-  {id:11, d:'2027-01-31', n:'QRMP Election Window closes', p:'Q4 FY 2026-27 (opt-in/out window: 1 Nov–31 Jan)', c:'GST'},
-  {id:12, d:'2027-01-31', n:'TDS/TCS Return Q3', p:'TY 2026-27', c:'TDS/TCS'},
-  {id:13, d:'2027-01-31', n:'MGT-7 / 7A – Annual Return', p:'FY 2025-26 (last date without additional fee)', c:'Company Law'},
-  // ── FEBRUARY 2027 ──
-  {id:14, d:'2027-02-07', n:'TDS/TCS Payment', p:'January 2027', c:'TDS/TCS'},
-  {id:15, d:'2027-02-10', n:'GSTR 7 / GSTR 8', p:'January 2027', c:'GST'},
-  {id:16, d:'2027-02-11', n:'GSTR 1 (Monthly)', p:'January 2027', c:'GST'},
-  {id:17, d:'2027-02-13', n:'GSTR 5 / GSTR 6', p:'January 2027', c:'GST'},
-  {id:18, d:'2027-02-13', n:'IFF (QRMP)', p:'January 2027', c:'GST'},
-  {id:19, d:'2027-02-15', n:'PF / ESIC Payment', p:'January 2027', c:'PF/ESIC'},
-  {id:20, d:'2027-02-15', n:'TDS/TCS Certificate Q3', p:'TY 2026-27', c:'TDS/TCS'},
-  {id:21, d:'2027-02-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'January 2027', c:'GST'},
-  {id:22, d:'2027-02-25', n:'GST PMT-06 (QRMP)', p:'January 2027', c:'GST'},
-  // ── MARCH 2027 ──
-  {id:23, d:'2027-03-07', n:'TDS/TCS Payment', p:'February 2027', c:'TDS/TCS'},
-  {id:24, d:'2027-03-10', n:'GSTR 7 / GSTR 8', p:'February 2027', c:'GST'},
-  {id:25, d:'2027-03-11', n:'GSTR 1 (Monthly)', p:'February 2027', c:'GST'},
-  {id:26, d:'2027-03-13', n:'GSTR 5 / GSTR 6', p:'February 2027', c:'GST'},
-  {id:27, d:'2027-03-13', n:'IFF (QRMP)', p:'February 2027', c:'GST'},
-  {id:28, d:'2027-03-15', n:'PF / ESIC Payment', p:'February 2027', c:'PF/ESIC'},
-  {id:29, d:'2027-03-15', n:'Advance Tax 4th Instalment', p:'TY 2026-27 · 100% of tax liability', c:'Income Tax'},
-  {id:30, d:'2027-03-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'February 2027', c:'GST'},
-  {id:31, d:'2027-03-25', n:'GST PMT-06 (QRMP)', p:'February 2027', c:'GST'},
-  {id:32, d:'2027-03-31', n:'Revised ITR', p:'AY 2026-27 (fee applies if filed after 31 Dec 2026)', c:'Income Tax'},
-  {id:33, d:'2027-03-31', n:'LUT Renewal (GST RFD-11)', p:'FY 2027-28 (exports / SEZ supplies without IGST)', c:'GST'},
-  {id:34, d:'2027-03-31', n:'Composition Scheme Opt-in (GST CMP-02)', p:'FY 2027-28', c:'GST'},
-  {id:35, d:'2027-03-31', n:'Updated Return (ITR-U)', p:'AY 2022-23 (last date · 70% additional tax)', c:'Income Tax'},
-  // ── APRIL 2027 ──
-  {id:36, d:'2027-04-10', n:'GSTR 7 / GSTR 8', p:'March 2027', c:'GST'},
-  {id:37, d:'2027-04-11', n:'GSTR 1 (Monthly)', p:'March 2027', c:'GST'},
-  {id:38, d:'2027-04-13', n:'GSTR 5 / GSTR 6', p:'March 2027', c:'GST'},
-  {id:39, d:'2027-04-13', n:'GSTR 1 Q4 FY 26-27 (QRMP)', p:'Jan–Mar 2027', c:'GST'},
-  {id:40, d:'2027-04-15', n:'PF / ESIC Payment', p:'March 2027', c:'PF/ESIC'},
-  {id:41, d:'2027-04-18', n:'GST CMP-08', p:'Q4 FY 2026-27', c:'GST'},
-  {id:42, d:'2027-04-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'March 2027', c:'GST'},
-  {id:43, d:'2027-04-22', n:'GSTR 3B Q4 FY 26-27 (QRMP Grp A)', p:'Q4 FY 2026-27', c:'GST'},
-  {id:44, d:'2027-04-24', n:'GSTR 3B Q4 FY 26-27 (QRMP Grp B)', p:'Q4 FY 2026-27', c:'GST'},
-  {id:45, d:'2027-04-25', n:'GST ITC-04 – Job Work', p:'Oct 2026–Mar 2027, or full FY 2026-27 (if turnover is up to Rs. 5 Cr)', c:'GST'},
-  {id:46, d:'2027-04-30', n:'TDS/TCS Payment (March)', p:'March 2027', c:'TDS/TCS'},
-  {id:47, d:'2027-04-30', n:'QRMP Election Window closes', p:'Q1 FY 2027-28 (opt-in/out window: 1 Feb–30 Apr)', c:'GST'},
-  {id:48, d:'2027-04-30', n:'MSME Form I (Half-Yearly)', p:'Oct 2026–Mar 2027 outstanding payments', c:'Company Law'},
-  // ── MAY 2027 ──
-  {id:49, d:'2027-05-07', n:'TDS/TCS Payment', p:'April 2027', c:'TDS/TCS'},
-  {id:50, d:'2027-05-10', n:'GSTR 7 / GSTR 8', p:'April 2027', c:'GST'},
-  {id:51, d:'2027-05-11', n:'GSTR 1 (Monthly)', p:'April 2027', c:'GST'},
-  {id:52, d:'2027-05-13', n:'GSTR 5 / GSTR 6', p:'April 2027', c:'GST'},
-  {id:53, d:'2027-05-13', n:'IFF (QRMP)', p:'April 2027', c:'GST'},
-  {id:54, d:'2027-05-15', n:'PF / ESIC Payment', p:'April 2027', c:'PF/ESIC'},
-  {id:55, d:'2027-05-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'April 2027', c:'GST'},
-  {id:56, d:'2027-05-25', n:'GST PMT-06 (QRMP)', p:'April 2027', c:'GST'},
-  {id:57, d:'2027-05-30', n:'LLP Form 11 – Annual Return', p:'FY 2026-27', c:'Company Law'},
-  {id:58, d:'2027-05-31', n:'TDS/TCS Return Q4', p:'TY 2026-27', c:'TDS/TCS'},
-  // ── JUNE 2027 ──
-  {id:59, d:'2027-06-07', n:'TDS/TCS Payment', p:'May 2027', c:'TDS/TCS'},
-  {id:60, d:'2027-06-10', n:'GSTR 7 / GSTR 8', p:'May 2027', c:'GST'},
-  {id:61, d:'2027-06-11', n:'GSTR 1 (Monthly)', p:'May 2027', c:'GST'},
-  {id:62, d:'2027-06-13', n:'GSTR 5 / GSTR 6', p:'May 2027', c:'GST'},
-  {id:63, d:'2027-06-13', n:'IFF (QRMP)', p:'May 2027', c:'GST'},
-  {id:64, d:'2027-06-15', n:'PF / ESIC Payment', p:'May 2027', c:'PF/ESIC'},
-  {id:65, d:'2027-06-15', n:'TDS/TCS Certificate Q4', p:'TY 2026-27 (incl. annual salary certificate – Form 130)', c:'TDS/TCS'},
-  {id:66, d:'2027-06-15', n:'Advance Tax 1st Instalment', p:'TY 2027-28 · minimum 15% of tax liability', c:'Income Tax'},
-  {id:67, d:'2027-06-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'May 2027', c:'GST'},
-  {id:68, d:'2027-06-25', n:'GST PMT-06 (QRMP)', p:'May 2027', c:'GST'},
-  {id:69, d:'2027-06-30', n:'GSTR 4', p:'FY 2026-27', c:'GST'},
-  // ── JULY 2027 ──
-  {id:70, d:'2027-07-07', n:'TDS/TCS Payment', p:'June 2027', c:'TDS/TCS'},
-  {id:71, d:'2027-07-10', n:'GSTR 7 / GSTR 8', p:'June 2027', c:'GST'},
-  {id:72, d:'2027-07-11', n:'GSTR 1 (Monthly)', p:'June 2027', c:'GST'},
-  {id:73, d:'2027-07-13', n:'GSTR 5 / GSTR 6', p:'June 2027', c:'GST'},
-  {id:74, d:'2027-07-13', n:'GSTR 1 Q1 FY 27-28 (QRMP)', p:'Apr–Jun 2027', c:'GST'},
-  {id:75, d:'2027-07-15', n:'PF / ESIC Payment', p:'June 2027', c:'PF/ESIC'},
-  {id:76, d:'2027-07-18', n:'GST CMP-08', p:'Q1 FY 2027-28', c:'GST'},
-  {id:77, d:'2027-07-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'June 2027', c:'GST'},
-  {id:78, d:'2027-07-22', n:'GSTR 3B Q1 FY 27-28 (QRMP Grp A)', p:'Q1 FY 2027-28', c:'GST'},
-  {id:79, d:'2027-07-24', n:'GSTR 3B Q1 FY 27-28 (QRMP Grp B)', p:'Q1 FY 2027-28', c:'GST'},
-  {id:80, d:'2027-07-31', n:'QRMP Election Window closes', p:'Q2 FY 2027-28 (opt-in/out window: 1 May–31 Jul)', c:'GST'},
-  {id:81, d:'2027-07-31', n:'TDS/TCS Return Q1', p:'TY 2027-28', c:'TDS/TCS'},
-  {id:82, d:'2027-07-31', n:'ITR Filing — Non-Audit (Not Having Business Income)', p:'TY 2026-27', c:'Income Tax'},
-  // ── AUGUST 2027 ──
-  {id:83, d:'2027-08-07', n:'TDS/TCS Payment', p:'July 2027', c:'TDS/TCS'},
-  {id:84, d:'2027-08-10', n:'GSTR 7 / GSTR 8', p:'July 2027', c:'GST'},
-  {id:85, d:'2027-08-11', n:'GSTR 1 (Monthly)', p:'July 2027', c:'GST'},
-  {id:86, d:'2027-08-13', n:'GSTR 5 / GSTR 6', p:'July 2027', c:'GST'},
-  {id:87, d:'2027-08-13', n:'IFF (QRMP)', p:'July 2027', c:'GST'},
-  {id:88, d:'2027-08-15', n:'PF / ESIC Payment', p:'July 2027', c:'PF/ESIC'},
-  {id:89, d:'2027-08-15', n:'TDS/TCS Certificate Q1', p:'TY 2027-28', c:'TDS/TCS'},
-  {id:90, d:'2027-08-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'July 2027', c:'GST'},
-  {id:91, d:'2027-08-25', n:'GST PMT-06 (QRMP)', p:'July 2027', c:'GST'},
-  {id:92, d:'2027-08-31', n:'ITR Filing — Non-Audit (Having Business Income or Partner of Non Audit Firm)', p:'TY 2026-27', c:'Income Tax'},
-  // ── SEPTEMBER 2027 ──
-  {id:93, d:'2027-09-07', n:'TDS/TCS Payment', p:'August 2027', c:'TDS/TCS'},
-  {id:94, d:'2027-09-10', n:'GSTR 7 / GSTR 8', p:'August 2027', c:'GST'},
-  {id:95, d:'2027-09-11', n:'GSTR 1 (Monthly)', p:'August 2027', c:'GST'},
-  {id:96, d:'2027-09-13', n:'GSTR 5 / GSTR 6', p:'August 2027', c:'GST'},
-  {id:97, d:'2027-09-13', n:'IFF (QRMP)', p:'August 2027', c:'GST'},
-  {id:98, d:'2027-09-15', n:'PF / ESIC Payment', p:'August 2027', c:'PF/ESIC'},
-  {id:99, d:'2027-09-15', n:'Advance Tax 2nd Instalment', p:'TY 2027-28 · cumulative 45% of tax liability', c:'Income Tax'},
-  {id:100, d:'2027-09-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'August 2027', c:'GST'},
-  {id:101, d:'2027-09-25', n:'GST PMT-06 (QRMP)', p:'August 2027', c:'GST'},
-  {id:102, d:'2027-09-30', n:'Tax Audit Report', p:'TY 2026-27', c:'Income Tax'},
-  {id:103, d:'2027-09-30', n:'AGM', p:'FY 2026-27 (Listed & Unlisted)', c:'Company Law', _agmBase:true, _agmOffset:0, _agmAnchor:true},
-  // ── OCTOBER 2027 ──
-  {id:104, d:'2027-10-07', n:'TDS/TCS Payment', p:'September 2027', c:'TDS/TCS'},
-  {id:105, d:'2027-10-10', n:'GSTR 7 / GSTR 8', p:'September 2027', c:'GST'},
-  {id:106, d:'2027-10-11', n:'GSTR 1 (Monthly)', p:'September 2027', c:'GST'},
-  {id:107, d:'2027-10-13', n:'GSTR 5 / GSTR 6', p:'September 2027', c:'GST'},
-  {id:108, d:'2027-10-13', n:'GSTR 1 Q2 FY 27-28 (QRMP)', p:'Jul–Sep 2027', c:'GST'},
-  {id:109, d:'2027-10-15', n:'PF / ESIC Payment', p:'September 2027', c:'PF/ESIC'},
-  {id:110, d:'2027-10-15', n:'ADT-1 – Auditor Appointment', p:'Within 15 days of AGM', c:'Company Law', _agmBase:true, _agmOffset:15},
-  {id:111, d:'2027-10-18', n:'GST CMP-08', p:'Q2 FY 2027-28', c:'GST'},
-  {id:112, d:'2027-10-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'September 2027', c:'GST'},
-  {id:113, d:'2027-10-22', n:'GSTR 3B Q2 FY 27-28 (QRMP Grp A)', p:'Q2 FY 2027-28', c:'GST'},
-  {id:114, d:'2027-10-24', n:'GSTR 3B Q2 FY 27-28 (QRMP Grp B)', p:'Q2 FY 2027-28', c:'GST'},
-  {id:115, d:'2027-10-25', n:'GST ITC-04 – Job Work', p:'Apr–Sep 2027 (only if turnover is above Rs. 5 Cr)', c:'GST'},
-  {id:116, d:'2027-10-30', n:'LLP Form 8 – Accounts & Solvency', p:'FY 2026-27', c:'Company Law'},
-  {id:117, d:'2027-10-30', n:'AOC-4 – Financial Statements', p:'Within 30 days of AGM', c:'Company Law', _agmBase:true, _agmOffset:30},
-  {id:118, d:'2027-10-31', n:'QRMP Election Window closes', p:'Q3 FY 2027-28 (opt-in/out window: 1 Aug–31 Oct)', c:'GST'},
-  {id:119, d:'2027-10-31', n:'TDS/TCS Return Q2', p:'TY 2027-28', c:'TDS/TCS'},
-  {id:120, d:'2027-10-31', n:'ITR Filing (Audit Cases)', p:'TY 2026-27 (incl. all companies)', c:'Income Tax'},
-  {id:121, d:'2027-10-31', n:'Transfer Pricing Audit', p:'TY 2026-27', c:'Income Tax'},
-  {id:122, d:'2027-10-31', n:'MSME Form I (Half-Yearly)', p:'Apr–Sep 2027 outstanding payments', c:'Company Law'},
-  // ── NOVEMBER 2027 ──
-  {id:123, d:'2027-11-07', n:'TDS/TCS Payment', p:'October 2027', c:'TDS/TCS'},
-  {id:124, d:'2027-11-10', n:'GSTR 7 / GSTR 8', p:'October 2027', c:'GST'},
-  {id:125, d:'2027-11-11', n:'GSTR 1 (Monthly)', p:'October 2027', c:'GST'},
-  {id:126, d:'2027-11-13', n:'GSTR 5 / GSTR 6', p:'October 2027', c:'GST'},
-  {id:127, d:'2027-11-13', n:'IFF (QRMP)', p:'October 2027', c:'GST'},
-  {id:128, d:'2027-11-15', n:'PF / ESIC Payment', p:'October 2027', c:'PF/ESIC'},
-  {id:129, d:'2027-11-15', n:'TDS/TCS Certificate Q2', p:'TY 2027-28', c:'TDS/TCS'},
-  {id:130, d:'2027-11-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'October 2027', c:'GST'},
-  {id:131, d:'2027-11-25', n:'GST PMT-06 (QRMP)', p:'October 2027', c:'GST'},
-  {id:132, d:'2027-11-29', n:'MGT-7 / 7A – Annual Return', p:'Within 60 days of AGM', c:'Company Law', _agmBase:true, _agmOffset:60},
-  {id:133, d:'2027-11-30', n:'ITR – Transfer Pricing Cases (S. 172)', p:'TY 2026-27', c:'Income Tax'},
-  {id:134, d:'2027-11-30', n:'GST ITC Cut-off', p:'FY 2026-27 invoices & debit notes (or GSTR 9 filing date, if earlier)', c:'GST'},
-  // ── DECEMBER 2027 ──
-  {id:135, d:'2027-12-07', n:'TDS/TCS Payment', p:'November 2027', c:'TDS/TCS'},
-  {id:136, d:'2027-12-10', n:'GSTR 7 / GSTR 8', p:'November 2027', c:'GST'},
-  {id:137, d:'2027-12-11', n:'GSTR 1 (Monthly)', p:'November 2027', c:'GST'},
-  {id:138, d:'2027-12-13', n:'GSTR 5 / GSTR 6', p:'November 2027', c:'GST'},
-  {id:139, d:'2027-12-13', n:'IFF (QRMP)', p:'November 2027', c:'GST'},
-  {id:140, d:'2027-12-15', n:'PF / ESIC Payment', p:'November 2027', c:'PF/ESIC'},
-  {id:141, d:'2027-12-15', n:'Advance Tax 3rd Instalment', p:'TY 2027-28 · cumulative 75% of tax liability', c:'Income Tax'},
-  {id:142, d:'2027-12-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'November 2027', c:'GST'},
-  {id:143, d:'2027-12-25', n:'GST PMT-06 (QRMP)', p:'November 2027', c:'GST'},
-  {id:144, d:'2027-12-31', n:'GSTR 9 / GSTR 9C', p:'FY 2026-27', c:'GST'},
-  {id:145, d:'2027-12-31', n:'Belated ITR', p:'TY 2026-27', c:'Income Tax'},
-];
+// Deadline rows live in /compliance-data.js (shared with the homepage "Due next" card).
+const DATA = COMPLIANCE_DATA;
 
 // ══════════════════════════════════════════════
 //  HELPERS
@@ -1217,9 +1066,11 @@ const FY_MONTHS=[
 const MO_FULL=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const MO_SHORT=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
-function daysLeft(ds){const d=new Date(ds);d.setHours(0,0,0,0);return Math.ceil((d-REFERENCE_DATE)/86400000)}
+function parseD(ds){const[y,m,d]=ds.split('-').map(Number);return new Date(y,m-1,d)}
+function daysLeft(ds){const d=parseD(ds);return Math.round((d-REFERENCE_DATE)/86400000)}
 function getStatus(n){return n<0?'ov':n<=3?'cr':n<=7?'ur':n<=30?'up':'ok'}
 function statusLabel(s,n){
+  if(n===0)return'Due today';
   if(s==='ov')return`${Math.abs(n)}d ago`;
   if(s==='cr'||s==='ur')return`${n}d left`;
   if(s==='up')return`${n}d left`;
@@ -1229,13 +1080,13 @@ const SB={ov:'sb-ov',cr:'sb-cr',ur:'sb-ur',up:'sb-up',ok:'sb-ok'};
 const CB={'GST':'cb-gst','TDS/TCS':'cb-tds','PF/ESIC':'cb-pf','Income Tax':'cb-it','Company Law':'cb-co','Other':'cb-ot'};
 const EV={'GST':'ev-gst','TDS/TCS':'ev-tds','PF/ESIC':'ev-pf','Income Tax':'ev-it','Company Law':'ev-co','Other':'ev-ot'};
 const CC={'GST':'#16a34a','TDS/TCS':'#73760f','PF/ESIC':'#7c3aed','Income Tax':'#dc2626','Company Law':'#d97706','Other':'#475569'};
-function fmtDate(ds){const d=new Date(ds);return{s:`${String(d.getDate()).padStart(2,'0')} ${MO_SHORT[d.getMonth()]}`,y:d.getFullYear()}}
+function fmtDate(ds){const d=parseD(ds);return{s:`${String(d.getDate()).padStart(2,'0')} ${MO_SHORT[d.getMonth()]}`,y:d.getFullYear()}}
 function fmtDisplayName(n,min=15){const i=n.lastIndexOf(' (');if(i<min)return n;return n.slice(0,i)+'<span class="name-sub">'+n.slice(i+1)+'</span>';}
 
 // ── match month filter: [mon_num, year] ──
 function matchMonth(ds, mf){
   if(!mf) return true;
-  const d=new Date(ds);
+  const d=parseD(ds);
   return d.getMonth()+1===mf[1] && d.getFullYear()===mf[2];
 }
 
@@ -1244,19 +1095,30 @@ function localDateStr(d){
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
 
-// ── AGM DATE (default: 30 Sep 2027) ──
-const AGM_KEY='cc_agm_date_2027';
-let agmDateStr = localStorage.getItem(AGM_KEY) || '2027-09-30';
-function getAgmDate(){ return new Date(agmDateStr); }
+// ── AGM DATE — no default: ROC dates appear only after the user enters the AGM date ──
+const AGM_KEY='cc_agm_date_2027', AGM_MIN='2027-04-01', AGM_MAX='2027-12-31', AGM_LAST='2027-09-30';
+function validAgm(v){ return /^\d{4}-\d{2}-\d{2}$/.test(v||'') && v>=AGM_MIN && v<=AGM_MAX; }
+let agmDateStr = localStorage.getItem(AGM_KEY) || '';
+if(!validAgm(agmDateStr)) agmDateStr='';
 function addDays(dateStr, n){
-  const d=new Date(dateStr); d.setDate(d.getDate()+n);
+  const d=parseD(dateStr); d.setDate(d.getDate()+n);
   return localDateStr(d);
 }
-function recomputeAgmDates(){
-  DATA.forEach(row=>{
-    if(!row._agmBase) return;
-    row.d = addDays(agmDateStr, row._agmOffset||0);
-  });
+function agmRows(){
+  if(!agmDateStr) return [];
+  return AGM_RULES.map(x=>({id:x.id,d:addDays(agmDateStr,x.days),n:x.n,p:x.p,c:x.c}));
+}
+function renderAgmNote(msg){
+  const el=document.getElementById('agmNote'); if(!el) return;
+  document.getElementById('agmClear').style.display=agmDateStr?'':'none';
+  if(msg){ el.textContent=msg; return; }
+  if(!agmDateStr){
+    el.innerHTML='<strong>Enter your AGM date to get your ROC due dates</strong> — ADT-1: 15 days · AOC-4: 30 days · MGT-7 / 7A: 60 days from AGM. <em>Not for OPCs.</em>';
+    return;
+  }
+  const [,adt,aoc,mgt]=agmRows().map(r=>{const{s,y}=fmtDate(r.d);return`<strong>${s} ${y}</strong>`});
+  el.innerHTML=`ADT-1: ${adt} · AOC-4: ${aoc} · MGT-7 / 7A: ${mgt}`+
+    (agmDateStr>AGM_LAST?' · <em>AGM after 30 Sep 2027 needs ROC extension, unless it is the first AGM.</em>':'');
 }
 let state={monthIdx:null,cat:'All',search:'',statusF:'all',view:'table'};
 let isDark=localStorage.getItem('theme')==='dark';
@@ -1333,6 +1195,7 @@ function init(){
   // Initialise AGM date input
   const agmInp=document.getElementById('agmDateInp');
   if(agmInp) agmInp.value=agmDateStr;
+  renderAgmNote();
   
 
   applyFilters();
@@ -1346,21 +1209,17 @@ function clearStatActive(){document.querySelectorAll('.stat').forEach(x=>x.class
 
 // ── AGM DATE PICKER LOGIC ──
 function onAgmChange(val){
-  if(!val) return;
+  if(!val){ clearAgmDate(); return; }
+  if(!validAgm(val)){ renderAgmNote('Please enter an AGM date between 1 Apr 2027 and 31 Dec 2027.'); return; }
   agmDateStr=val;
   localStorage.setItem(AGM_KEY, val);
-  recomputeAgmDates();
-  renderStats();
-  applyFilters();
+  renderAgmNote(); renderStats(); applyFilters();
 }
-function resetAgmDate(){
-  agmDateStr='2027-09-30';
-  localStorage.setItem(AGM_KEY,'2027-09-30');
-  const inp=document.getElementById('agmDateInp');
-  if(inp) inp.value='2027-09-30';
-  recomputeAgmDates();
-  renderStats();
-  applyFilters();
+function clearAgmDate(){
+  agmDateStr='';
+  localStorage.removeItem(AGM_KEY);
+  document.getElementById('agmDateInp').value='';
+  renderAgmNote(); renderStats(); applyFilters();
 }
 
 // ══════════════════════════════════════════════
@@ -1446,7 +1305,7 @@ function applyFilters(){
       if(state.statusF==='upcoming'&& x._st!=='cr'&&x._st!=='ur'&&x._st!=='up') return false;
       return true;
     })
-    .sort((a,b)=>new Date(a.d)-new Date(b.d));
+    .sort((a,b)=>parseD(a.d)-parseD(b.d));
 
   document.getElementById('resCount').innerHTML=
     `Showing <strong>${filteredRows.length}</strong> of <strong>${allRows().length}</strong> deadlines`+
@@ -1491,11 +1350,11 @@ function renderTable(){
   let lastMonth='';
   // Pre-compute per-month counts for the badge
   const mCounts={};
-  filteredRows.forEach(r=>{const d=new Date(r.d);const k=`${d.getFullYear()}-${d.getMonth()}`;mCounts[k]=(mCounts[k]||0)+1;});
+  filteredRows.forEach(r=>{const d=parseD(r.d);const k=`${d.getFullYear()}-${d.getMonth()}`;mCounts[k]=(mCounts[k]||0)+1;});
   filteredRows.forEach(r=>{
     const{s,y}=fmtDate(r.d);
     const isC=r.id>=10000;
-    const d=new Date(r.d);
+    const d=parseD(r.d);
     const mKey=`${d.getFullYear()}-${d.getMonth()}`;
     const mLabel=`${MO_FULL[d.getMonth()]} ${d.getFullYear()}`;
     const mColor=MONTH_COLORS[d.getMonth()];
@@ -1543,7 +1402,7 @@ function renderGrid(){
   const groups={};
   const groupOrder=[];
   filteredRows.forEach(r=>{
-    const d=new Date(r.d);
+    const d=parseD(r.d);
     const key=`${d.getFullYear()}-${String(d.getMonth()).padStart(2,'0')}`;
     if(!groups[key]){groups[key]={label:`${MO_FULL[d.getMonth()]} ${d.getFullYear()}`,color:MONTH_COLORS[d.getMonth()],rows:[]};groupOrder.push(key);}
     groups[key].rows.push(r);
@@ -1605,7 +1464,7 @@ function renderCalendar(){
   const refStr=`${refD.getFullYear()}-${String(refD.getMonth()+1).padStart(2,'0')}-${String(refD.getDate()).padStart(2,'0')}`;
   const dows=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   const totalDeadlines=filteredRows.filter(r=>{
-    const d=new Date(r.d);
+    const d=parseD(r.d);
     return d.getMonth()===month && d.getFullYear()===year;
   }).length;
   let cells='';
@@ -1737,6 +1596,7 @@ function resetDate(){
   REFERENCE_DATE=new Date(TODAY);
   calYear=TODAY.getFullYear();
   calMonth=TODAY.getMonth();
+  if(calYear!==2027){calYear=2027;calMonth=0;}
   const ri=document.getElementById('customDateInp');
   ri.value=localDateStr(TODAY); ri.style.display='none'; ri.style.visibility='hidden';
   updateDateBadge();
@@ -1807,8 +1667,8 @@ function sendWA(id){
   const r=allRows().find(x=>x.id===id);
   if(!r) return;
   const dl=daysLeft(r.d);
-  const dueFmt=new Date(r.d).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
-  const status=dl>=0?`Due in *${dl} days*`:`*Due date passed ${Math.abs(dl)} days ago*`;
+  const dueFmt=parseD(r.d).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+  const status=dl===0?'Due *today*':dl===1?'Due *tomorrow*':dl>0?`Due in *${dl} days*`:`*Due date passed ${Math.abs(dl)} days ago*`;
   const s={...WA_DEFAULTS,...getWASettings()};
   const msg=`${s.greeting}
 
@@ -1863,7 +1723,7 @@ function deleteCustom(id){
 // ══════════════════════════════════════════════
 function exportExcel(){
   const rows=filteredRows.map(r=>{
-    const d=new Date(r.d);
+    const d=parseD(r.d);
     const dd=String(d.getDate()).padStart(2,'0');
     const mm=String(d.getMonth()+1).padStart(2,'0');
     const yyyy=d.getFullYear();
@@ -1880,7 +1740,7 @@ function exportExcel(){
 }
 
 function fmtDDMMYYYY(ds){
-  const d=new Date(ds);
+  const d=parseD(ds);
   return`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
 }
 
@@ -1953,7 +1813,7 @@ function gcalIcon(){
 function addToGCal(id){
   const r=allRows().find(x=>x.id===id);
   if(!r) return;
-  const d=new Date(r.d);
+  const d=parseD(r.d);
   const pad=n=>String(n).padStart(2,'0');
   const dtstart=`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}`;
   const nd=new Date(d); nd.setDate(nd.getDate()+1);
@@ -1968,7 +1828,7 @@ function addToGCal(id){
 //  ICS EXPORT
 // ══════════════════════════════════════════════
 function icsDateStr(ds){
-  const d=new Date(ds);
+  const d=parseD(ds);
   const pad=n=>String(n).padStart(2,'0');
   return`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}`;
 }
@@ -1991,11 +1851,11 @@ function exportICS(){
     'X-WR-TIMEZONE:Asia/Kolkata',
   ];
   const now=new Date();
-  const stamp=`${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}T${String(now.getHours()).padStart(2,'0')}${String(now.getMinutes()).padStart(2,'0')}${String(now.getSeconds()).padStart(2,'0')}Z`;
+  const stamp=now.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
 
   filteredRows.forEach(r=>{
     const dtstart=icsDateStr(r.d);
-    const nd=new Date(r.d); nd.setDate(nd.getDate()+1);
+    const nd=parseD(r.d); nd.setDate(nd.getDate()+1);
     const dtend=`${nd.getFullYear()}${String(nd.getMonth()+1).padStart(2,'0')}${String(nd.getDate()).padStart(2,'0')}`;
     lines.push('BEGIN:VEVENT');
     lines.push(`UID:cc-2027-${r.id}@taxationupdates.com`);
@@ -2041,7 +1901,7 @@ function renderInsightPanels(){
   // Bar chart always uses allRows() — bars must never disappear when a month is filtered
   const allEnriched=allRows().map(r=>{const dl=daysLeft(r.d);return{...r,_dl:dl,_st:getStatus(dl)}});
   const monthCounts=FY_MONTHS.map(([lbl,m,y])=>{
-    const cnt=allEnriched.filter(r=>{const d=new Date(r.d);return d.getMonth()+1===m&&d.getFullYear()===y}).length;
+    const cnt=allEnriched.filter(r=>{const d=parseD(r.d);return d.getMonth()+1===m&&d.getFullYear()===y}).length;
     return{lbl:lbl+"'"+String(y).slice(2),cnt};
   });
   const maxCnt=Math.max(...monthCounts.map(x=>x.cnt),1);
@@ -2145,7 +2005,7 @@ function filterByCategory(cat){
 function getMonthRows(mKey){
   // mKey = "YYYY-monthIndex" (0-based), e.g. "2027-3" = April 2027
   const [yr,mo]=mKey.split('-').map(Number);
-  return filteredRows.filter(r=>{const d=new Date(r.d);return d.getFullYear()===yr&&d.getMonth()===mo;});
+  return filteredRows.filter(r=>{const d=parseD(r.d);return d.getFullYear()===yr&&d.getMonth()===mo;});
 }
 
 // ── shared visual builder for month image/PDF ──
@@ -2187,7 +2047,7 @@ function exportCalendarPDF(){
 
 function exportCalendarWA(){
   const mLabel=`${MO_FULL[calMonth]} ${calYear}`;
-  const cnt=filteredRows.filter(r=>{const d=new Date(r.d);return d.getMonth()===calMonth&&d.getFullYear()===calYear;}).length;
+  const cnt=filteredRows.filter(r=>{const d=parseD(r.d);return d.getMonth()===calMonth&&d.getFullYear()===calYear;}).length;
   // Open WA first (synchronous user gesture)
   const msg=`*Compliance Calendar — ${mLabel}*\n\n${cnt} deadline${cnt!==1?'s':''} for ${mLabel}.\nPlease find the attached calendar.\n\nCA Mayur J. Sondagar\nTaxationUpdates.com`;
   window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
@@ -2205,8 +2065,8 @@ function buildMonthCanvas(mKey, mLabel, callback){
   const [yr,mo]=mKey.split('-').map(Number);
   filteredRows=allRows()
     .map(r=>{const dl=daysLeft(r.d);return{...r,_dl:dl,_st:getStatus(dl)}})
-    .filter(r=>{const d=new Date(r.d);return d.getFullYear()===yr&&d.getMonth()===mo;})
-    .sort((a,b)=>new Date(a.d)-new Date(b.d));
+    .filter(r=>{const d=parseD(r.d);return d.getFullYear()===yr&&d.getMonth()===mo;})
+    .sort((a,b)=>parseD(a.d)-parseD(b.d));
 
   const bgSurface=isDark?'#161a10':'#fff';
   const bgSurface2=isDark?'#1d2214':'#f0f2f7';
@@ -2219,7 +2079,7 @@ function buildMonthCanvas(mKey, mLabel, callback){
     bodyHTML=`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
       ${filteredRows.map(r=>{
         const{s,y}=fmtDate(r.d);
-        const mc=MONTH_COLORS[new Date(r.d).getMonth()];
+        const mc=MONTH_COLORS[parseD(r.d).getMonth()];
         return`<div style="background:${bgSurface};border:1px solid ${border};border-radius:10px;padding:14px;border-top:3px solid ${mc}">
           <div style="font-size:13px;font-weight:700;color:${textCol};margin-bottom:6px">${r.n}</div>
           <div style="font-size:12.5px;color:${mc};font-family:monospace;margin-bottom:4px">${s} ${y}</div>
@@ -2242,7 +2102,7 @@ function buildMonthCanvas(mKey, mLabel, callback){
         <th style="padding:8px 10px;text-align:left;color:#ffffff">Category</th>
       </tr></thead>
       <tbody>${filteredRows.map((r,i)=>`<tr style="background:${i%2?bgSurface2:bgSurface};border-bottom:1px solid ${border}">
-        <td style="padding:7px 10px;font-family:monospace;color:${textCol}">${r.d}</td>
+        <td style="padding:7px 10px;font-family:monospace;white-space:nowrap;color:${textCol}">${fmtDDMMYYYY(r.d)}</td>
         <td style="padding:7px 10px;font-weight:700;color:${statusColor(r._st)}">${statusLabel(r._st,r._dl)}</td>
         <td style="padding:7px 10px;font-weight:600;color:${textCol}">${r.n}</td>
         <td style="padding:7px 10px;color:${mutedCol}">${r.p}</td>
@@ -2380,7 +2240,7 @@ function emptyHTML(){
 function copyRow(id, btn){
   const r=allRows().find(x=>x.id===id);
   if(!r) return;
-  const dueFmt=new Date(r.d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  const dueFmt=parseD(r.d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
   const dl=daysLeft(r.d);
   const statusTxt=dl>=0?`Due in ${dl} days`:`Due date passed ${Math.abs(dl)} days ago`;
   const text=`${r.n} | ${r.p} | Due Date: ${dueFmt} | ${r.c} | ${statusTxt}`;
@@ -2442,7 +2302,6 @@ window.addEventListener('scroll',function(){
   if(btn) btn.classList.toggle('visible', window.scrollY>300);
 },{ passive:true });
 
-recomputeAgmDates();
 init();
 </script>
 <!-- WA MESSAGE SETTINGS MODAL -->
@@ -2564,7 +2423,7 @@ function updateWAPreview(){
     <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:11px 13px;margin-top:10px;font-size:12.5px;color:#92400e;line-height:1.7">
       💡 <strong>Tip — Easy Removal Later:</strong><br>
       Before importing, create a <strong>separate Google Calendar</strong> named <em>"Compliance 2027"</em> and import the .ics into that calendar.<br>
-      To remove all events later → just <strong>delete that calendar</strong> — all <span class="helpTotalCount">145</span> events gone in one click. No manual deletion needed.
+      To remove all events later → just <strong>delete that calendar</strong> — all <span class="helpTotalCount">142</span> events gone in one click. No manual deletion needed.
       <div style="margin-top:8px;font-size:11.5px;color:#a16207;border-top:1px solid #fde68a;padding-top:7px">
         <strong>How to create a separate calendar:</strong><br>
         Google Calendar → left sidebar → Other calendars → <strong>+</strong> → Create new calendar → name it → then import .ics into it.
@@ -2696,7 +2555,7 @@ function saveAndDownloadICS(){
           <div class="help-item-icon">📅</div>
           <div class="help-item-body">
             <div class="help-item-label">What is this tool?</div>
-            <div class="help-item-desc">This is a <strong>free, browser-based compliance calendar</strong> covering <strong><span id="helpTotalCount" class="helpTotalCount">145</span> statutory deadlines</strong> for calendar year 2027 (January 2027 – December 2027) across GST, TDS/TCS, PF/ESIC, Income Tax, Company Law, and Other categories. No login, no install, no internet required after the page loads.</div>
+            <div class="help-item-desc">This is a <strong>free, browser-based compliance calendar</strong> covering <strong><span id="helpTotalCount" class="helpTotalCount">142</span> statutory deadlines</strong> for calendar year 2027 (January 2027 – December 2027) across GST, TDS/TCS, PF/ESIC, Income Tax, Company Law, and Other categories. No login, no install, no internet required after the page loads.</div>
           </div>
         </div>
         <div class="help-item">
@@ -2728,7 +2587,7 @@ function saveAndDownloadICS(){
           <div class="help-item-icon">🏷️</div>
           <div class="help-item-body">
             <div class="help-item-label">Category Filter (pills)</div>
-            <div class="help-item-desc">Click a category pill — GST, TDS/TCS, PF/ESIC, Income Tax, Company Law, Other — to narrow the list. Clicking <strong>Company Law</strong> also reveals the <strong>AGM Date</strong> input row. Clicking the donut chart segment achieves the same effect.</div>
+            <div class="help-item-desc">Click a category pill — GST, TDS/TCS, PF/ESIC, Income Tax, Company Law, Other — to narrow the list. Clicking the donut chart segment achieves the same effect.</div>
           </div>
         </div>
         <div class="help-item">
@@ -2742,7 +2601,7 @@ function saveAndDownloadICS(){
           <div class="help-item-icon">🏢</div>
           <div class="help-item-body">
             <div class="help-item-label">AGM Date (Company Law)</div>
-            <div class="help-item-desc">Select <strong>Company Law</strong> category to reveal the AGM Date field. Enter your company's AGM date — the tool will automatically recalculate due dates for <strong>AOC-4, MGT-7, and ADT-1</strong> based on that date. Default is 30 Sep 2027. Click <strong>↺ Reset</strong> to restore the default. <em>Applicable for corporate entities only.</em></div>
+            <div class="help-item-desc">ROC due dates depend on the date each company holds its AGM, so the calendar does not assume one. Enter your AGM date and <strong>ADT-1 (15 days), AOC-4 (30 days) and MGT-7 / 7A (60 days)</strong> are added to the calendar, counted from that date. Click <strong>✕ Clear</strong> to remove them. <em>Not for OPCs, which follow separate timelines.</em></div>
           </div>
         </div>
       </div>
@@ -2817,7 +2676,7 @@ function saveAndDownloadICS(){
           <div class="help-item-icon">📅</div>
           <div class="help-item-body">
             <div class="help-item-label">Export to .ics (Calendar File)</div>
-            <div class="help-item-desc">Click <span class="help-badge" style="color:#0f9d58">📅 .ics ⚙</span> to open the calendar export settings popup. Toggle the reminder on/off and choose how many days before each deadline the alert should fire (1d / 2d / 3d / 5d / 7d / 14d). Click <strong>Save Settings</strong> to save your preference, or <strong>⬇ Download .ics</strong> to save settings and immediately download the file. Import the <code>.ics</code> into Google Calendar, Apple Calendar, or Outlook.<br><br><strong>Tip:</strong> Create a separate calendar named <em>"Compliance 2027"</em> before importing — this lets you delete all <span class="helpTotalCount">145</span> events at once later by simply deleting that calendar.</div>
+            <div class="help-item-desc">Click <span class="help-badge" style="color:#0f9d58">📅 .ics ⚙</span> to open the calendar export settings popup. Toggle the reminder on/off and choose how many days before each deadline the alert should fire (1d / 2d / 3d / 5d / 7d / 14d). Click <strong>Save Settings</strong> to save your preference, or <strong>⬇ Download .ics</strong> to save settings and immediately download the file. Import the <code>.ics</code> into Google Calendar, Apple Calendar, or Outlook.<br><br><strong>Tip:</strong> Create a separate calendar named <em>"Compliance 2027"</em> before importing — this lets you delete all <span class="helpTotalCount">142</span> events at once later by simply deleting that calendar.</div>
           </div>
         </div>
         <div class="help-item">
@@ -2890,7 +2749,7 @@ function saveAndDownloadICS(){
         <div class="help-limit-item">The <strong>.ics import is a one-time snapshot</strong> — if you update deadlines in this tool after importing, the calendar app will NOT auto-sync. Re-export and re-import to get updates.</div>
         <div class="help-limit-item"><strong>WhatsApp send</strong> opens WhatsApp Web / app — you must manually select the recipient. Bulk sending to multiple contacts is not supported.</div>
         <div class="help-limit-item"><strong>Google Calendar</strong> button requires you to be signed into a Google account in the same browser session.</div>
-        <div class="help-limit-item"><strong>AGM date changes</strong> affect only three filings: AOC-4, MGT-7, and ADT-1. All other deadlines are fixed.</div>
+        <div class="help-limit-item"><strong>ADT-1, AOC-4 and MGT-7 / 7A for FY 2026-27 appear only after you enter your AGM date.</strong> 30 Sep 2027 is shown only as the last date to hold the AGM.</div>
         <div class="help-limit-item">Calendar view shows a maximum of <strong>3 events per day cell</strong>. Use the "+N more" link to see additional events for that date.</div>
         <div class="help-limit-item">Excel, PDF and Image exports load their libraries from a CDN on first use — an internet connection is needed the first time you export.</div>
         <div class="help-limit-item">This tool provides deadline information only. <strong>Verify due dates against official CBDT / CBIC / MCA notifications</strong> as extensions or changes may be announced after the tool was last updated (December 2026).</div>
@@ -2991,7 +2850,7 @@ function saveAndDownloadICS(){
           <div class="help-feat-icon">🏢</div>
           <div class="help-feat-body">
             <div class="help-feat-title">AGM Date Auto-Computation</div>
-            <div class="help-feat-desc">Enter your company's AGM date and the tool automatically recalculates the statutory due dates for AOC-4 (Form for Financial Statements), MGT-7 (Annual Return), and ADT-1 (Auditor Appointment). Eliminates manual date calculation errors.</div>
+            <div class="help-feat-desc">Enter your company's AGM date and the tool automatically calculates the statutory due dates for AOC-4 (Form for Financial Statements), MGT-7 (Annual Return), and ADT-1 (Auditor Appointment). Eliminates manual date calculation errors.</div>
             <span class="help-feat-benefit">✓ No more manual MCA deadline arithmetic — enter AGM date once, get all three due dates</span>
           </div>
         </div>
@@ -3064,7 +2923,7 @@ function saveAndDownloadICS(){
           <div class="help-feat-body">
             <div class="help-feat-title">.ics Calendar Export with Reminders</div>
             <div class="help-feat-desc">Exports all filtered deadlines as an industry-standard <code>.ics</code> file importable into Google Calendar, Apple Calendar, Outlook, and any RFC 5545-compliant app. Configurable reminder alerts (1–30 days before each deadline). Includes event title, description, period, and source URL for each entry.</div>
-            <span class="help-feat-benefit">✓ Import <span class="helpTotalCount">145</span> deadlines into your calendar in under 60 seconds — with automatic reminders</span>
+            <span class="help-feat-benefit">✓ Import <span class="helpTotalCount">142</span> deadlines into your calendar in under 60 seconds — with automatic reminders</span>
           </div>
         </div>
         <div class="help-feat-card">

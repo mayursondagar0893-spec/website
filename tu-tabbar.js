@@ -13,7 +13,7 @@
       svg: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>' },
     { k: 'tax',     href: '/#tax-check',                        t: 'Tax Check',
       svg: '<rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/>' },
-    { k: 'cal',     href: '/Compliance_Calendar_FY2627.html',   t: 'Calendar',
+    { k: 'cal',     href: '/Compliance_Calendar_2027.html',   t: 'Calendar',
       svg: '<rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M7.5 13.5h.01M12 13.5h.01M16.5 13.5h.01M7.5 17h.01M12 17h.01"/>' },
     { k: 'contact', href: '/contact.html',                      t: 'Contact',
       svg: '<path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/>' }
@@ -61,7 +61,7 @@
   function tabKeyFor(pathname) {
     var f = String(pathname || '/').split('/').pop().toLowerCase();
     if (f === '' || f === 'index.html') return 'home';
-    if (f === 'compliance_calendar_fy2627.html') return 'cal';
+    if (f === 'compliance_calendar_2027.html') return 'cal';
     if (f === 'contact.html') return 'contact';
     if (TOOL_PAGES.indexOf(f) > -1) return 'tools';
     return '';
