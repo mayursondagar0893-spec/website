@@ -4,8 +4,8 @@ import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { ask, newRegimeTax, parseAskAmount, parseSections, TDS_CALC, TDS_WORDS } = require('../ask-engine.js');
 const { TDS_DATA } = require('../tds-data.js');
-const { COMPLIANCE_DATA } = require('../compliance-data.js');
-const q = (s, today = '2026-12-22') => ask(s, { tds: TDS_DATA, compliance: COMPLIANCE_DATA, today });
+const { COMPLIANCE_DATA, COMPLIANCE_DEC_2026 } = require('../compliance-data.js');
+const q = (s, today = '2026-12-22') => ask(s, { tds: TDS_DATA, compliance: COMPLIANCE_DEC_2026.concat(COMPLIANCE_DATA), today });
 const total = (a) => a.rows.find((r) => r.total).v;
 
 describe('newRegimeTax', () => {
@@ -55,6 +55,11 @@ describe('ask', () => {
   it('finds due dates from the calendar', () => {
     expect(q('GSTR-3B due date').rows[0].v).toBe('20 Jan 2027');
     expect(q('what is due next?').rows[0].w).toBe('in 3 days');
+    expect(q('GSTR 9 due date').rows.map((r) => r.v)).toEqual(['31 Dec 2026', '31 Dec 2027']);
+    expect(q('GSTR-1 due date').rows[0].v).toBe('11 Jan 2027');
+    expect(q('tax audit due date').rows[0].v).toBe('30 Sep 2027');
+    expect(q('ADT-1', '2027-02-02').links[0].u).toBe('/Compliance_Calendar_2027.html');
+    expect(q('what is due next?').links[0].u).toBe('/Compliance_Calendar_2027.html');
   });
   it('splits GST only at the rate given', () => {
     expect(total(q('GST at 18% on 50,000'))).toBe('₹59,000.00');

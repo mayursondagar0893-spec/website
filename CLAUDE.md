@@ -63,7 +63,7 @@ Each HTML tool is fully self-contained: its CSS lives in `<style>` tags and its 
 | `challan-parser.js` | PDF challan parsing (ITNS 280/280N/281/281N/282/283) — used by the challan tool and unit tests | **Yes** — listed in `PRECACHE_URLS` |
 | `contact-form.js` | Contact form validation + WhatsApp URL builders — used by `index.html` and tests | No |
 | `prompt-filter.js` | Filter/sort/bookmark, placeholder fill, output options and recent-prompts helpers for the prompt library — used by `CA-Prompt-Library.html` and tests | No |
-| `compliance-data.js` | FY 2026-27 due-date rows (`COMPLIANCE_DATA`) + `upcomingDeadlines()` — the **only** copy of the calendar data; used by `Compliance_Calendar_FY2627.html` (`const DATA = COMPLIANCE_DATA`) and the homepage "Due next" card | **Yes** |
+| `compliance-data.js` | Calendar-year 2027 due-date rows (`COMPLIANCE_DATA`), AGM-based ROC rules (`AGM_RULES` — dated only after the user enters an AGM date; never assume one) + `upcomingDeadlines()`. Loaded as `/compliance-data.js?v=2027`; change `?v=` in both pages, `sw.js` and its test when the data changes — the **only** copy of the calendar data; used by `Compliance_Calendar_2027.html` (`const DATA = COMPLIANCE_DATA`) and the homepage "Due next" card | **Yes** |
 | `tu-tabbar.js` | Mobile bottom tab bar (Home · Tools · Tax Check · Calendar · Contact), ≤768px only. Also injects the top page-loading bar (`.tu-loadbar`, all widths). Self-injects its CSS + markup; loaded on **every page** with `<script src="/tu-tabbar.js" defer></script>` before `</body>` | **Yes** |
 | `tds-data.js` | TDS/TCS section-code rows (`TDS_DATA`) — the **only** copy; used by `TDS-SECTION-CODE.html` (`const ALL_DATA = TDS_DATA`) and the ask box | **Yes** |
 | `ask-engine.js` | Homepage ask box: `ask()` answers from site data only (no AI, no network), plus `newRegimeTax()` and `SECTION_MAP` (from the published section-comparison PDF) | **Yes** |
@@ -87,11 +87,11 @@ Placement is flexible — the theme init can appear either:
 Both are valid as long as the `localStorage` key is `'theme'` and the attribute is `data-theme`.
 
 ### PWA / Service Worker
-`sw.js` pre-caches tool pages for offline use. Current `CACHE_NAME`: **`taxationupdates-v15`**.  
+`sw.js` pre-caches tool pages for offline use. Current `CACHE_NAME`: **`taxationupdates-v16`**.  
 Strategy: network-first for HTML, cache-first for everything else (same-origin only).  
 Bump the version number whenever you add/rename a cached file. The script `add-tool.sh` does this automatically.
 
-Current `PRECACHE_URLS` (as of `taxationupdates-v15`):
+Current `PRECACHE_URLS` (as of `taxationupdates-v16`):
 ```
 /                                       /index.html
 /TDS-SECTION-CODE.html                  /CA-Prompt-Library.html
@@ -99,10 +99,10 @@ Current `PRECACHE_URLS` (as of `taxationupdates-v15`):
 /contact.html                           /disclaimer.html
 /privacy-policy.html                    /icons/icon-192.png
 /icons/icon-512.png                     /manifest.json
-/challan-parser.js                      /Compliance_Calendar_FY2627.html
+/challan-parser.js                      /Compliance_Calendar_2027.html
 /FORM-10-IEA-REFERENCE.html             /INCOME-TAX-CALCULATOR-FY2526-FY2627.html
 /KNOWLEDGE-HUB.html                     /icons/logo.svg
-/compliance-data.js                     /tu-tabbar.js
+/compliance-data.js?v=2027              /tu-tabbar.js
 /tds-data.js                            /ask-engine.js
 ```
 
@@ -150,9 +150,13 @@ A finished browser-only tool (page, engine, tests) was removed at the owner's re
 ### Mobile navigation (every page)
 - **Bottom tab bar** comes from `/tu-tabbar.js` (≤768px). It sits at `z-index:400` — above sticky headers, below every modal (≥500). It adds `body{padding-bottom}` and lifts `#btt, #scrollTopBtn, #toast, .toast, #resultToast` with `margin-bottom`; if a new page has another bottom-anchored floating element, add its selector to `LIFT_SELECTORS`. The bar's positioning uses `!important` because some pages style bare `nav {}`.
 - **New tools:** add the filename (lower-case) to `TOOL_PAGES` in `tu-tabbar.js` so the "Tools" tab highlights, and include the script tag (`add-tool.sh` checks for it).
-- **Homepage:** the hamburger/drawer is hidden ≤768px (tab bar + section tabs replace it). The "Due next" card (`#due-next`) shows the next 3 rows of `compliance-data.js`, skipping AGM-relative rows.
+- **Homepage:** the hamburger/drawer is hidden ≤768px (tab bar + section tabs replace it). The "Due next" card (`#due-next`) shows the next 3 rows of `compliance-data.js`.
 - **TDS Codes & IT Calculator phones:** `.site-topnav` is hidden ≤768px; page actions live in a "⋯" menu (`#tuMore`). TDS has quick chips (`#tuQuick`) that drive the existing `.typebtn` / `toggleFavFilter()` controls and a Filters toggle (`body.tu-filters-open`). The calculator's result card (`#tuVerdict`) and lakh/crore hints (`.tu-lakh`) mirror `n-total`/`o-total` by wrapping `calc()`, and carry `data-html2canvas-ignore` so PDF/JPEG exports are unchanged.
 - **Calculator regime colours:** New = brand olive `#ADB11F`, Old = amber `#EE9A3A`, both with dark ink `#1f2006` text (the old Excel green/orange with white text failed WCAG AA).
+
+### Calendar share image & firm branding (Compliance_Calendar_2027.html)
+- **📣 Share image** (`openShare()`, also opened by `#share` in the URL) draws a 1080×1920 or 1080×1350 PNG directly on `<canvas>` (no html2canvas). `shareRows()` uses `DATA` only: never add custom entries or a company's AGM dates, because the image is posted publicly.
+- **Your name (branding)** has one editor only: `openBrand()`, reached from the `.brand-bar` at the top of the page, the share window, the WhatsApp settings, or `#my-name` in the URL. Stored in `localStorage` `cc_firm_branding` (`{name,line}`, Latin letters only because of the jsPDF font). `getFirm()` feeds the share image, `exportPDF` and `buildMonthCanvas`; `waSignature()` feeds every WhatsApp message. Never add a second name/signature field. `adoptOldSignature()` moves the old WhatsApp signature (`cc_wa_settings.signature`) into it. The credit to taxationupdates.com must stay. Keep wording neutral (users are not only CAs). Always pass the name through `escHTML()` before putting it in HTML.
 
 ### Motion / page transitions (every page)
 - **Cross-page transitions:** each page's `tu-a11y` style block ends with a `tu-motion` section: `@view-transition{navigation:auto}` plus fade/slide keyframes on `::view-transition-old/new(root)`. Pure CSS progressive enhancement (Chrome/Edge 126+, Safari 18.2+; other browsers just navigate normally). Copy it into new tools along with the rest of `tu-a11y`.
@@ -186,7 +190,8 @@ Each page has a `<style id="tu-a11y">` block immediately before `</head>` and on
 | `TDS-SECTION-CODE.html` | TDS Section Code Reference |
 | `CA-Prompt-Library.html` | CA Prompt Library |
 | `INCOME-TAX-CHALLAN-TO-EXCEL.html` | Income Tax Challan to Excel |
-| `Compliance_Calendar_FY2627.html` | Compliance Calendar FY 2026-27 |
+| `Compliance_Calendar_2027.html` | Compliance Calendar 2027 (Jan–Dec) |
+| `Compliance_Calendar_FY2627.html` | Redirect to `Compliance_Calendar_2027.html` (old address; not in the sitemap or cache) |
 | `FORM-10-IEA-REFERENCE.html` | Form 10-IEA Reference |
 | `INCOME-TAX-CALCULATOR-FY2526-FY2627.html` | Income Tax Calculator FY 2025-26 & FY 2026-27 |
 | `KNOWLEDGE-HUB.html` | Knowledge Hub (curated GST & Income Tax links by author; edit the `AUTHORS` array to add links) |

@@ -88,7 +88,7 @@ var SECTION_MAP = [
 ];
 
 var ASK_URL = {
-  calc: '/INCOME-TAX-CALCULATOR-FY2526-FY2627.html', tds: '/TDS-SECTION-CODE.html', cal: '/Compliance_Calendar_FY2627.html',
+  calc: '/INCOME-TAX-CALCULATOR-FY2526-FY2627.html', tds: '/TDS-SECTION-CODE.html', cal: '/Compliance_Calendar_2027.html',
   challan: '/INCOME-TAX-CHALLAN-TO-EXCEL.html', iea: '/FORM-10-IEA-REFERENCE.html',
   prompts: '/CA-Prompt-Library.html', hub: '/KNOWLEDGE-HUB.html', contact: '/contact.html'
 };
@@ -101,7 +101,7 @@ var ASK_TOOLS = [
   { re: /article|circular|knowledge|\blinks?\b|learn/i, t: 'Knowledge hub', d: 'GST and income tax reading, sorted by author.', u: ASK_URL.hub },
   { re: /old\s*regime|new\s*regime|regime|hra|80c|capital gain|ltcg|stcg|deduction|advance tax/i, t: 'Income tax calculator', d: 'Compare both regimes with deductions, capital gains and advance tax.', u: ASK_URL.calc },
   { re: /tds|tcs|section code/i, t: 'TDS and TCS section codes', d: 'Rates, limits and forms under both Acts.', u: ASK_URL.tds },
-  { re: /due|deadline|last date|calendar/i, t: 'Compliance calendar', d: 'Every due date for FY 2026-27, with reminders.', u: ASK_URL.cal }
+  { re: /due|deadline|last date|calendar|\bagm\b|\b(adt|aoc|mgt)\s*-?\s*\d/i, t: 'Compliance calendar', d: 'Every due date for January to December 2027, with reminders.', u: ASK_URL.cal }
 ];
 
 /* Words people use → rows of the TDS table, for payments to residents */
@@ -269,14 +269,16 @@ var DUE_STOP = /^(when|what|whats|which|is|are|the|a|an|of|for|to|my|next|due|da
 
 /* Compliance rows from today on whose name or category contains every meaningful word of the question */
 function findDue(q, data, today) {
-  var s = q.toLowerCase().replace(/gstr?\s*-?\s*(\d{1,2})\s*-?\s*([abc])?\b/g, 'gstr$1$2').replace(/(cmp|pmt|adt|aoc|mgt)\s*-?\s*0?(\d+)/g, '$1$2')
+  var s = q.toLowerCase().replace(/gstr?\s*-?\s*(\d{1,2})(?:\s*-?\s*([abc]))?\b/g, 'gstr$1$2').replace(/(cmp|pmt|adt|aoc|mgt)\s*-?\s*0?(\d+)/g, '$1$2')
     .replace(/income[- ]tax return/g, 'itr').replace(/provident fund/g, 'pf').replace(/[^a-z0-9 ]+/g, ' ');
   var toks = s.split(/\s+/).filter(function (t) { return t && !DUE_STOP.test(t); });
   var iso = typeof today === 'string' ? today : today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
   var up = data.filter(function (r) { return !r._agmBase && r.d >= iso; }).sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : a.id - b.id; });
   if (/\breturns?\b/i.test(q) && toks.length && /^(tds|tcs)$/.test(toks[0])) toks.push('return');
   else if (/\bpay(ment)?\b/i.test(q) && toks.length && /^(tds|tcs)$/.test(toks[0])) toks.push('payment');
+  var auditOnly = /\baudit\b/i.test(q) && !/non.?audit/i.test(q);   /* "tax audit" must not list the non-audit ITR dates */
   var hit = up.filter(function (r) {
+    if (auditOnly && /non.?audit/i.test(r.n)) return false;
     var name = ' ' + (r.n + ' ' + r.c).toLowerCase().replace(/(gstr|cmp|pmt|adt|aoc|mgt)[\s-]*0?(\d)/g, '$1$2').replace(/(gstr\d+)\s+([abc])\b/g, '$1$2').replace(/[^a-z0-9]+/g, ' ') + ' ';
     return toks.every(function (t) { return name.indexOf(' ' + t + ' ') > -1 || (!/\d/.test(t) && t.length > 3 && name.indexOf(' ' + t) > -1); });
   });
@@ -296,7 +298,7 @@ function answerDue(q, data, today, force) {
       var p = r.d.split('-'), days = Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(f.iso.slice(0, 4), f.iso.slice(5, 7) - 1, f.iso.slice(8, 10))) / 864e5);
       return { l: r.n, n: r.p, v: +p[2] + ' ' + M[p[1] - 1] + ' ' + p[0], w: days === 0 ? 'today' : days === 1 ? 'tomorrow' : 'in ' + days + ' days' };
     }),
-    note: '', basis: 'Statutory due dates for FY 2026-27. Check for a CBDT, CBIC or MCA extension before relying on them.',
+    note: '', basis: 'Statutory due dates from the compliance calendar. Check for a CBDT, CBIC or MCA extension before relying on them.',
     links: [{ t: 'Open the compliance calendar', u: ASK_URL.cal }]
   };
 }

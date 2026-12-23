@@ -1181,7 +1181,7 @@ html:not([data-theme="dark"]) .check-icon,.tc-chip.on,.tc-res.big,.tc-res.big sm
 
   <!-- BOTTOM: next due dates — full-width strip on desktop, stacked list on phones -->
   <div class="due-next" id="due-next" role="region" aria-labelledby="due-next-title" hidden>
-    <div class="due-hd"><h2 id="due-next-title">📅 Due next</h2><a href="/Compliance_Calendar_FY2627.html">Full calendar →</a></div>
+    <div class="due-hd"><h2 id="due-next-title">📅 Due next</h2><a href="/Compliance_Calendar_2027.html">Full calendar →</a></div>
     <ul class="due-list" id="due-list"></ul>
     <p class="due-note">Statutory due dates. Check for any CBDT / CBIC extension before relying on them.</p>
   </div>
@@ -1269,9 +1269,9 @@ html:not([data-theme="dark"]) .check-icon,.tc-chip.on,.tc-res.big,.tc-res.big sm
       <div class="p-thumb t3">📂</div>
       <div class="p-body"><div class="p-tag">Tool</div><h3>Income Tax / TDS / TCS Challan (PDF to Excel)</h3><p>Convert Income Tax / TDS / TCS PDF Challan to Excel</p></div>
     </a>
-    <a href="Compliance_Calendar_FY2627.html" class="portfolio-card reveal">
+    <a href="Compliance_Calendar_2027.html" class="portfolio-card reveal">
       <div class="p-thumb t1">📅</div>
-      <div class="p-body"><div class="p-tag">Tool</div><h3>Compliance Calendar FY 2026-27</h3><p>Interactive Compliance Calendar for FY 2026-27 with due dates, send WhatsApp reminders and export to Excel, PDF and JPEG options </p></div>
+      <div class="p-body"><div class="p-tag">Tool</div><h3>Compliance Calendar 2027</h3><p>Interactive Compliance Calendar for January to December 2027 with due dates, send WhatsApp reminders and export to Excel, PDF and JPEG options </p></div>
     </a>
     <a href="FORM-10-IEA-REFERENCE.html" class="portfolio-card reveal">
       <div class="p-thumb t2">🔄</div>
@@ -1778,7 +1778,7 @@ I really admire how you present complex things in so simple manner @TaxationUpda
   var ITEMS=[
     {g:'Tools',ic:'🧮',t:'Income Tax Calculator FY 2025-26 & FY 2026-27',d:'Old vs New Regime, advance tax, slabs, deductions',u:'INCOME-TAX-CALCULATOR-FY2526-FY2627.html',k:'tax calculator old new regime 115bac 202 87a 156 rebate slab salary advance tax 234b 234c 80c 80d hra itr due date'},
     {g:'Tools',ic:'🧾',t:'TDS / TCS Section Codes',d:'IT Act 1961 vs IT Act 2025 · rates, thresholds, calculator',u:'TDS-SECTION-CODE.html',k:'tds tcs section code 192 194 194a 194c 194h 194i 194j 194q 194r 194t 206c 393 394 rate threshold form 138 140 141 143 144'},
-    {g:'Tools',ic:'📅',t:'Compliance Calendar FY 2026-27',d:'GST, TDS, Income Tax, PF/ESIC, ROC due dates',u:'Compliance_Calendar_FY2627.html',k:'compliance calendar due date deadline gstr-1 gstr-3b gstr 9 tds return 24q 26q advance tax pf esic roc aoc mgt reminder'},
+    {g:'Tools',ic:'📅',t:'Compliance Calendar 2027',d:'GST, TDS, Income Tax, PF/ESIC, ROC due dates',u:'Compliance_Calendar_2027.html',k:'compliance calendar due date deadline gstr-1 gstr-3b gstr 9 tds return 24q 26q advance tax pf esic roc aoc mgt reminder'},
     {g:'Tools',ic:'📂',t:'Challan PDF to Excel',d:'Convert ITNS 280 / 281 / 282 / 283 challans to Excel',u:'INCOME-TAX-CHALLAN-TO-EXCEL.html',k:'challan pdf excel itns 280 281 282 283 cin bsr tds payment convert'},
     {g:'Tools',ic:'🔄',t:'Form 10-IEA Reference',d:'Tax regime switching — 64 scenarios & Smart Finder',u:'FORM-10-IEA-REFERENCE.html',k:'form 10-iea 10iea regime switch opt out business income 115bac(6) scenario'},
     {g:'Tools',ic:'💡',t:'CA Prompt Library',d:'Ready AI prompts for tax professionals',u:'CA-Prompt-Library.html',k:'ai prompt chatgpt claude gpt notice reply drafting audit gst income tax'},
@@ -1913,13 +1913,13 @@ I really admire how you present complex things in so simple manner @TaxationUpda
   });
 })();
 </script>
-<script src="/compliance-data.js" defer></script>
+<script src="/compliance-data.js?v=2027" defer></script>
 <script>
 /* "Due next" card: next 3 deadlines from /compliance-data.js (deferred, so it is loaded by DOMContentLoaded). */
 document.addEventListener('DOMContentLoaded', function () {
   var box = document.getElementById('due-next'), list = document.getElementById('due-list');
   if (!box || !list || typeof upcomingDeadlines !== 'function') return;
-  var today = new Date(), rows = upcomingDeadlines(COMPLIANCE_DATA, today, 3);
+  var today = new Date(), rows = upcomingDeadlines(COMPLIANCE_DEC_2026.concat(COMPLIANCE_DATA), today, 3);
   if (!rows.length) return;
   var WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   var CHIP = { 'GST': ['gst','GST'], 'TDS/TCS': ['tds','TDS/TCS'], 'PF/ESIC': ['pf','PF/ESIC'], 'Income Tax': ['it','Income Tax'], 'Company Law': ['co','Co. Law'] };
@@ -1952,7 +1952,7 @@ document.addEventListener('DOMContentLoaded', function () {
 /* Ask box: answers come from /ask-engine.js. The question text is never sent to analytics. */
 document.addEventListener('DOMContentLoaded', function () {
   if (typeof ask !== 'function' || typeof TDS_DATA === 'undefined' || typeof COMPLIANCE_DATA === 'undefined') return;
-  var $ = function (id) { return document.getElementById(id); }, box = $('ask-in'), out = $('ask-out'), ctx = { tds: TDS_DATA, compliance: COMPLIANCE_DATA };
+  var $ = function (id) { return document.getElementById(id); }, box = $('ask-in'), out = $('ask-out'), ctx = { tds: TDS_DATA, compliance: COMPLIANCE_DEC_2026.concat(COMPLIANCE_DATA) };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function chip(text, fn) { var b = el('button', 'tc-chip', text); b.type = 'button'; b.onclick = fn; return b; }
   function plain(a) {

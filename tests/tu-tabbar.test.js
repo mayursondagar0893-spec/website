@@ -13,7 +13,7 @@ describe('tabKeyFor', () => {
   it.each([
     ['/', 'home'],
     ['/index.html', 'home'],
-    ['/Compliance_Calendar_FY2627.html', 'cal'],
+    ['/Compliance_Calendar_2027.html', 'cal'],
     ['/contact.html', 'contact'],
     ['/TDS-SECTION-CODE.html', 'tools'],
     ['/INCOME-TAX-CALCULATOR-FY2526-FY2627.html', 'tools'],
@@ -43,7 +43,7 @@ describe('mount', () => {
   });
 
   it('marks only the current tab with aria-current', () => {
-    mount(document, '/Compliance_Calendar_FY2627.html');
+    mount(document, '/Compliance_Calendar_2027.html');
     const cur = document.querySelectorAll('.tu-tabbar a[aria-current="page"]');
     expect(cur.length).toBe(1);
     expect(cur[0].textContent).toBe('Calendar');

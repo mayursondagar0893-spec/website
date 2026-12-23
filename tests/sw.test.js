@@ -44,7 +44,7 @@ describe('PRECACHE_URLS — required pages', () => {
     '/contact.html',
     '/disclaimer.html',
     '/privacy-policy.html',
-    '/Compliance_Calendar_FY2627.html',
+    '/Compliance_Calendar_2027.html',
     '/FORM-10-IEA-REFERENCE.html',
     '/INCOME-TAX-CALCULATOR-FY2526-FY2627.html',
   ];
@@ -61,7 +61,7 @@ describe('PRECACHE_URLS — required assets', () => {
     '/icons/icon-192.png',
     '/icons/icon-512.png',
     '/manifest.json',
-    '/compliance-data.js',
+    '/compliance-data.js?v=2027',
     '/tu-tabbar.js',
     '/tds-data.js',
     '/ask-engine.js',
