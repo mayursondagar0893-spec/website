@@ -63,6 +63,8 @@ describe('PRECACHE_URLS — required assets', () => {
     '/manifest.json',
     '/compliance-data.js?v=2027',
     '/tu-tabbar.js',
+    '/tds-data.js',
+    '/ask-engine.js',
   ];
 
   ASSETS.forEach(asset => {

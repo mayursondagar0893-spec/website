@@ -3393,7 +3393,7 @@ async function fbExtract(file){
     if(bytes[bi]===pdfSig[0]&&bytes[bi+1]===pdfSig[1]&&bytes[bi+2]===pdfSig[2]&&bytes[bi+3]===pdfSig[3]){pdfStart=bi;break;}
   }
   var pdfBuf = pdfStart>0 ? buf.slice(pdfStart) : buf;
-  var pdf=await pdfjsLib.getDocument({data:pdfBuf}).promise;
+  var pdf=await pdfjsLib.getDocument({data:pdfBuf,isEvalSupported:false}).promise;
   var txt='';
   /* Read ALL pages — no cap. Complete ITR text needed for all signals. */
   for(var i=1;i<=pdf.numPages;i++){

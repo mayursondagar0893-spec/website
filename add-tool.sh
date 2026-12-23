@@ -138,14 +138,12 @@ else:
         f'    </a>\n'
     )
 
-    # Insert before the closing tag of portfolio-grid
-    # The unique anchor is the </div> that closes .portfolio-grid followed by </section>
-    ANCHOR = '  </div>\n</section>\n\n\n<!-- ══════════ BLOG'
+    ANCHOR = '    <!-- add-tool: new cards go above this line -->'
     if ANCHOR in index:
-        index = index.replace(ANCHOR, new_card + '  </div>\n</section>\n\n\n<!-- ══════════ BLOG')
+        index = index.replace(ANCHOR, new_card + ANCHOR)
         print(f"  [index]     Portfolio card inserted (class={t_class}, emoji={emoji})")
     else:
-        print(f"  [index]     ⚠️  Could not find portfolio-grid anchor — add card manually")
+        print("  [index]     ⚠️  Could not find the add-tool marker — add card manually")
 
 write(index_path, index)
 
