@@ -127,7 +127,7 @@ Article files (PDF/JPEG) live in `/articles/` and are served directly by GitHub 
 
 **To add a new article:**
 1. Save the file to `/articles/` using UPPER/kebab-case matching the article title, e.g. `/articles/Article-Title-Here.pdf`.
-2. Add a new `.blog-card` in the `.blog-grid` section of `index.html` (copy an existing row as a template — title, one-line description, format and date).
+2. Add a new `.blog-card` in the `.blog-grid` section of `index.html` (copy an existing card as a template — emoji, category badge, date, title, one-line description).
 3. Wire up both actions:
    - `Read More →` — a `<button type="button" class="blog-read" onclick="openArticlePreview('/articles/FILENAME.pdf','Article Title')">`. This opens the in-page preview modal (`#article-modal-overlay`, PDF embedded in an `<iframe>` with its own Download button) — do **not** use a new-tab link.
    - `⬇ Download PDF` — `<a href="/articles/FILENAME.pdf" download …>` to force download.
@@ -137,12 +137,12 @@ Article files (PDF/JPEG) live in `/articles/` and are served directly by GitHub 
 
 ---
 
-### Homepage (index.html)
-- **Design system (homepage only so far; other pages still use the older olive/3D look):** Anek Latin (variable width/weight), tokens `--paper --sheet --ink --soft --rule --brand --brand-ink --tint --alert`, hairline rules, no emoji tiles, gradients or shadows. Totals carry a double underline, as in a set of accounts. When restyling another page, copy the token block from here.
-- **Ask box** (`#hero`, `ask-engine.js`): order of attempts is due dates → TDS code/section → TDS by kind of payment → GST at a rate the user gives → New Regime tax → form name → matching tools → "no answer". It must refuse rather than guess (Old Regime amounts, capital gains, companies, non-residents, other years). Never send the question text to analytics. If a limit or rate changes, edit `tds-data.js` and `TDS_CALC` together (a test compares them).
-- **Smart Tax Check** (`#tax-check`): uses `newRegimeTax()` from `ask-engine.js`. Slabs, ₹75,000 standard deduction, the s.87A/s.156 rebate (₹60,000 up to ₹12 L, with marginal relief), 4% cess and surcharge (10% / 15% / 25% with marginal relief at ₹50 L / ₹1 Cr / ₹2 Cr) must stay in sync with `INCOME-TAX-CALCULATOR-FY2526-FY2627.html` (`NR`, `rebN`, `srN`, `mrN`). It excludes special-rate income (s.111A/112A), the Old Regime and non-individuals.
-- **Calculator hand-off:** links use `#salary=N` / `#income=N`; the calculator reads and removes the hash before analytics loads.
+### Homepage smart features (index.html)
+- **Smart Tax Check** (`#tax-check`): live New Regime estimate, 3D slab chart and ready-reckoner table. Slabs, ₹75,000 standard deduction, the s.87A/s.156 rebate (₹60,000 up to ₹12 L, with marginal relief) and 4% cess must stay in sync with `INCOME-TAX-CALCULATOR-FY2526-FY2627.html` (`NR`, `rebN`). Surcharge (10% / 15% / 25% with marginal relief at ₹50 L / ₹1 Cr / ₹2 Cr) mirrors `srN` / `mrN` in the calculator for normal-rate income. It deliberately excludes special-rate income (s.111A/112A), the Old Regime and non-individuals.
+- **Ask a Tax Question** (`#ask`, directly under the hero; `ask-engine.js`): order of attempts is due dates → TDS code/section → TDS by kind of payment → GST at a rate the user gives → New Regime tax → form name → matching tools → "no answer". It must refuse rather than guess (Old Regime amounts, capital gains, companies, non-residents, other years). The "What you can ask" and "Not covered" text must match what the engine does. Never send the question text to analytics. If a limit or rate changes, edit `tds-data.js` and `TDS_CALC` together (a test compares them). `newRegimeTax()` must match the Smart Tax Check and the calculator.
+- **Calculator hand-off:** ask-box links use `#salary=N` / `#income=N`; the calculator reads and removes the hash before analytics loads.
 - **Command palette** (`#cmdk`, Ctrl/⌘+K or `/`): edit the `ITEMS` array when adding a tool, section or article.
+- **Look:** the owner reviewed and rejected a full homepage redesign. Keep the existing olive/3D look and add to it.
 
 ### On hold: GSTR-2B reconciliation
 A finished browser-only tool (page, engine, tests) was removed at the owner's request. Restore it from commit `88a6f38` only when asked.
@@ -150,14 +150,14 @@ A finished browser-only tool (page, engine, tests) was removed at the owner's re
 ### Mobile navigation (every page)
 - **Bottom tab bar** comes from `/tu-tabbar.js` (≤768px). It sits at `z-index:400` — above sticky headers, below every modal (≥500). It adds `body{padding-bottom}` and lifts `#btt, #scrollTopBtn, #toast, .toast, #resultToast` with `margin-bottom`; if a new page has another bottom-anchored floating element, add its selector to `LIFT_SELECTORS`. The bar's positioning uses `!important` because some pages style bare `nav {}`.
 - **New tools:** add the filename (lower-case) to `TOOL_PAGES` in `tu-tabbar.js` so the "Tools" tab highlights, and include the script tag (`add-tool.sh` checks for it).
-- **Homepage:** no hamburger; the tab bar covers phones. "Due next" (`#due-next`) shows the next 4 rows of `compliance-data.js`, skipping AGM-relative rows.
+- **Homepage:** the hamburger/drawer is hidden ≤768px (tab bar + section tabs replace it). The "Due next" card (`#due-next`) shows the next 3 rows of `compliance-data.js`, skipping AGM-relative rows.
 - **TDS Codes & IT Calculator phones:** `.site-topnav` is hidden ≤768px; page actions live in a "⋯" menu (`#tuMore`). TDS has quick chips (`#tuQuick`) that drive the existing `.typebtn` / `toggleFavFilter()` controls and a Filters toggle (`body.tu-filters-open`). The calculator's result card (`#tuVerdict`) and lakh/crore hints (`.tu-lakh`) mirror `n-total`/`o-total` by wrapping `calc()`, and carry `data-html2canvas-ignore` so PDF/JPEG exports are unchanged.
 - **Calculator regime colours:** New = brand olive `#ADB11F`, Old = amber `#EE9A3A`, both with dark ink `#1f2006` text (the old Excel green/orange with white text failed WCAG AA).
 
 ### Motion / page transitions (every page)
 - **Cross-page transitions:** each page's `tu-a11y` style block ends with a `tu-motion` section: `@view-transition{navigation:auto}` plus fade/slide keyframes on `::view-transition-old/new(root)`. Pure CSS progressive enhancement (Chrome/Edge 126+, Safari 18.2+; other browsers just navigate normally). Copy it into new tools along with the rest of `tu-a11y`.
 - **Loading bar:** `tu-tabbar.js` shows a 3px olive bar at the top when a same-origin page link is clicked (`isPageNav` skips hash links, downloads/PDFs, new tabs, modified clicks and links whose handler calls `preventDefault`); reset on `pageshow` for back/forward cache. The tab bar has `view-transition-name:tu-tabbar` so it stays still while pages cross-fade.
-- **Homepage:** the only page animation is the ask-box answer appearing line by line after a question.
+- **Homepage hero:** staggered blur-rise entrance (`tuRise`), shimmer on `h1 .accent`, pop on `h1 .highlight`, floating `.hero-deco` glows, avatar ring pulse, and a count-up on `.hero-stats .stat-num` (final text restored exactly).
 - Every animation is disabled under `prefers-reduced-motion: reduce` — keep it that way for anything new.
 - Animate only `transform` and `opacity` — never `filter: blur()` (repaints every frame on phones).
 
@@ -222,7 +222,7 @@ When the user says "add this tool" / "integrate this" / pastes HTML:
 
 3. **Save** the file to the repo root.
 
-4. **Run the integration script** — it bumps the `sw.js` cache version, adds the file to `PRECACHE_URLS`, adds the URL to `sitemap.xml` (then refreshes every `<lastmod>` via `update-sitemap-dates.sh`), and inserts a tool entry in `index.html` above the `add-tool:` marker:
+4. **Run the integration script** — it bumps the `sw.js` cache version, adds the file to `PRECACHE_URLS`, adds the URL to `sitemap.xml` (then refreshes every `<lastmod>` via `update-sitemap-dates.sh`), and inserts a portfolio card in `index.html` above the `add-tool:` marker:
    ```bash
    ./add-tool.sh FILENAME.html "Tool Name" "One-line description" "emoji"
    ```
