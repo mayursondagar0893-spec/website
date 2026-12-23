@@ -25,12 +25,10 @@ const PRECACHE_URLS = [
   '/tu-tabbar.js',
   '/tds-data.js',
   '/ask-engine.js',
-  '/gst-recon.js',
   '/Compliance_Calendar_FY2627.html',
   '/FORM-10-IEA-REFERENCE.html',
   '/INCOME-TAX-CALCULATOR-FY2526-FY2627.html',
   '/KNOWLEDGE-HUB.html',
-  '/GST-2B-RECONCILIATION.html',
 ];
 
 // Pure routing helpers — also exported for unit testing (see module.exports below)

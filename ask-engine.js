@@ -89,13 +89,12 @@ var SECTION_MAP = [
 
 var ASK_URL = {
   calc: '/INCOME-TAX-CALCULATOR-FY2526-FY2627.html', tds: '/TDS-SECTION-CODE.html', cal: '/Compliance_Calendar_FY2627.html',
-  recon: '/GST-2B-RECONCILIATION.html', challan: '/INCOME-TAX-CHALLAN-TO-EXCEL.html', iea: '/FORM-10-IEA-REFERENCE.html',
+  challan: '/INCOME-TAX-CHALLAN-TO-EXCEL.html', iea: '/FORM-10-IEA-REFERENCE.html',
   prompts: '/CA-Prompt-Library.html', hub: '/KNOWLEDGE-HUB.html', contact: '/contact.html'
 };
 
 /* Which tool to offer when the question is about a job, not a figure */
 var ASK_TOOLS = [
-  { re: /2b|reconcil|\brecon\b|purchase register|\bitc\b|input tax/i, t: 'GSTR-2B reconciliation', d: 'Match your purchase register with GSTR-2B and list every difference.', u: ASK_URL.recon },
   { re: /challan|itns|\bbsr\b|\bcin\b/i, t: 'Challan PDF to Excel', d: 'Turn income tax and TDS challan PDFs into one Excel sheet.', u: ASK_URL.challan },
   { re: /10\s*-?\s*iea|switch.*regime|regime.*switch|opt(ing)?[ -]?out/i, t: 'Form 10-IEA reference', d: 'Find out whether the form is needed when changing regime.', u: ASK_URL.iea },
   { re: /prompt|chatgpt|claude|gemini|draft|notice/i, t: 'CA prompt library', d: 'Ready prompts for notices, drafting and working papers.', u: ASK_URL.prompts },

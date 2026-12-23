@@ -181,17 +181,6 @@ h1{font-size:clamp(2.2rem,1.2rem + 3.9vw,4rem);font-stretch:112%;line-height:1.0
 main>section+section{padding:clamp(3.2rem,2rem + 4vw,5.5rem) 0;border-top:1px solid var(--rule)}
 .sec-sub{color:var(--soft);margin-top:.6rem;max-width:56ch}
 /* tools */
-.recon{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center;background:#363c14;color:#f1f3df;border-radius:22px;padding:clamp(1.5rem,1rem + 2.6vw,3rem);margin-top:2rem}
-[data-theme="dark"] .recon{background:#272c14}
-.recon h3{font-size:clamp(1.5rem,1.2rem + 1.2vw,2.1rem);font-stretch:108%}
-.recon p{margin:.8rem 0 1.4rem;color:#d5d9b8}
-.recon .btn{background:var(--brand);border-color:var(--brand);color:#1c2010}
-.pairs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.5rem .7rem;align-items:center;font-variant-numeric:tabular-nums}
-.pairs .cap{color:#d5d9b8;font-size:.98rem;padding-bottom:.2rem}
-.pairs .cell{background:rgba(255,255,255,.08);border-radius:8px;padding:.5rem .75rem;display:flex;justify-content:space-between;gap:.6rem;white-space:nowrap;overflow:hidden}
-.pairs .none{background:none;border:1px dashed rgba(241,243,223,.4);color:#d5d9b8}
-.pairs .st{font-size:.95rem;font-weight:600;text-align:center;min-width:5.3rem}
-.pairs .ok{color:#d3d74e}.pairs .q{color:#ffd58a}.pairs .no{color:#ffb39c}
 .portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(1.5rem,5vw,4.5rem);margin-top:1.6rem}
 .portfolio-card{display:block;padding:1.2rem 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
 .portfolio-card h3{font-size:1.24rem}
@@ -300,7 +289,7 @@ details+details{margin-top:0}
 .cmdk-empty{padding:1.6rem 1rem;text-align:center;color:var(--soft)}
 .cmdk-foot{display:flex;gap:1.1rem;padding:.55rem 1rem;border-top:1px solid var(--rule);color:var(--soft);font-size:.92rem}
 @media(max-width:920px){
-  .hero-grid,.recon,.tc-grid,.contact-wrap{grid-template-columns:minmax(0,1fr)}
+  .hero-grid,.tc-grid,.contact-wrap{grid-template-columns:minmax(0,1fr)}
   .side{display:grid;grid-template-columns:1fr;gap:0}
 }
 @media(max-width:700px){
@@ -320,7 +309,6 @@ details+details{margin-top:0}
   .portfolio-grid,.words,.contact-form{grid-template-columns:minmax(0,1fr)}
   .about{grid-template-columns:minmax(0,1fr)}.about picture{width:140px}
   .blog-card{grid-template-columns:minmax(0,1fr)}
-  .pairs{gap:.4rem;font-size:.93rem}.pairs .st{min-width:3.9rem;font-size:.88rem}.pairs .cell{padding:.4rem .5rem}.pairs .cell i{display:none}
   .foot .soc{margin-left:0}
   .cmdk-overlay{padding-top:70px}.cmdk-foot{display:none}
 }
@@ -414,19 +402,6 @@ html:not([data-theme="dark"]) .check-icon,.tc-chip.on,a.pill:hover,.btn-ghost:ho
   <div class="wrap">
     <h2>Tools for the work on your desk</h2>
     <p class="sec-sub">Free, no sign-in, and the files you open stay on your computer.</p>
-    <div class="recon">
-      <div>
-        <h3>GSTR-2B reconciliation</h3>
-        <p>Open your GSTR-2B and purchase register. Get every match, mismatch and missing invoice, a working paper in Excel, and a message ready for each supplier.</p>
-        <a class="btn" href="/GST-2B-RECONCILIATION.html">Start a reconciliation</a>
-      </div>
-      <div class="pairs" role="img" aria-label="Example: invoice SE/0412/26-27 matches; invoice 87 in books needs review against INV/087/26-27; invoice KT-119 is missing from GSTR-2B">
-        <span class="cap">In your books</span><span></span><span class="cap">In GSTR-2B</span>
-        <span class="cell">SE/0412/26-27 <i style="font-style:normal">₹18,000</i></span><span class="st ok">Matched</span><span class="cell">SE/0412/26-27 <i style="font-style:normal">₹18,000</i></span>
-        <span class="cell">87 <i style="font-style:normal">₹4,500</i></span><span class="st q">Review</span><span class="cell">INV/087/26-27 <i style="font-style:normal">₹4,500</i></span>
-        <span class="cell">KT-119 <i style="font-style:normal">₹9,360</i></span><span class="st no">Missing</span><span class="cell none">Not reported</span>
-      </div>
-    </div>
     <div class="portfolio-grid">
       <a href="/INCOME-TAX-CALCULATOR-FY2526-FY2627.html" class="portfolio-card"><h3>Income tax calculator</h3><p>Old and new regime side by side for FY 2025-26 and FY 2026-27, with advance tax and capital gains.</p></a>
       <a href="/TDS-SECTION-CODE.html" class="portfolio-card"><h3>TDS and TCS section codes</h3><p>Rates, limits, forms and payment codes under the 1961 and 2025 Acts.</p></a>
@@ -839,7 +814,6 @@ document.getElementById('form-btn').addEventListener('click', () => {
 (function(){
   /* ── Command palette: Ctrl/⌘+K or "/" ── */
   var ITEMS=[
-    {g:'Tools',t:'GSTR-2B reconciliation',d:'Match your purchase register with GSTR-2B',u:'GST-2B-RECONCILIATION.html',k:'gst 2b gstr-2b gstr2b itc reconciliation recon purchase register mismatch supplier input tax credit 16(2)(aa) 36(4)'},
     {g:'Tools',t:'Income Tax Calculator FY 2025-26 & FY 2026-27',d:'Old vs New Regime, advance tax, slabs, deductions',u:'INCOME-TAX-CALCULATOR-FY2526-FY2627.html',k:'tax calculator old new regime 115bac 202 87a 156 rebate slab salary advance tax 234b 234c 80c 80d hra itr due date'},
     {g:'Tools',t:'TDS / TCS Section Codes',d:'IT Act 1961 vs IT Act 2025 · rates, thresholds, calculator',u:'TDS-SECTION-CODE.html',k:'tds tcs section code 192 194 194a 194c 194h 194i 194j 194q 194r 194t 206c 393 394 rate threshold form 138 140 141 143 144'},
     {g:'Tools',t:'Compliance Calendar FY 2026-27',d:'GST, TDS, Income Tax, PF/ESIC, ROC due dates',u:'Compliance_Calendar_FY2627.html',k:'compliance calendar due date deadline gstr-1 gstr-3b gstr 9 tds return 24q 26q advance tax pf esic roc aoc mgt reminder'},

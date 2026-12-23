@@ -33,7 +33,7 @@ If `npm test` says `vitest: not found`, run `npm install` first (`node_modules` 
 ./update-sitemap-dates.sh
 ```
 
-### Test suite (10 files)
+### Test suite (9 files)
 
 | File | Environment | What it tests |
 |---|---|---|
@@ -46,9 +46,8 @@ If `npm test` says `vitest: not found`, run `npm install` first (`node_modules` 
 | `tests/compliance-data.test.js` | Node | Row shape of `COMPLIANCE_DATA`, `upcomingDeadlines`, `isoDate`, `daysUntil` from `compliance-data.js` |
 | `tests/tu-tabbar.test.js` | **jsdom** | `tabKeyFor` page → tab mapping, `ITEMS`, `mount` (5 links, `aria-current`, idempotent), `isPageNav` (top loading-bar link filter) and `addSpeculationRules` / `SPECULATION_RULES` (prefetch rules) from `tu-tabbar.js` |
 | `tests/ask-engine.test.js` | Node | `newRegimeTax`, amount/section parsing, `ask()` answers and refusals, and that `TDS_CALC` limits equal `tds-data.js` |
-| `tests/gst-recon.test.js` | Node | GSTIN check digit, dates, portal/register parsing, every matching pass, totals and supplier message |
 
-After editing any shared JS file (`ask-engine.js`, `tds-data.js`, `gst-recon.js`, `challan-parser.js`, `contact-form.js`, `prompt-filter.js`, `compliance-data.js`, `tu-tabbar.js`, `wa-init.js`, `sw.js`) run `npm test` before committing.
+After editing any shared JS file (`ask-engine.js`, `tds-data.js`, `challan-parser.js`, `contact-form.js`, `prompt-filter.js`, `compliance-data.js`, `tu-tabbar.js`, `wa-init.js`, `sw.js`) run `npm test` before committing.
 
 ---
 
@@ -68,10 +67,9 @@ Each HTML tool is fully self-contained: its CSS lives in `<style>` tags and its 
 | `tu-tabbar.js` | Mobile bottom tab bar (Home · Tools · Tax Check · Calendar · Contact), ≤768px only. Also injects the top page-loading bar (`.tu-loadbar`, all widths). Self-injects its CSS + markup; loaded on **every page** with `<script src="/tu-tabbar.js" defer></script>` before `</body>` | **Yes** |
 | `tds-data.js` | TDS/TCS section-code rows (`TDS_DATA`) — the **only** copy; used by `TDS-SECTION-CODE.html` (`const ALL_DATA = TDS_DATA`) and the ask box | **Yes** |
 | `ask-engine.js` | Homepage ask box: `ask()` answers from site data only (no AI, no network), plus `newRegimeTax()` and `SECTION_MAP` (from the published section-comparison PDF) | **Yes** |
-| `gst-recon.js` | GSTR-2B vs purchase register parsing and matching for `GST-2B-RECONCILIATION.html` | **Yes** |
 
 ### Dual-module pattern (critical)
-The `*.js` files above (`challan-parser.js`, `contact-form.js`, `prompt-filter.js`, `compliance-data.js`, `tu-tabbar.js`, `tds-data.js`, `ask-engine.js`, `gst-recon.js`) end with:
+The `*.js` files above (`challan-parser.js`, `contact-form.js`, `prompt-filter.js`, `compliance-data.js`, `tu-tabbar.js`, `tds-data.js`, `ask-engine.js`) end with:
 ```js
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { ... };
@@ -106,7 +104,6 @@ Current `PRECACHE_URLS` (as of `taxationupdates-v15`):
 /KNOWLEDGE-HUB.html                     /icons/logo.svg
 /compliance-data.js                     /tu-tabbar.js
 /tds-data.js                            /ask-engine.js
-/gst-recon.js                           /GST-2B-RECONCILIATION.html
 ```
 
 ### Other static files
@@ -141,16 +138,14 @@ Article files (PDF/JPEG) live in `/articles/` and are served directly by GitHub 
 ---
 
 ### Homepage (index.html)
-- **Design system (homepage + `GST-2B-RECONCILIATION.html`; other pages still use the older olive/3D look):** Anek Latin (variable width/weight), tokens `--paper --sheet --ink --soft --rule --brand --brand-ink --tint --alert`, hairline rules, no emoji tiles, gradients or shadows. Totals carry a double underline, as in a set of accounts. When restyling another page, copy the token block from here.
+- **Design system (homepage only so far; other pages still use the older olive/3D look):** Anek Latin (variable width/weight), tokens `--paper --sheet --ink --soft --rule --brand --brand-ink --tint --alert`, hairline rules, no emoji tiles, gradients or shadows. Totals carry a double underline, as in a set of accounts. When restyling another page, copy the token block from here.
 - **Ask box** (`#hero`, `ask-engine.js`): order of attempts is due dates → TDS code/section → TDS by kind of payment → GST at a rate the user gives → New Regime tax → form name → matching tools → "no answer". It must refuse rather than guess (Old Regime amounts, capital gains, companies, non-residents, other years). Never send the question text to analytics. If a limit or rate changes, edit `tds-data.js` and `TDS_CALC` together (a test compares them).
 - **Smart Tax Check** (`#tax-check`): uses `newRegimeTax()` from `ask-engine.js`. Slabs, ₹75,000 standard deduction, the s.87A/s.156 rebate (₹60,000 up to ₹12 L, with marginal relief), 4% cess and surcharge (10% / 15% / 25% with marginal relief at ₹50 L / ₹1 Cr / ₹2 Cr) must stay in sync with `INCOME-TAX-CALCULATOR-FY2526-FY2627.html` (`NR`, `rebN`, `srN`, `mrN`). It excludes special-rate income (s.111A/112A), the Old Regime and non-individuals.
 - **Calculator hand-off:** links use `#salary=N` / `#income=N`; the calculator reads and removes the hash before analytics loads.
 - **Command palette** (`#cmdk`, Ctrl/⌘+K or `/`): edit the `ITEMS` array when adding a tool, section or article.
 
-### GSTR-2B reconciliation
-- Only the same GSTIN + document number (punctuation ignored) is ever auto-matched. Looser rules produce `review`, which a person must accept. Keep it that way.
-- Credit notes are negative; reverse-charge documents are left out of totals; amended (B2BA/CDNRA) documents are listed, not matched. A "Debit Note" in the buyer's register is treated as a purchase return (`CN`).
-- The tool lists differences and does not decide ITC eligibility. Files are read in the browser and never uploaded.
+### On hold: GSTR-2B reconciliation
+A finished browser-only tool (page, engine, tests) was removed at the owner's request. Restore it from commit `88a6f38` only when asked.
 
 ### Mobile navigation (every page)
 - **Bottom tab bar** comes from `/tu-tabbar.js` (≤768px). It sits at `z-index:400` — above sticky headers, below every modal (≥500). It adds `body{padding-bottom}` and lifts `#btt, #scrollTopBtn, #toast, .toast, #resultToast` with `margin-bottom`; if a new page has another bottom-anchored floating element, add its selector to `LIFT_SELECTORS`. The bar's positioning uses `!important` because some pages style bare `nav {}`.
@@ -195,7 +190,6 @@ Each page has a `<style id="tu-a11y">` block immediately before `</head>` and on
 | `FORM-10-IEA-REFERENCE.html` | Form 10-IEA Reference |
 | `INCOME-TAX-CALCULATOR-FY2526-FY2627.html` | Income Tax Calculator FY 2025-26 & FY 2026-27 |
 | `KNOWLEDGE-HUB.html` | Knowledge Hub (curated GST & Income Tax links by author; edit the `AUTHORS` array to add links) |
-| `GST-2B-RECONCILIATION.html` | GSTR-2B Reconciliation (GSTR-2B Excel vs purchase register) |
 | `404.html` | Page Not Found (served by GitHub Pages for any missing URL; `noindex`, no canonical, "Did you mean" + tool search — add new tools to its `PAGES` array) |
 
 When a new tool is added via `add-tool.sh`, update this table.

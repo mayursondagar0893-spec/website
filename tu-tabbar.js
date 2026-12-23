@@ -21,8 +21,7 @@
 
   var TOOL_PAGES = [
     'tds-section-code.html', 'ca-prompt-library.html', 'income-tax-challan-to-excel.html',
-    'form-10-iea-reference.html', 'income-tax-calculator-fy2526-fy2627.html', 'knowledge-hub.html',
-    'gst-2b-reconciliation.html'
+    'form-10-iea-reference.html', 'income-tax-calculator-fy2526-fy2627.html', 'knowledge-hub.html'
   ];
 
   var LIFT_SELECTORS = '#btt,#scrollTopBtn,#toast,.toast,#resultToast';

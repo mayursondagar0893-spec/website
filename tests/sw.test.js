@@ -65,7 +65,6 @@ describe('PRECACHE_URLS — required assets', () => {
     '/tu-tabbar.js',
     '/tds-data.js',
     '/ask-engine.js',
-    '/gst-recon.js',
   ];
 
   ASSETS.forEach(asset => {

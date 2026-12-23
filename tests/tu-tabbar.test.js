@@ -18,7 +18,6 @@ describe('tabKeyFor', () => {
     ['/TDS-SECTION-CODE.html', 'tools'],
     ['/INCOME-TAX-CALCULATOR-FY2526-FY2627.html', 'tools'],
     ['/KNOWLEDGE-HUB.html', 'tools'],
-    ['/GST-2B-RECONCILIATION.html', 'tools'],
     ['/CA-Prompt-Library.html', 'tools'],
     ['/about.html', ''],
     ['/disclaimer.html', ''],
