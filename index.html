@@ -923,7 +923,8 @@ section[id]{scroll-margin-top:var(--jump-offset,0px);}
     .cmdk-btn { display: inline-flex; align-items: center; gap: .45rem; font: inherit; font-size: .82rem; color: var(--text-soft); background: var(--card-bg); border: 1.5px solid var(--glass-border); border-radius: 50px; padding: .42rem .8rem; cursor: pointer; box-shadow: var(--shadow-1); transition: border-color .2s, color .2s; }
     .cmdk-btn:hover { border-color: var(--olive-brand); color: var(--text); }
     .cmdk-btn kbd { font: inherit; font-size: .7rem; font-weight: 700; background: var(--olive-bg); border: 1px solid var(--glass-border); border-radius: 6px; padding: .05rem .4rem; }
-    @media (max-width: 1180px) { .cmdk-btn .cmdk-txt, .cmdk-btn kbd { display: none; } .cmdk-btn { padding: .5rem; } }
+    @media (max-width: 1240px) { .nav-links { gap: 1.1rem; } }
+    @media (max-width: 1365px) { .cmdk-btn .cmdk-txt, .cmdk-btn kbd { display: none; } .cmdk-btn { padding: .5rem; } }
     .cmdk-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(20,22,6,.45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; align-items: flex-start; justify-content: center; padding: 12vh 16px 16px; opacity: 0; pointer-events: none; transition: opacity .18s; }
     .cmdk-overlay.open { opacity: 1; pointer-events: auto; }
     .cmdk { width: 100%; max-width: 620px; background: var(--card-bg); border: 1.5px solid var(--glass-border); border-radius: 18px; box-shadow: 0 30px 80px -20px rgba(0,0,0,.45); overflow: hidden; transform: translateY(-8px) scale(.98); transition: transform .18s; }
@@ -1095,6 +1096,7 @@ html:not([data-theme="dark"]) .check-icon,.tc-chip.on,.tc-res.big,.tc-res.big sm
     <div class="logo-name">CA Mayur <span>Sondagar</span></div>
   </div>
   <ul class="nav-links" id="nav-links">
+    <li><a href="#ask">Ask</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#portfolio">Content</a></li>
     <li><a href="#blog">Blog</a></li>
@@ -1208,7 +1210,7 @@ html:not([data-theme="dark"]) .check-icon,.tc-chip.on,.tc-res.big,.tc-res.big sm
         <li><b>Income tax</b><span>New Regime tax for a resident individual, FY 2025-26 and Tax Year 2026-27.</span><button type="button" class="tc-chip">Tax on 18 lakh salary</button></li>
         <li><b>TDS and TCS</b><span>Rate, limit, section and payment code for residents, Tax Year 2026-27.</span><button type="button" class="tc-chip">TDS on 2 lakh professional fees</button></li>
         <li><b>GST amount</b><span>CGST, SGST or IGST at the rate you type.</span><button type="button" class="tc-chip">GST at 18% on 50,000</button></li>
-        <li><b>Due dates</b><span>GST, TDS, income tax, PF, ESIC and company law, FY 2026-27.</span><button type="button" class="tc-chip">GSTR-3B due date</button></li>
+        <li><b>Due dates</b><span>GST, TDS, income tax, PF, ESIC and company law, up to December 2027.</span><button type="button" class="tc-chip">GSTR-3B due date</button></li>
         <li><b>Old and new section numbers</b><span>Commonly used sections of the 1961 Act and their 2025 Act numbers.</span><button type="button" class="tc-chip">Section 80C</button></li>
       </ul>
       <p class="ask-not"><b>Not covered:</b> Old Regime tax, capital gains, HUFs, firms, companies, non-residents, other years, GST rates by HSN, and advice on your own case. For Old Regime and capital gains, use the <a href="INCOME-TAX-CALCULATOR-FY2526-FY2627.html">full calculator</a>.</p>
