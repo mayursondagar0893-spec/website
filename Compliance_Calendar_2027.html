@@ -1016,7 +1016,7 @@ a:hover .logo-box::after,a:hover .stn-logo-box::after,.nav-logo:hover .logo-box:
 
 <script>
 // ══════════════════════════════════════════════
-//  DATA — CALENDAR YEAR 2027 (139 DEADLINES)
+//  DATA — CALENDAR YEAR 2027 (145 DEADLINES)
 //  Period: January 2027 – December 2027
 //  Taxation Updates · CA Mayur J. Sondagar
 // ══════════════════════════════════════════════
@@ -1057,7 +1057,7 @@ const DATA = [
   {id:8, d:'2027-01-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'December 2026', c:'GST'},
   {id:9, d:'2027-01-22', n:'GSTR 3B Q3 FY 26-27 (QRMP Grp A)', p:'Q3 FY 2026-27', c:'GST'},
   {id:10, d:'2027-01-24', n:'GSTR 3B Q3 FY 26-27 (QRMP Grp B)', p:'Q3 FY 2026-27', c:'GST'},
-  {id:11, d:'2027-01-31', n:'QRMP Election Window closes', p:'Q4 FY 2026-27 (opt-in/out: 1 Nov–31 Jan)', c:'GST'},
+  {id:11, d:'2027-01-31', n:'QRMP Election Window closes', p:'Q4 FY 2026-27 (opt-in/out window: 1 Nov–31 Jan)', c:'GST'},
   {id:12, d:'2027-01-31', n:'TDS/TCS Return Q3', p:'TY 2026-27', c:'TDS/TCS'},
   {id:13, d:'2027-01-31', n:'MGT-7 / 7A – Annual Return', p:'FY 2025-26 (last date without additional fee)', c:'Company Law'},
   // ── FEBRUARY 2027 ──
@@ -1081,122 +1081,128 @@ const DATA = [
   {id:30, d:'2027-03-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'February 2027', c:'GST'},
   {id:31, d:'2027-03-25', n:'GST PMT-06 (QRMP)', p:'February 2027', c:'GST'},
   {id:32, d:'2027-03-31', n:'Revised ITR', p:'AY 2026-27 (fee applies if filed after 31 Dec 2026)', c:'Income Tax'},
+  {id:33, d:'2027-03-31', n:'LUT Renewal (GST RFD-11)', p:'FY 2027-28 (exports / SEZ supplies without IGST)', c:'GST'},
+  {id:34, d:'2027-03-31', n:'Composition Scheme Opt-in (GST CMP-02)', p:'FY 2027-28', c:'GST'},
+  {id:35, d:'2027-03-31', n:'Updated Return (ITR-U)', p:'AY 2022-23 (last date · 70% additional tax)', c:'Income Tax'},
   // ── APRIL 2027 ──
-  {id:33, d:'2027-04-10', n:'GSTR 7 / GSTR 8', p:'March 2027', c:'GST'},
-  {id:34, d:'2027-04-11', n:'GSTR 1 (Monthly)', p:'March 2027', c:'GST'},
-  {id:35, d:'2027-04-13', n:'GSTR 5 / GSTR 6', p:'March 2027', c:'GST'},
-  {id:36, d:'2027-04-13', n:'GSTR 1 Q4 FY 26-27 (QRMP)', p:'Jan–Mar 2027', c:'GST'},
-  {id:37, d:'2027-04-15', n:'PF / ESIC Payment', p:'March 2027', c:'PF/ESIC'},
-  {id:38, d:'2027-04-18', n:'GST CMP-08', p:'Q4 FY 2026-27', c:'GST'},
-  {id:39, d:'2027-04-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'March 2027', c:'GST'},
-  {id:40, d:'2027-04-22', n:'GSTR 3B Q4 FY 26-27 (QRMP Grp A)', p:'Q4 FY 2026-27', c:'GST'},
-  {id:41, d:'2027-04-24', n:'GSTR 3B Q4 FY 26-27 (QRMP Grp B)', p:'Q4 FY 2026-27', c:'GST'},
-  {id:42, d:'2027-04-30', n:'TDS/TCS Payment (March)', p:'March 2027', c:'TDS/TCS'},
-  {id:43, d:'2027-04-30', n:'QRMP Election Window closes', p:'Q1 FY 2027-28 (opt-in/out: 1 Feb–30 Apr)', c:'GST'},
-  {id:44, d:'2027-04-30', n:'MSME Form I (Half-Yearly)', p:'Oct 2026–Mar 2027 outstanding payments', c:'Company Law'},
+  {id:36, d:'2027-04-10', n:'GSTR 7 / GSTR 8', p:'March 2027', c:'GST'},
+  {id:37, d:'2027-04-11', n:'GSTR 1 (Monthly)', p:'March 2027', c:'GST'},
+  {id:38, d:'2027-04-13', n:'GSTR 5 / GSTR 6', p:'March 2027', c:'GST'},
+  {id:39, d:'2027-04-13', n:'GSTR 1 Q4 FY 26-27 (QRMP)', p:'Jan–Mar 2027', c:'GST'},
+  {id:40, d:'2027-04-15', n:'PF / ESIC Payment', p:'March 2027', c:'PF/ESIC'},
+  {id:41, d:'2027-04-18', n:'GST CMP-08', p:'Q4 FY 2026-27', c:'GST'},
+  {id:42, d:'2027-04-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'March 2027', c:'GST'},
+  {id:43, d:'2027-04-22', n:'GSTR 3B Q4 FY 26-27 (QRMP Grp A)', p:'Q4 FY 2026-27', c:'GST'},
+  {id:44, d:'2027-04-24', n:'GSTR 3B Q4 FY 26-27 (QRMP Grp B)', p:'Q4 FY 2026-27', c:'GST'},
+  {id:45, d:'2027-04-25', n:'GST ITC-04 – Job Work', p:'Oct 2026–Mar 2027, or full FY 2026-27 (if turnover is up to Rs. 5 Cr)', c:'GST'},
+  {id:46, d:'2027-04-30', n:'TDS/TCS Payment (March)', p:'March 2027', c:'TDS/TCS'},
+  {id:47, d:'2027-04-30', n:'QRMP Election Window closes', p:'Q1 FY 2027-28 (opt-in/out window: 1 Feb–30 Apr)', c:'GST'},
+  {id:48, d:'2027-04-30', n:'MSME Form I (Half-Yearly)', p:'Oct 2026–Mar 2027 outstanding payments', c:'Company Law'},
   // ── MAY 2027 ──
-  {id:45, d:'2027-05-07', n:'TDS/TCS Payment', p:'April 2027', c:'TDS/TCS'},
-  {id:46, d:'2027-05-10', n:'GSTR 7 / GSTR 8', p:'April 2027', c:'GST'},
-  {id:47, d:'2027-05-11', n:'GSTR 1 (Monthly)', p:'April 2027', c:'GST'},
-  {id:48, d:'2027-05-13', n:'GSTR 5 / GSTR 6', p:'April 2027', c:'GST'},
-  {id:49, d:'2027-05-13', n:'IFF (QRMP)', p:'April 2027', c:'GST'},
-  {id:50, d:'2027-05-15', n:'PF / ESIC Payment', p:'April 2027', c:'PF/ESIC'},
-  {id:51, d:'2027-05-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'April 2027', c:'GST'},
-  {id:52, d:'2027-05-25', n:'GST PMT-06 (QRMP)', p:'April 2027', c:'GST'},
-  {id:53, d:'2027-05-30', n:'LLP Form 11 – Annual Return', p:'FY 2026-27', c:'Company Law'},
-  {id:54, d:'2027-05-31', n:'TDS/TCS Return Q4', p:'TY 2026-27', c:'TDS/TCS'},
+  {id:49, d:'2027-05-07', n:'TDS/TCS Payment', p:'April 2027', c:'TDS/TCS'},
+  {id:50, d:'2027-05-10', n:'GSTR 7 / GSTR 8', p:'April 2027', c:'GST'},
+  {id:51, d:'2027-05-11', n:'GSTR 1 (Monthly)', p:'April 2027', c:'GST'},
+  {id:52, d:'2027-05-13', n:'GSTR 5 / GSTR 6', p:'April 2027', c:'GST'},
+  {id:53, d:'2027-05-13', n:'IFF (QRMP)', p:'April 2027', c:'GST'},
+  {id:54, d:'2027-05-15', n:'PF / ESIC Payment', p:'April 2027', c:'PF/ESIC'},
+  {id:55, d:'2027-05-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'April 2027', c:'GST'},
+  {id:56, d:'2027-05-25', n:'GST PMT-06 (QRMP)', p:'April 2027', c:'GST'},
+  {id:57, d:'2027-05-30', n:'LLP Form 11 – Annual Return', p:'FY 2026-27', c:'Company Law'},
+  {id:58, d:'2027-05-31', n:'TDS/TCS Return Q4', p:'TY 2026-27', c:'TDS/TCS'},
   // ── JUNE 2027 ──
-  {id:55, d:'2027-06-07', n:'TDS/TCS Payment', p:'May 2027', c:'TDS/TCS'},
-  {id:56, d:'2027-06-10', n:'GSTR 7 / GSTR 8', p:'May 2027', c:'GST'},
-  {id:57, d:'2027-06-11', n:'GSTR 1 (Monthly)', p:'May 2027', c:'GST'},
-  {id:58, d:'2027-06-13', n:'GSTR 5 / GSTR 6', p:'May 2027', c:'GST'},
-  {id:59, d:'2027-06-13', n:'IFF (QRMP)', p:'May 2027', c:'GST'},
-  {id:60, d:'2027-06-15', n:'PF / ESIC Payment', p:'May 2027', c:'PF/ESIC'},
-  {id:61, d:'2027-06-15', n:'TDS/TCS Certificate Q4', p:'TY 2026-27 (incl. annual salary certificate – Form 130)', c:'TDS/TCS'},
-  {id:62, d:'2027-06-15', n:'Advance Tax 1st Instalment', p:'TY 2027-28 · minimum 15% of tax liability', c:'Income Tax'},
-  {id:63, d:'2027-06-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'May 2027', c:'GST'},
-  {id:64, d:'2027-06-25', n:'GST PMT-06 (QRMP)', p:'May 2027', c:'GST'},
-  {id:65, d:'2027-06-30', n:'GSTR 4', p:'FY 2026-27', c:'GST'},
+  {id:59, d:'2027-06-07', n:'TDS/TCS Payment', p:'May 2027', c:'TDS/TCS'},
+  {id:60, d:'2027-06-10', n:'GSTR 7 / GSTR 8', p:'May 2027', c:'GST'},
+  {id:61, d:'2027-06-11', n:'GSTR 1 (Monthly)', p:'May 2027', c:'GST'},
+  {id:62, d:'2027-06-13', n:'GSTR 5 / GSTR 6', p:'May 2027', c:'GST'},
+  {id:63, d:'2027-06-13', n:'IFF (QRMP)', p:'May 2027', c:'GST'},
+  {id:64, d:'2027-06-15', n:'PF / ESIC Payment', p:'May 2027', c:'PF/ESIC'},
+  {id:65, d:'2027-06-15', n:'TDS/TCS Certificate Q4', p:'TY 2026-27 (incl. annual salary certificate – Form 130)', c:'TDS/TCS'},
+  {id:66, d:'2027-06-15', n:'Advance Tax 1st Instalment', p:'TY 2027-28 · minimum 15% of tax liability', c:'Income Tax'},
+  {id:67, d:'2027-06-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'May 2027', c:'GST'},
+  {id:68, d:'2027-06-25', n:'GST PMT-06 (QRMP)', p:'May 2027', c:'GST'},
+  {id:69, d:'2027-06-30', n:'GSTR 4', p:'FY 2026-27', c:'GST'},
   // ── JULY 2027 ──
-  {id:66, d:'2027-07-07', n:'TDS/TCS Payment', p:'June 2027', c:'TDS/TCS'},
-  {id:67, d:'2027-07-10', n:'GSTR 7 / GSTR 8', p:'June 2027', c:'GST'},
-  {id:68, d:'2027-07-11', n:'GSTR 1 (Monthly)', p:'June 2027', c:'GST'},
-  {id:69, d:'2027-07-13', n:'GSTR 5 / GSTR 6', p:'June 2027', c:'GST'},
-  {id:70, d:'2027-07-13', n:'GSTR 1 Q1 FY 27-28 (QRMP)', p:'Apr–Jun 2027', c:'GST'},
-  {id:71, d:'2027-07-15', n:'PF / ESIC Payment', p:'June 2027', c:'PF/ESIC'},
-  {id:72, d:'2027-07-18', n:'GST CMP-08', p:'Q1 FY 2027-28', c:'GST'},
-  {id:73, d:'2027-07-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'June 2027', c:'GST'},
-  {id:74, d:'2027-07-22', n:'GSTR 3B Q1 FY 27-28 (QRMP Grp A)', p:'Q1 FY 2027-28', c:'GST'},
-  {id:75, d:'2027-07-24', n:'GSTR 3B Q1 FY 27-28 (QRMP Grp B)', p:'Q1 FY 2027-28', c:'GST'},
-  {id:76, d:'2027-07-31', n:'QRMP Election Window closes', p:'Q2 FY 2027-28 (opt-in/out: 1 May–31 Jul)', c:'GST'},
-  {id:77, d:'2027-07-31', n:'TDS/TCS Return Q1', p:'TY 2027-28', c:'TDS/TCS'},
-  {id:78, d:'2027-07-31', n:'ITR Filing — Non-Audit (Not Having Business Income)', p:'TY 2026-27', c:'Income Tax'},
+  {id:70, d:'2027-07-07', n:'TDS/TCS Payment', p:'June 2027', c:'TDS/TCS'},
+  {id:71, d:'2027-07-10', n:'GSTR 7 / GSTR 8', p:'June 2027', c:'GST'},
+  {id:72, d:'2027-07-11', n:'GSTR 1 (Monthly)', p:'June 2027', c:'GST'},
+  {id:73, d:'2027-07-13', n:'GSTR 5 / GSTR 6', p:'June 2027', c:'GST'},
+  {id:74, d:'2027-07-13', n:'GSTR 1 Q1 FY 27-28 (QRMP)', p:'Apr–Jun 2027', c:'GST'},
+  {id:75, d:'2027-07-15', n:'PF / ESIC Payment', p:'June 2027', c:'PF/ESIC'},
+  {id:76, d:'2027-07-18', n:'GST CMP-08', p:'Q1 FY 2027-28', c:'GST'},
+  {id:77, d:'2027-07-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'June 2027', c:'GST'},
+  {id:78, d:'2027-07-22', n:'GSTR 3B Q1 FY 27-28 (QRMP Grp A)', p:'Q1 FY 2027-28', c:'GST'},
+  {id:79, d:'2027-07-24', n:'GSTR 3B Q1 FY 27-28 (QRMP Grp B)', p:'Q1 FY 2027-28', c:'GST'},
+  {id:80, d:'2027-07-31', n:'QRMP Election Window closes', p:'Q2 FY 2027-28 (opt-in/out window: 1 May–31 Jul)', c:'GST'},
+  {id:81, d:'2027-07-31', n:'TDS/TCS Return Q1', p:'TY 2027-28', c:'TDS/TCS'},
+  {id:82, d:'2027-07-31', n:'ITR Filing — Non-Audit (Not Having Business Income)', p:'TY 2026-27', c:'Income Tax'},
   // ── AUGUST 2027 ──
-  {id:79, d:'2027-08-07', n:'TDS/TCS Payment', p:'July 2027', c:'TDS/TCS'},
-  {id:80, d:'2027-08-10', n:'GSTR 7 / GSTR 8', p:'July 2027', c:'GST'},
-  {id:81, d:'2027-08-11', n:'GSTR 1 (Monthly)', p:'July 2027', c:'GST'},
-  {id:82, d:'2027-08-13', n:'GSTR 5 / GSTR 6', p:'July 2027', c:'GST'},
-  {id:83, d:'2027-08-13', n:'IFF (QRMP)', p:'July 2027', c:'GST'},
-  {id:84, d:'2027-08-15', n:'PF / ESIC Payment', p:'July 2027', c:'PF/ESIC'},
-  {id:85, d:'2027-08-15', n:'TDS/TCS Certificate Q1', p:'TY 2027-28', c:'TDS/TCS'},
-  {id:86, d:'2027-08-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'July 2027', c:'GST'},
-  {id:87, d:'2027-08-25', n:'GST PMT-06 (QRMP)', p:'July 2027', c:'GST'},
-  {id:88, d:'2027-08-31', n:'ITR Filing — Non-Audit (Having Business Income or Partner of Non Audit Firm)', p:'TY 2026-27', c:'Income Tax'},
+  {id:83, d:'2027-08-07', n:'TDS/TCS Payment', p:'July 2027', c:'TDS/TCS'},
+  {id:84, d:'2027-08-10', n:'GSTR 7 / GSTR 8', p:'July 2027', c:'GST'},
+  {id:85, d:'2027-08-11', n:'GSTR 1 (Monthly)', p:'July 2027', c:'GST'},
+  {id:86, d:'2027-08-13', n:'GSTR 5 / GSTR 6', p:'July 2027', c:'GST'},
+  {id:87, d:'2027-08-13', n:'IFF (QRMP)', p:'July 2027', c:'GST'},
+  {id:88, d:'2027-08-15', n:'PF / ESIC Payment', p:'July 2027', c:'PF/ESIC'},
+  {id:89, d:'2027-08-15', n:'TDS/TCS Certificate Q1', p:'TY 2027-28', c:'TDS/TCS'},
+  {id:90, d:'2027-08-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'July 2027', c:'GST'},
+  {id:91, d:'2027-08-25', n:'GST PMT-06 (QRMP)', p:'July 2027', c:'GST'},
+  {id:92, d:'2027-08-31', n:'ITR Filing — Non-Audit (Having Business Income or Partner of Non Audit Firm)', p:'TY 2026-27', c:'Income Tax'},
   // ── SEPTEMBER 2027 ──
-  {id:89, d:'2027-09-07', n:'TDS/TCS Payment', p:'August 2027', c:'TDS/TCS'},
-  {id:90, d:'2027-09-10', n:'GSTR 7 / GSTR 8', p:'August 2027', c:'GST'},
-  {id:91, d:'2027-09-11', n:'GSTR 1 (Monthly)', p:'August 2027', c:'GST'},
-  {id:92, d:'2027-09-13', n:'GSTR 5 / GSTR 6', p:'August 2027', c:'GST'},
-  {id:93, d:'2027-09-13', n:'IFF (QRMP)', p:'August 2027', c:'GST'},
-  {id:94, d:'2027-09-15', n:'PF / ESIC Payment', p:'August 2027', c:'PF/ESIC'},
-  {id:95, d:'2027-09-15', n:'Advance Tax 2nd Instalment', p:'TY 2027-28 · cumulative 45% of tax liability', c:'Income Tax'},
-  {id:96, d:'2027-09-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'August 2027', c:'GST'},
-  {id:97, d:'2027-09-25', n:'GST PMT-06 (QRMP)', p:'August 2027', c:'GST'},
-  {id:98, d:'2027-09-30', n:'Tax Audit Report', p:'TY 2026-27', c:'Income Tax'},
-  {id:99, d:'2027-09-30', n:'AGM', p:'FY 2026-27 (Listed & Unlisted)', c:'Company Law', _agmBase:true, _agmOffset:0, _agmAnchor:true},
+  {id:93, d:'2027-09-07', n:'TDS/TCS Payment', p:'August 2027', c:'TDS/TCS'},
+  {id:94, d:'2027-09-10', n:'GSTR 7 / GSTR 8', p:'August 2027', c:'GST'},
+  {id:95, d:'2027-09-11', n:'GSTR 1 (Monthly)', p:'August 2027', c:'GST'},
+  {id:96, d:'2027-09-13', n:'GSTR 5 / GSTR 6', p:'August 2027', c:'GST'},
+  {id:97, d:'2027-09-13', n:'IFF (QRMP)', p:'August 2027', c:'GST'},
+  {id:98, d:'2027-09-15', n:'PF / ESIC Payment', p:'August 2027', c:'PF/ESIC'},
+  {id:99, d:'2027-09-15', n:'Advance Tax 2nd Instalment', p:'TY 2027-28 · cumulative 45% of tax liability', c:'Income Tax'},
+  {id:100, d:'2027-09-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'August 2027', c:'GST'},
+  {id:101, d:'2027-09-25', n:'GST PMT-06 (QRMP)', p:'August 2027', c:'GST'},
+  {id:102, d:'2027-09-30', n:'Tax Audit Report', p:'TY 2026-27', c:'Income Tax'},
+  {id:103, d:'2027-09-30', n:'AGM', p:'FY 2026-27 (Listed & Unlisted)', c:'Company Law', _agmBase:true, _agmOffset:0, _agmAnchor:true},
   // ── OCTOBER 2027 ──
-  {id:100, d:'2027-10-07', n:'TDS/TCS Payment', p:'September 2027', c:'TDS/TCS'},
-  {id:101, d:'2027-10-10', n:'GSTR 7 / GSTR 8', p:'September 2027', c:'GST'},
-  {id:102, d:'2027-10-11', n:'GSTR 1 (Monthly)', p:'September 2027', c:'GST'},
-  {id:103, d:'2027-10-13', n:'GSTR 5 / GSTR 6', p:'September 2027', c:'GST'},
-  {id:104, d:'2027-10-13', n:'GSTR 1 Q2 FY 27-28 (QRMP)', p:'Jul–Sep 2027', c:'GST'},
-  {id:105, d:'2027-10-15', n:'PF / ESIC Payment', p:'September 2027', c:'PF/ESIC'},
-  {id:106, d:'2027-10-15', n:'ADT-1 – Auditor Appointment', p:'Within 15 days of AGM', c:'Company Law', _agmBase:true, _agmOffset:15},
-  {id:107, d:'2027-10-18', n:'GST CMP-08', p:'Q2 FY 2027-28', c:'GST'},
-  {id:108, d:'2027-10-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'September 2027', c:'GST'},
-  {id:109, d:'2027-10-22', n:'GSTR 3B Q2 FY 27-28 (QRMP Grp A)', p:'Q2 FY 2027-28', c:'GST'},
-  {id:110, d:'2027-10-24', n:'GSTR 3B Q2 FY 27-28 (QRMP Grp B)', p:'Q2 FY 2027-28', c:'GST'},
-  {id:111, d:'2027-10-30', n:'LLP Form 8 – Accounts & Solvency', p:'FY 2026-27', c:'Company Law'},
-  {id:112, d:'2027-10-30', n:'AOC-4 – Financial Statements', p:'Within 30 days of AGM', c:'Company Law', _agmBase:true, _agmOffset:30},
-  {id:113, d:'2027-10-31', n:'QRMP Election Window closes', p:'Q3 FY 2027-28 (opt-in/out: 1 Aug–31 Oct)', c:'GST'},
-  {id:114, d:'2027-10-31', n:'TDS/TCS Return Q2', p:'TY 2027-28', c:'TDS/TCS'},
-  {id:115, d:'2027-10-31', n:'ITR Filing (Audit Cases)', p:'TY 2026-27 (incl. all companies)', c:'Income Tax'},
-  {id:116, d:'2027-10-31', n:'Transfer Pricing Audit', p:'TY 2026-27', c:'Income Tax'},
-  {id:117, d:'2027-10-31', n:'MSME Form I (Half-Yearly)', p:'Apr–Sep 2027 outstanding payments', c:'Company Law'},
+  {id:104, d:'2027-10-07', n:'TDS/TCS Payment', p:'September 2027', c:'TDS/TCS'},
+  {id:105, d:'2027-10-10', n:'GSTR 7 / GSTR 8', p:'September 2027', c:'GST'},
+  {id:106, d:'2027-10-11', n:'GSTR 1 (Monthly)', p:'September 2027', c:'GST'},
+  {id:107, d:'2027-10-13', n:'GSTR 5 / GSTR 6', p:'September 2027', c:'GST'},
+  {id:108, d:'2027-10-13', n:'GSTR 1 Q2 FY 27-28 (QRMP)', p:'Jul–Sep 2027', c:'GST'},
+  {id:109, d:'2027-10-15', n:'PF / ESIC Payment', p:'September 2027', c:'PF/ESIC'},
+  {id:110, d:'2027-10-15', n:'ADT-1 – Auditor Appointment', p:'Within 15 days of AGM', c:'Company Law', _agmBase:true, _agmOffset:15},
+  {id:111, d:'2027-10-18', n:'GST CMP-08', p:'Q2 FY 2027-28', c:'GST'},
+  {id:112, d:'2027-10-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'September 2027', c:'GST'},
+  {id:113, d:'2027-10-22', n:'GSTR 3B Q2 FY 27-28 (QRMP Grp A)', p:'Q2 FY 2027-28', c:'GST'},
+  {id:114, d:'2027-10-24', n:'GSTR 3B Q2 FY 27-28 (QRMP Grp B)', p:'Q2 FY 2027-28', c:'GST'},
+  {id:115, d:'2027-10-25', n:'GST ITC-04 – Job Work', p:'Apr–Sep 2027 (only if turnover is above Rs. 5 Cr)', c:'GST'},
+  {id:116, d:'2027-10-30', n:'LLP Form 8 – Accounts & Solvency', p:'FY 2026-27', c:'Company Law'},
+  {id:117, d:'2027-10-30', n:'AOC-4 – Financial Statements', p:'Within 30 days of AGM', c:'Company Law', _agmBase:true, _agmOffset:30},
+  {id:118, d:'2027-10-31', n:'QRMP Election Window closes', p:'Q3 FY 2027-28 (opt-in/out window: 1 Aug–31 Oct)', c:'GST'},
+  {id:119, d:'2027-10-31', n:'TDS/TCS Return Q2', p:'TY 2027-28', c:'TDS/TCS'},
+  {id:120, d:'2027-10-31', n:'ITR Filing (Audit Cases)', p:'TY 2026-27 (incl. all companies)', c:'Income Tax'},
+  {id:121, d:'2027-10-31', n:'Transfer Pricing Audit', p:'TY 2026-27', c:'Income Tax'},
+  {id:122, d:'2027-10-31', n:'MSME Form I (Half-Yearly)', p:'Apr–Sep 2027 outstanding payments', c:'Company Law'},
   // ── NOVEMBER 2027 ──
-  {id:118, d:'2027-11-07', n:'TDS/TCS Payment', p:'October 2027', c:'TDS/TCS'},
-  {id:119, d:'2027-11-10', n:'GSTR 7 / GSTR 8', p:'October 2027', c:'GST'},
-  {id:120, d:'2027-11-11', n:'GSTR 1 (Monthly)', p:'October 2027', c:'GST'},
-  {id:121, d:'2027-11-13', n:'GSTR 5 / GSTR 6', p:'October 2027', c:'GST'},
-  {id:122, d:'2027-11-13', n:'IFF (QRMP)', p:'October 2027', c:'GST'},
-  {id:123, d:'2027-11-15', n:'PF / ESIC Payment', p:'October 2027', c:'PF/ESIC'},
-  {id:124, d:'2027-11-15', n:'TDS/TCS Certificate Q2', p:'TY 2027-28', c:'TDS/TCS'},
-  {id:125, d:'2027-11-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'October 2027', c:'GST'},
-  {id:126, d:'2027-11-25', n:'GST PMT-06 (QRMP)', p:'October 2027', c:'GST'},
-  {id:127, d:'2027-11-29', n:'MGT-7 / 7A – Annual Return', p:'Within 60 days of AGM', c:'Company Law', _agmBase:true, _agmOffset:60},
-  {id:128, d:'2027-11-30', n:'ITR – Transfer Pricing Cases (S. 172)', p:'TY 2026-27', c:'Income Tax'},
+  {id:123, d:'2027-11-07', n:'TDS/TCS Payment', p:'October 2027', c:'TDS/TCS'},
+  {id:124, d:'2027-11-10', n:'GSTR 7 / GSTR 8', p:'October 2027', c:'GST'},
+  {id:125, d:'2027-11-11', n:'GSTR 1 (Monthly)', p:'October 2027', c:'GST'},
+  {id:126, d:'2027-11-13', n:'GSTR 5 / GSTR 6', p:'October 2027', c:'GST'},
+  {id:127, d:'2027-11-13', n:'IFF (QRMP)', p:'October 2027', c:'GST'},
+  {id:128, d:'2027-11-15', n:'PF / ESIC Payment', p:'October 2027', c:'PF/ESIC'},
+  {id:129, d:'2027-11-15', n:'TDS/TCS Certificate Q2', p:'TY 2027-28', c:'TDS/TCS'},
+  {id:130, d:'2027-11-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'October 2027', c:'GST'},
+  {id:131, d:'2027-11-25', n:'GST PMT-06 (QRMP)', p:'October 2027', c:'GST'},
+  {id:132, d:'2027-11-29', n:'MGT-7 / 7A – Annual Return', p:'Within 60 days of AGM', c:'Company Law', _agmBase:true, _agmOffset:60},
+  {id:133, d:'2027-11-30', n:'ITR – Transfer Pricing Cases (S. 172)', p:'TY 2026-27', c:'Income Tax'},
+  {id:134, d:'2027-11-30', n:'GST ITC Cut-off', p:'FY 2026-27 invoices & debit notes (or GSTR 9 filing date, if earlier)', c:'GST'},
   // ── DECEMBER 2027 ──
-  {id:129, d:'2027-12-07', n:'TDS/TCS Payment', p:'November 2027', c:'TDS/TCS'},
-  {id:130, d:'2027-12-10', n:'GSTR 7 / GSTR 8', p:'November 2027', c:'GST'},
-  {id:131, d:'2027-12-11', n:'GSTR 1 (Monthly)', p:'November 2027', c:'GST'},
-  {id:132, d:'2027-12-13', n:'GSTR 5 / GSTR 6', p:'November 2027', c:'GST'},
-  {id:133, d:'2027-12-13', n:'IFF (QRMP)', p:'November 2027', c:'GST'},
-  {id:134, d:'2027-12-15', n:'PF / ESIC Payment', p:'November 2027', c:'PF/ESIC'},
-  {id:135, d:'2027-12-15', n:'Advance Tax 3rd Instalment', p:'TY 2027-28 · cumulative 75% of tax liability', c:'Income Tax'},
-  {id:136, d:'2027-12-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'November 2027', c:'GST'},
-  {id:137, d:'2027-12-25', n:'GST PMT-06 (QRMP)', p:'November 2027', c:'GST'},
-  {id:138, d:'2027-12-31', n:'GSTR 9 / GSTR 9C', p:'FY 2026-27', c:'GST'},
-  {id:139, d:'2027-12-31', n:'Belated ITR', p:'TY 2026-27', c:'Income Tax'},
+  {id:135, d:'2027-12-07', n:'TDS/TCS Payment', p:'November 2027', c:'TDS/TCS'},
+  {id:136, d:'2027-12-10', n:'GSTR 7 / GSTR 8', p:'November 2027', c:'GST'},
+  {id:137, d:'2027-12-11', n:'GSTR 1 (Monthly)', p:'November 2027', c:'GST'},
+  {id:138, d:'2027-12-13', n:'GSTR 5 / GSTR 6', p:'November 2027', c:'GST'},
+  {id:139, d:'2027-12-13', n:'IFF (QRMP)', p:'November 2027', c:'GST'},
+  {id:140, d:'2027-12-15', n:'PF / ESIC Payment', p:'November 2027', c:'PF/ESIC'},
+  {id:141, d:'2027-12-15', n:'Advance Tax 3rd Instalment', p:'TY 2027-28 · cumulative 75% of tax liability', c:'Income Tax'},
+  {id:142, d:'2027-12-20', n:'GSTR 3B / GSTR 5A (Monthly)', p:'November 2027', c:'GST'},
+  {id:143, d:'2027-12-25', n:'GST PMT-06 (QRMP)', p:'November 2027', c:'GST'},
+  {id:144, d:'2027-12-31', n:'GSTR 9 / GSTR 9C', p:'FY 2026-27', c:'GST'},
+  {id:145, d:'2027-12-31', n:'Belated ITR', p:'TY 2026-27', c:'Income Tax'},
 ];
 
 // ══════════════════════════════════════════════
@@ -2558,7 +2564,7 @@ function updateWAPreview(){
     <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:11px 13px;margin-top:10px;font-size:12.5px;color:#92400e;line-height:1.7">
       💡 <strong>Tip — Easy Removal Later:</strong><br>
       Before importing, create a <strong>separate Google Calendar</strong> named <em>"Compliance 2027"</em> and import the .ics into that calendar.<br>
-      To remove all events later → just <strong>delete that calendar</strong> — all <span class="helpTotalCount">139</span> events gone in one click. No manual deletion needed.
+      To remove all events later → just <strong>delete that calendar</strong> — all <span class="helpTotalCount">145</span> events gone in one click. No manual deletion needed.
       <div style="margin-top:8px;font-size:11.5px;color:#a16207;border-top:1px solid #fde68a;padding-top:7px">
         <strong>How to create a separate calendar:</strong><br>
         Google Calendar → left sidebar → Other calendars → <strong>+</strong> → Create new calendar → name it → then import .ics into it.
@@ -2690,7 +2696,7 @@ function saveAndDownloadICS(){
           <div class="help-item-icon">📅</div>
           <div class="help-item-body">
             <div class="help-item-label">What is this tool?</div>
-            <div class="help-item-desc">This is a <strong>free, browser-based compliance calendar</strong> covering <strong><span id="helpTotalCount" class="helpTotalCount">139</span> statutory deadlines</strong> for calendar year 2027 (January 2027 – December 2027) across GST, TDS/TCS, PF/ESIC, Income Tax, Company Law, and Other categories. No login, no install, no internet required after the page loads.</div>
+            <div class="help-item-desc">This is a <strong>free, browser-based compliance calendar</strong> covering <strong><span id="helpTotalCount" class="helpTotalCount">145</span> statutory deadlines</strong> for calendar year 2027 (January 2027 – December 2027) across GST, TDS/TCS, PF/ESIC, Income Tax, Company Law, and Other categories. No login, no install, no internet required after the page loads.</div>
           </div>
         </div>
         <div class="help-item">
@@ -2811,7 +2817,7 @@ function saveAndDownloadICS(){
           <div class="help-item-icon">📅</div>
           <div class="help-item-body">
             <div class="help-item-label">Export to .ics (Calendar File)</div>
-            <div class="help-item-desc">Click <span class="help-badge" style="color:#0f9d58">📅 .ics ⚙</span> to open the calendar export settings popup. Toggle the reminder on/off and choose how many days before each deadline the alert should fire (1d / 2d / 3d / 5d / 7d / 14d). Click <strong>Save Settings</strong> to save your preference, or <strong>⬇ Download .ics</strong> to save settings and immediately download the file. Import the <code>.ics</code> into Google Calendar, Apple Calendar, or Outlook.<br><br><strong>Tip:</strong> Create a separate calendar named <em>"Compliance 2027"</em> before importing — this lets you delete all <span class="helpTotalCount">139</span> events at once later by simply deleting that calendar.</div>
+            <div class="help-item-desc">Click <span class="help-badge" style="color:#0f9d58">📅 .ics ⚙</span> to open the calendar export settings popup. Toggle the reminder on/off and choose how many days before each deadline the alert should fire (1d / 2d / 3d / 5d / 7d / 14d). Click <strong>Save Settings</strong> to save your preference, or <strong>⬇ Download .ics</strong> to save settings and immediately download the file. Import the <code>.ics</code> into Google Calendar, Apple Calendar, or Outlook.<br><br><strong>Tip:</strong> Create a separate calendar named <em>"Compliance 2027"</em> before importing — this lets you delete all <span class="helpTotalCount">145</span> events at once later by simply deleting that calendar.</div>
           </div>
         </div>
         <div class="help-item">
@@ -3058,7 +3064,7 @@ function saveAndDownloadICS(){
           <div class="help-feat-body">
             <div class="help-feat-title">.ics Calendar Export with Reminders</div>
             <div class="help-feat-desc">Exports all filtered deadlines as an industry-standard <code>.ics</code> file importable into Google Calendar, Apple Calendar, Outlook, and any RFC 5545-compliant app. Configurable reminder alerts (1–30 days before each deadline). Includes event title, description, period, and source URL for each entry.</div>
-            <span class="help-feat-benefit">✓ Import <span class="helpTotalCount">139</span> deadlines into your calendar in under 60 seconds — with automatic reminders</span>
+            <span class="help-feat-benefit">✓ Import <span class="helpTotalCount">145</span> deadlines into your calendar in under 60 seconds — with automatic reminders</span>
           </div>
         </div>
         <div class="help-feat-card">
