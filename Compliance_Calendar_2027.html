@@ -436,6 +436,25 @@ td:last-child{border-right:none}
 .btn-cancel:hover{background:var(--surface2)}
 .btn-save{background:var(--accent);color:#fff;border:none;padding:8px 20px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;transition:background .13s}
 .btn-save:hover{background:var(--accent-h)}
+
+/* ── SHARE IMAGE + FIRM BRANDING ── */
+.exp-btn.share{background:#ADB11F;border-color:#ADB11F;color:#1f2006;font-weight:700}
+.exp-btn.share:hover{background:#c0c422;border-color:#c0c422;color:#1f2006}
+.add-modal.share-modal{max-width:760px;max-height:92vh;overflow-y:auto}
+.share-hd{display:flex;justify-content:space-between;align-items:flex-start}
+.share-cols{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:start}
+.share-prev{display:flex;justify-content:center}
+.share-prev canvas{display:block;max-width:100%;max-height:66vh;border:1px solid var(--border);border-radius:10px}
+.share-ctl{display:flex;flex-direction:column;gap:12px}
+.share-firm{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--border);padding-top:12px}
+.share-firm .form-err{margin-top:0;min-height:0}
+[data-theme="dark"] .share-firm .form-err{color:#f87171}
+.share-note{font-size:12.5px;line-height:1.5;color:var(--muted)}
+.share-link{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.share-act{display:flex;gap:8px;flex-wrap:wrap;position:sticky;bottom:-18px;background:var(--surface);padding:10px 0 12px}
+.share-act button{flex:1;min-height:42px}
+.share-modal .btn-save{background:#ADB11F;color:#1f2006;font-weight:700}
+@media(max-width:640px){.share-cols{grid-template-columns:1fr;gap:14px}.share-prev canvas{max-height:44vh}.share-modal .form-inp,.share-modal .form-sel{font-size:16px}}
 .btn-ics-download{background:#0f9d58!important;border:none}
 .btn-ics-download:hover{background:#0a8a4a!important}
 
@@ -942,6 +961,7 @@ a:hover .logo-box::after,a:hover .stn-logo-box::after,.nav-logo:hover .logo-box:
         <input type="checkbox" id="sepToggle" checked onchange="renderCurrentView()"/>
         Month separators
       </label>
+      <button class="exp-btn share" onclick="openShare()" title="Create a due-date image for WhatsApp Status, LinkedIn or Instagram — add your firm name">📣 Share image</button>
       <button class="exp-btn" onclick="exportExcel()">⬇ Excel</button>
       <button class="exp-btn pdf" onclick="exportPDF()">⬇ PDF</button>
       <button class="exp-btn ics ics-settings-btn" onclick="openCalSettings()" title="Configure reminder settings &amp; download .ics — import into Google Calendar, Outlook, Apple Calendar">📅 .ics <span class="ics-gear-badge">⚙</span></button>
@@ -1755,7 +1775,8 @@ function exportPDF(){
   doc.setFontSize(12);doc.setFont('helvetica','bold');doc.setTextColor(255,255,255);
   doc.text('Compliance Calendar 2027',ML,10.5);
   doc.setFontSize(7);doc.setFont('helvetica','normal');
-  const meta=`Taxation Updates  ·  CA Mayur J. Sondagar  ·  ${new Date().toLocaleDateString('en-IN')}  ·  ${filteredRows.length} deadlines`;
+  const firm=getFirm();
+  const meta=`${firm?firm.name+(firm.line?'  ·  '+firm.line:''):'Taxation Updates  ·  CA Mayur J. Sondagar'}  ·  ${new Date().toLocaleDateString('en-IN')}  ·  ${filteredRows.length} deadlines`;
   doc.text(meta,PW-MR,10.5,{align:'right'});
   doc.setTextColor(0,0,0);
 
@@ -1790,7 +1811,7 @@ function exportPDF(){
         doc.setTextColor(0,0,0);
       }
       doc.setFontSize(6.5);doc.setTextColor(150,150,150);
-      doc.text(`TaxationUpdates.com  ·  Page ${data.pageNumber}`,ML,doc.internal.pageSize.height-4);
+      doc.text(`${firm?'Due dates by ':''}TaxationUpdates.com  ·  Page ${data.pageNumber}`,ML,doc.internal.pageSize.height-4);
     }
   });
   doc.save('Compliance_Calendar_2027.pdf');
@@ -2111,6 +2132,7 @@ function buildMonthCanvas(mKey, mLabel, callback){
     </table>`;
   }
 
+  const firm=getFirm();
   const clone=document.createElement('div');
   clone.style.cssText=`position:fixed;left:-9999px;top:0;width:900px;background:${bgSurface};padding:20px;font-family:Plus Jakarta Sans,sans-serif`;
   clone.innerHTML=`
@@ -2118,11 +2140,11 @@ function buildMonthCanvas(mKey, mLabel, callback){
       <div style="width:32px;height:32px;background:#73760f;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px">⚡</div>
       <div>
         <div style="font-size:15px;font-weight:800;color:${textCol}">Compliance Calendar — ${mLabel}</div>
-        <div style="font-size:12.5px;color:${mutedCol}">Taxation Updates · CA Mayur J. Sondagar · ${filteredRows.length} deadlines</div>
+        <div style="font-size:12.5px;color:${mutedCol}">${firm?escHTML(firm.name+(firm.line?' · '+firm.line:'')):'Taxation Updates · CA Mayur J. Sondagar'} · ${filteredRows.length} deadlines</div>
       </div>
     </div>
     ${bodyHTML}
-    <div style="font-size:12.5px;color:${mutedCol};margin-top:12px;text-align:right">TaxationUpdates.com · Generated ${new Date().toLocaleDateString('en-IN')}</div>`;
+    <div style="font-size:12.5px;color:${mutedCol};margin-top:12px;text-align:right">${firm?'Due dates by ':''}TaxationUpdates.com · Generated ${new Date().toLocaleDateString('en-IN')}</div>`;
   document.body.appendChild(clone);
 
   html2canvas(clone,{backgroundColor:bgSurface,scale:1.5,logging:false}).then(canvas=>{
@@ -2183,7 +2205,8 @@ function sendMonthWA(mKey, mLabel, type){
 }
 
 function sendMonthWAText(mLabel, count){
-  const msg=`*Compliance Calendar — ${mLabel}*\n\n${count} deadline${count!==1?'s':''} for ${mLabel}.\nPlease find the attached file.\n\nCA Mayur J. Sondagar\nTaxationUpdates.com`;
+  const firm=getFirm();
+  const msg=`*Compliance Calendar — ${mLabel}*\n\n${count} deadline${count!==1?'s':''} for ${mLabel}.\nPlease find the attached file.\n\n${firm?firm.name+'\nDue dates by TaxationUpdates.com':'CA Mayur J. Sondagar\nTaxationUpdates.com'}`;
   window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
 }
 
@@ -2303,6 +2326,204 @@ window.addEventListener('scroll',function(){
 },{ passive:true });
 
 init();
+</script>
+<!-- SHARE IMAGE + FIRM BRANDING MODAL -->
+<div class="add-overlay hide" id="shareOverlay" onclick="if(event.target===this)closeShare()">
+  <div class="add-modal share-modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="share-hd"><h3 id="shareTitle">📣 Share due dates</h3><button class="help-close" onclick="closeShare()" aria-label="Close">✕</button></div>
+    <div class="share-cols">
+      <div class="share-prev"><canvas id="shareCanvas" role="img" aria-label="Preview of the share image"></canvas></div>
+      <div class="share-ctl">
+        <div class="form-group"><label class="form-label" for="sh-month">Month</label><select class="form-sel" id="sh-month" onchange="drawShare()"></select></div>
+        <div class="form-group"><label class="form-label" for="sh-size">Image size</label>
+          <select class="form-sel" id="sh-size" onchange="drawShare()">
+            <option value="1920">WhatsApp Status / Instagram Story</option>
+            <option value="1350">LinkedIn / Instagram Post</option>
+          </select></div>
+        <div class="form-group"><label class="form-label" for="sh-cat">Show</label>
+          <select class="form-sel" id="sh-cat" onchange="drawShare()">
+            <option value="All">All categories</option><option>GST</option><option>TDS/TCS</option><option>PF/ESIC</option><option>Income Tax</option><option>Company Law</option>
+          </select></div>
+        <div class="share-firm">
+          <div class="form-group"><label class="form-label" for="sh-firm">Your firm name (optional)</label><input class="form-inp" id="sh-firm" maxlength="50" placeholder="e.g. ABC &amp; Associates" autocomplete="organization" oninput="onFirmInput()"/></div>
+          <div class="form-group"><label class="form-label" for="sh-line">Second line (optional)</label><input class="form-inp" id="sh-line" maxlength="60" placeholder="e.g. Chartered Accountants, Surat" autocomplete="off" oninput="onFirmInput()"/></div>
+          <div class="form-err" id="sh-err" role="status"></div>
+          <p class="share-note">Your firm name also appears on the PDF and month image exports. It is saved only on this device. <button type="button" class="share-link" onclick="clearFirm()">Remove firm name</button></p>
+          <p class="share-note">Chartered Accountants: follow the ICAI Code of Ethics before posting your firm name publicly.</p>
+        </div>
+        <div class="share-act">
+          <button class="btn-save" id="sh-share" onclick="shareImage()" hidden>Share image</button>
+          <button class="btn-save" id="sh-dl" onclick="downloadShareImage()">⬇ Download image</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+// ══════════════════════════════════════════════
+//  FIRM BRANDING — optional, stored on this device only
+// ══════════════════════════════════════════════
+const FIRM_KEY='cc_firm_branding';
+function getFirm(){
+  try{const f=JSON.parse(localStorage.getItem(FIRM_KEY));return f&&f.name?{name:String(f.name),line:String(f.line||'')}:null}catch(e){return null}
+}
+function escHTML(s){return String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}
+function onFirmInput(){
+  const name=document.getElementById('sh-firm').value.trim(), line=document.getElementById('sh-line').value.trim(), err=document.getElementById('sh-err');
+  // The PDF export font has Latin letters only
+  if(/[^\x20-\x7E\u00A0-\u00FF\u2013\u2014\u2018\u2019\u201C\u201D\u2022]/.test(name+line)){err.textContent='Please use English letters. Other scripts do not print in the PDF.';return}
+  err.textContent=line&&!name?'Enter a firm name to show the second line.':'';
+  if(name) localStorage.setItem(FIRM_KEY,JSON.stringify({name,line})); else localStorage.removeItem(FIRM_KEY);
+  drawShare();
+}
+function clearFirm(){
+  localStorage.removeItem(FIRM_KEY);
+  document.getElementById('sh-firm').value='';document.getElementById('sh-line').value='';document.getElementById('sh-err').textContent='';
+  drawShare();
+}
+
+// ══════════════════════════════════════════════
+//  SHARE IMAGE — drawn on canvas, statutory dates only
+//  (never custom entries or a company's own AGM dates)
+// ══════════════════════════════════════════════
+const shareLogo=new Image(); shareLogo.onload=()=>{if(shareIsOpen())drawShare()}; shareLogo.src='/icons/icon-512.png';
+let shareReturnFocus=null;
+function shareIsOpen(){return !document.getElementById('shareOverlay').classList.contains('hide')}
+function openShare(){
+  const m=document.getElementById('sh-month');
+  if(!m.options.length) FY_MONTHS.forEach(([,mo,y],i)=>m.add(new Option(`${MO_FULL[mo-1]} ${y}`,i)));
+  const cur=FY_MONTHS.findIndex(([,mo,y])=>mo===REFERENCE_DATE.getMonth()+1&&y===REFERENCE_DATE.getFullYear());
+  m.value=state.monthIdx!==null?state.monthIdx:Math.max(cur,0);
+  const f=getFirm()||{name:'',line:''};
+  document.getElementById('sh-firm').value=f.name;document.getElementById('sh-line').value=f.line;document.getElementById('sh-err').textContent='';
+  let can=false;try{can=!!navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]})}catch(e){}
+  document.getElementById('sh-share').hidden=!can;
+  document.getElementById('sh-dl').className=can?'btn-cancel':'btn-save';
+  shareReturnFocus=document.activeElement;
+  document.getElementById('shareOverlay').classList.remove('hide');
+  drawShare(); m.focus();
+  if(document.fonts) Promise.all(['800 40px "Plus Jakarta Sans"','700 40px "Plus Jakarta Sans"','500 40px "Plus Jakarta Sans"'].map(x=>document.fonts.load(x))).then(drawShare,()=>{});
+}
+function closeShare(){
+  document.getElementById('shareOverlay').classList.add('hide');
+  if(shareReturnFocus&&shareReturnFocus.focus) shareReturnFocus.focus();
+}
+function shareRows(idx,cat){
+  const mf=FY_MONTHS[idx];
+  return DATA.filter(r=>matchMonth(r.d,mf)&&(cat==='All'||r.c===cat)).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.id-b.id);
+}
+function wrapText(x,t,w){
+  const out=[];let l='';
+  t.split(' ').forEach(p=>{const n=l?l+' '+p:p;if(l&&x.measureText(n).width>w){out.push(l);l=p}else l=n});
+  out.push(l);return out;
+}
+function fitFont(x,t,weight,size,w,min){do{x.font=`${weight} ${size}px "Plus Jakarta Sans",sans-serif`}while(x.measureText(t).width>w&&(size-=2)>=min);return size}
+function shareLayout(x,rows,s,w,compact){
+  const nameF=`700 ${30*s}px "Plus Jakarta Sans",sans-serif`, perF=`500 ${23*s}px "Plus Jakarta Sans",sans-serif`;
+  const groups=[];let H=0;
+  rows.forEach(r=>{
+    let g=groups[groups.length-1];
+    if(!g||g.d!==r.d){g={d:r.d,items:[],h:0};groups.push(g)}
+    x.font=nameF;const nl=wrapText(x,r.n,w),nw=x.measureText(nl[nl.length-1]).width;
+    x.font=perF;const pw=x.measureText(r.p).width,inline=nw+18*s+pw<=w,pl=inline?[r.p]:wrapText(x,r.p,w);
+    const h=nl.length*38*s+(inline?0:pl.length*30*s)+(compact?4:8)*s;
+    g.items.push({r,nl,nw,pl,inline,h});g.h+=h;
+  });
+  groups.forEach(g=>{g.box=Math.max(g.h,(compact?44:66)*s)+(compact?10:22)*s;H+=g.box});
+  return{groups,H,nameF,perF};
+}
+function drawShare(){
+  const cv=document.getElementById('shareCanvas'), idx=+document.getElementById('sh-month').value, H=+document.getElementById('sh-size').value, cat=document.getElementById('sh-cat').value, W=1080, M=64;
+  const story=H===1920, firm=getFirm(), [,mo,yr]=FY_MONTHS[idx], rows=shareRows(idx,cat), label=`${MO_FULL[mo-1]} ${yr}`;
+  cv.width=W;cv.height=H;
+  const x=cv.getContext('2d'), font=(w,s)=>`${w} ${s}px "Plus Jakarta Sans",sans-serif`;
+  x.textBaseline='alphabetic';
+  x.fillStyle='#fbfbf0';x.fillRect(0,0,W,H);
+  // Header (stories keep clear of the app's own bar at the top)
+  const top=story?120:44, headH=top+(story?204:180);
+  x.fillStyle='#343506';x.fillRect(0,0,W,headH);
+  x.fillStyle='#ADB11F';x.fillRect(0,headH,W,10);
+  const logo=(px,py,sz)=>{
+    x.save();x.beginPath();x.roundRect?x.roundRect(px,py,sz,sz,sz*.14):x.rect(px,py,sz,sz);x.clip();
+    if(shareLogo.complete&&shareLogo.naturalWidth) x.drawImage(shareLogo,76,66,380,380,px,py,sz,sz); // crop the wide margin so the name stays readable
+    else{x.fillStyle='#ADB11F';x.fillRect(px,py,sz,sz);x.fillStyle='#fff';x.textAlign='center';x.font=`700 ${sz*.17}px serif`;x.fillText('Taxation',px+sz/2,py+sz*.45);x.fillText('Updates',px+sz/2,py+sz*.65);x.textAlign='left'}
+    x.restore();
+  };
+  const lg=firm?0:156, tw=W-2*M-(lg?lg+32:0);
+  if(lg) logo(W-M-lg,top+8,lg);
+  x.fillStyle='#e8e9b8';x.font=font(700,34);x.fillText(cat==='All'?'Tax and compliance due dates':`${cat} due dates`,M,top+42);
+  x.fillStyle='#fff';fitFont(x,label,800,88,tw,50);x.fillText(label,M,top+136);
+  // Footer
+  const footH=firm?(firm.line?220:178):132, footY=H-(story?110:0)-footH;
+  x.fillStyle='#343506';x.fillRect(0,footY,W,H-footY);
+  if(firm){
+    let y=footY+62;
+    x.fillStyle='#fff';fitFont(x,firm.name,800,44,W-2*M,24);x.fillText(firm.name,M,y);
+    if(firm.line){y+=42;x.fillStyle='#e8e9b8';fitFont(x,firm.line,500,28,W-2*M,18);x.fillText(firm.line,M,y)}
+    y+=24;x.fillStyle='#73760f';x.fillRect(M,y,W-2*M,2);
+    logo(M,y+12,64);x.fillStyle='#e8e9b8';x.font=font(700,28);x.fillText('Due dates by taxationupdates.com',M+82,y+54);
+  }else{
+    x.fillStyle='#fff';x.font=font(800,38);x.fillText('taxationupdates.com',M,footY+60);
+    x.fillStyle='#e8e9b8';x.font=font(500,27);x.fillText('CA Mayur J. Sondagar',M,footY+100);
+  }
+  // Notes above the footer
+  const notes=[];
+  if(mo>=7&&mo<=11&&(cat==='All'||cat==='Company Law')) notes.push('ADT-1, AOC-4 and MGT-7 / 7A: due 15, 30 and 60 days from your AGM.');
+  notes.push(`Dates as on ${TODAY.getDate()} ${MO_SHORT[TODAY.getMonth()]} ${TODAY.getFullYear()}. Check for extensions before filing.`);
+  x.fillStyle='#4b4f3a';x.font=font(500,23);
+  notes.forEach((n,i)=>x.fillText(n,M,footY-24-(notes.length-1-i)*32));
+  // Rows: largest size that fits
+  const y0=headH+34, avail=footY-24-notes.length*32-18-y0;
+  if(!rows.length){x.fillStyle='#343506';x.font=font(700,36);x.fillText(`No ${cat} due dates this month`,M,y0+70);}
+  let s,L,compact=false;
+  const tx=k=>M+(compact?142:108)*k;
+  const fit=()=>{s=1.4;do{L=shareLayout(x,rows,s,W-M-tx(s),compact)}while(L.H>avail&&(s-=.02)>.5)};
+  fit();
+  if(s<1){compact=true;fit()} // busy month: one-line date tiles leave room for larger text
+  const gap=L.groups.length>1?Math.min((avail-L.H)/(L.groups.length-1),22):0;
+  let y=y0;
+  L.groups.forEach((g,gi)=>{
+    const d=parseD(g.d), tile=(compact?122:84)*s, th=(compact?44:66)*s;
+    x.fillStyle='#ADB11F';x.beginPath();x.roundRect?x.roundRect(M,y,tile,th,10*s):x.rect(M,y,tile,th);x.fill();
+    const wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()];
+    x.fillStyle='#1f2006';x.textAlign='center';
+    x.font=font(800,(compact?30:34)*s);x.fillText(String(d.getDate()),M+(compact?34*s:tile/2),y+(compact?33:35)*s);
+    x.font=font(700,(compact?20:18)*s);x.fillText(wd,M+(compact?84*s:tile/2),y+(compact?31:56)*s);
+    x.textAlign='left';
+    let iy=y+Math.max(0,(th-g.h)/2);
+    g.items.forEach(it=>{
+      let ly=iy+31*s;
+      x.fillStyle='#1f2006';x.font=L.nameF;
+      it.nl.forEach((t,i)=>{x.fillText(t,tx(s),ly+i*38*s)});
+      ly+=(it.nl.length-1)*38*s;
+      x.fillStyle='#4b4f3a';x.font=L.perF;
+      if(it.inline) x.fillText(it.pl[0],tx(s)+it.nw+18*s,ly);
+      else it.pl.forEach((t,i)=>x.fillText(t,tx(s),ly+(i+1)*30*s));
+      iy+=it.h;
+    });
+    y+=g.box+gap;
+    if(gi<L.groups.length-1){x.fillStyle='#dcdfb0';x.fillRect(tx(s),y-gap/2-(compact?6:12)*s,W-M-tx(s),2)}
+  });
+  cv.dataset.fits=L.H<=avail?'1':'0';cv.dataset.scale=s.toFixed(2);cv.dataset.rows=rows.length;
+  cv.setAttribute('aria-label',`Share image for ${label}: ${rows.length} due dates`+(firm?`, with ${firm.name}`:''));
+}
+function shareFileName(){
+  const [l,,y]=FY_MONTHS[+document.getElementById('sh-month').value], c=document.getElementById('sh-cat').value;
+  return `Due-Dates-${l}-${y}${c==='All'?'':'-'+c.replace(/\W+/g,'-')}.png`;
+}
+function shareBlob(){return new Promise(res=>document.getElementById('shareCanvas').toBlob(res,'image/png'))}
+async function downloadShareImage(){
+  const b=await shareBlob(), a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download=shareFileName();document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+}
+async function shareImage(){
+  const file=new File([await shareBlob()],shareFileName(),{type:'image/png'});
+  try{await navigator.share({files:[file]})}
+  catch(e){if(e.name!=='AbortError') downloadShareImage()}
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&shareIsOpen())closeShare()});
+if(location.hash==='#share') openShare();
 </script>
 <!-- WA MESSAGE SETTINGS MODAL -->
 <div class="add-overlay hide" id="waSettingsOverlay" onclick="if(event.target===this)closeWASettings()">
@@ -2687,6 +2908,13 @@ function saveAndDownloadICS(){
           </div>
         </div>
         <div class="help-item">
+          <div class="help-item-icon">📣</div>
+          <div class="help-item-body">
+            <div class="help-item-label">Share Image &amp; Firm Name</div>
+            <div class="help-item-desc">Click <span class="help-badge">📣 Share image</span>, pick a month and size (WhatsApp Status / Instagram Story, or LinkedIn / Instagram Post), then download or share it. CAs can add their firm name and a second line; it then appears on the image, the PDF export and the month image / PDF exports, with a credit to taxationupdates.com. The image shows statutory dates only: your custom entries and AGM-based dates are never included.</div>
+          </div>
+        </div>
+        <div class="help-item">
           <div class="help-item-icon">💬</div>
           <div class="help-item-body">
             <div class="help-item-label">Month WhatsApp Share</div>
@@ -2924,6 +3152,14 @@ function saveAndDownloadICS(){
             <div class="help-feat-title">.ics Calendar Export with Reminders</div>
             <div class="help-feat-desc">Exports all filtered deadlines as an industry-standard <code>.ics</code> file importable into Google Calendar, Apple Calendar, Outlook, and any RFC 5545-compliant app. Configurable reminder alerts (1–30 days before each deadline). Includes event title, description, period, and source URL for each entry.</div>
             <span class="help-feat-benefit">✓ Import <span class="helpTotalCount">142</span> deadlines into your calendar in under 60 seconds — with automatic reminders</span>
+          </div>
+        </div>
+        <div class="help-feat-card">
+          <div class="help-feat-icon">📣</div>
+          <div class="help-feat-body">
+            <div class="help-feat-title">Monthly Share Image with Your Firm Name</div>
+            <div class="help-feat-desc">Create a ready-to-post image of any month's due dates for WhatsApp Status, LinkedIn or Instagram. CAs can add their firm name to the image and PDF exports.</div>
+            <span class="help-feat-benefit">✓ Send clients a due-date reminder under your firm name in a few taps</span>
           </div>
         </div>
         <div class="help-feat-card">
