@@ -437,7 +437,19 @@ td:last-child{border-right:none}
 .btn-save{background:var(--accent);color:#fff;border:none;padding:8px 20px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;transition:background .13s}
 .btn-save:hover{background:var(--accent-h)}
 
-/* ── SHARE IMAGE + FIRM BRANDING ── */
+/* ── YOUR NAME (BRANDING) ── */
+.brand-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--accent-bg);border:1.5px solid #ADB11F;border-radius:var(--radius);padding:10px 14px;margin-bottom:16px}
+.brand-txt{font-size:13px;line-height:1.5;color:var(--text2);min-width:0;overflow-wrap:anywhere}
+.brand-txt strong{color:var(--text);font-size:14px}
+.brand-btn{background:#ADB11F;color:#1f2006;border:0;border-radius:8px;min-height:40px;padding:8px 16px;font-size:13px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.brand-btn:hover{background:#c0c422}
+.brand-modal .form-group{margin-bottom:12px}
+.brand-modal .btn-save{background:#ADB11F;color:#1f2006;font-weight:700}
+.brand-prev{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px;font-size:13px;line-height:1.6;color:var(--text2);margin-bottom:10px;white-space:pre-line;overflow-wrap:anywhere}
+.brand-now{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;line-height:1.5;color:var(--text2);overflow-wrap:anywhere}
+@media(max-width:640px){.brand-modal .form-inp{font-size:16px}}
+
+/* ── SHARE IMAGE ── */
 .exp-btn.share{background:#ADB11F;border-color:#ADB11F;color:#1f2006;font-weight:700}
 .exp-btn.share:hover{background:#c0c422;border-color:#c0c422;color:#1f2006}
 .add-modal.share-modal{max-width:760px;max-height:92vh;overflow-y:auto}
@@ -447,8 +459,7 @@ td:last-child{border-right:none}
 .share-prev canvas{display:block;max-width:100%;max-height:66vh;border:1px solid var(--border);border-radius:10px}
 .share-ctl{display:flex;flex-direction:column;gap:12px}
 .share-firm{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--border);padding-top:12px}
-.share-firm .form-err{margin-top:0;min-height:0}
-[data-theme="dark"] .share-firm .form-err{color:#f87171}
+[data-theme="dark"] .brand-modal .form-err{color:#f87171}
 .share-note{font-size:12.5px;line-height:1.5;color:var(--muted)}
 .share-link{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 .share-act{display:flex;gap:8px;flex-wrap:wrap;position:sticky;bottom:-18px;background:var(--surface);padding:10px 0 12px}
@@ -917,6 +928,11 @@ a:hover .logo-box::after,a:hover .stn-logo-box::after,.nav-logo:hover .logo-box:
 </div>
 
 <div class="main" id="main-content" tabindex="-1" data-tu-skip-target>
+  <!-- YOUR NAME — one setting for WhatsApp, PDF and images -->
+  <div class="brand-bar">
+    <div class="brand-txt" id="brandTxt"></div>
+    <button class="brand-btn" id="brandBtn" onclick="openBrand()">Add your name</button>
+  </div>
   <div class="stats" id="statsGrid"></div>
 
   <!-- INSIGHT PANELS — always visible, updates with filters -->
@@ -1701,7 +1717,7 @@ Status: ${status}
 
 ${s.closing}
 
-${s.signature}`;
+${waSignature()}`;
   window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
 }
 
@@ -2070,7 +2086,7 @@ function exportCalendarWA(){
   const mLabel=`${MO_FULL[calMonth]} ${calYear}`;
   const cnt=filteredRows.filter(r=>{const d=parseD(r.d);return d.getMonth()===calMonth&&d.getFullYear()===calYear;}).length;
   // Open WA first (synchronous user gesture)
-  const msg=`*Compliance Calendar — ${mLabel}*\n\n${cnt} deadline${cnt!==1?'s':''} for ${mLabel}.\nPlease find the attached calendar.\n\nCA Mayur J. Sondagar\nTaxationUpdates.com`;
+  const msg=`*Compliance Calendar — ${mLabel}*\n\n${cnt} deadline${cnt!==1?'s':''} for ${mLabel}.\nPlease find the attached calendar.\n\n${waSignature()}`;
   window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
   // Then download image
   exportCalendarImage();
@@ -2205,8 +2221,7 @@ function sendMonthWA(mKey, mLabel, type){
 }
 
 function sendMonthWAText(mLabel, count){
-  const firm=getFirm();
-  const msg=`*Compliance Calendar — ${mLabel}*\n\n${count} deadline${count!==1?'s':''} for ${mLabel}.\nPlease find the attached file.\n\n${firm?firm.name+'\nDue dates by TaxationUpdates.com':'CA Mayur J. Sondagar\nTaxationUpdates.com'}`;
+  const msg=`*Compliance Calendar — ${mLabel}*\n\n${count} deadline${count!==1?'s':''} for ${mLabel}.\nPlease find the attached file.\n\n${waSignature()}`;
   window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
 }
 
@@ -2265,7 +2280,7 @@ function copyRow(id, btn){
   if(!r) return;
   const dueFmt=parseD(r.d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
   const dl=daysLeft(r.d);
-  const statusTxt=dl>=0?`Due in ${dl} days`:`Due date passed ${Math.abs(dl)} days ago`;
+  const statusTxt=dl===0?'Due today':dl===1?'Due tomorrow':dl>0?`Due in ${dl} days`:`Due date passed ${Math.abs(dl)} days ago`;
   const text=`${r.n} | ${r.p} | Due Date: ${dueFmt} | ${r.c} | ${statusTxt}`;
   navigator.clipboard.writeText(text).then(()=>{
     btn.textContent='✓';btn.classList.add('copied');
@@ -2345,11 +2360,8 @@ init();
             <option value="All">All categories</option><option>GST</option><option>TDS/TCS</option><option>PF/ESIC</option><option>Income Tax</option><option>Company Law</option>
           </select></div>
         <div class="share-firm">
-          <div class="form-group"><label class="form-label" for="sh-firm">Your name or firm / business name (optional)</label><input class="form-inp" id="sh-firm" maxlength="50" placeholder="e.g. ABC &amp; Associates" autocomplete="organization" oninput="onFirmInput()"/></div>
-          <div class="form-group"><label class="form-label" for="sh-line">Second line (optional)</label><input class="form-inp" id="sh-line" maxlength="60" placeholder="e.g. Tax Consultants, Surat" autocomplete="off" oninput="onFirmInput()"/></div>
-          <div class="form-err" id="sh-err" role="status"></div>
-          <p class="share-note">This name also appears on the PDF and month image exports. It is saved only on this device. <button type="button" class="share-link" onclick="clearFirm()">Remove name</button></p>
-          <p class="share-note">Members of a professional body (such as ICAI, ICSI, ICMAI or a Bar Council): check its publicity rules before posting your name publicly.</p>
+          <div class="form-label">Name on image</div>
+          <div class="brand-now"><span class="brandNow"></span><button type="button" class="brand-btn" onclick="openBrand()">Change name</button></div>
         </div>
         <div class="share-act">
           <button class="btn-save" id="sh-share" onclick="shareImage()" hidden>Share image</button>
@@ -2361,25 +2373,76 @@ init();
 </div>
 <script>
 // ══════════════════════════════════════════════
-//  FIRM BRANDING — optional, stored on this device only
+//  YOUR NAME — one setting (this device only) for WhatsApp, PDF and images
 // ══════════════════════════════════════════════
-const FIRM_KEY='cc_firm_branding';
+const FIRM_KEY='cc_firm_branding', FIRM_CREDIT='Due dates by TaxationUpdates.com';
+const NAME_MAX=50, LINE_MAX=60;
+// The PDF export font has Latin letters only
+const NON_LATIN=/[^\x20-\x7E\u00A0-\u00FF\u2013\u2014\u2018\u2019\u201C\u201D\u2022]/;
 function getFirm(){
   try{const f=JSON.parse(localStorage.getItem(FIRM_KEY));return f&&f.name?{name:String(f.name),line:String(f.line||'')}:null}catch(e){return null}
 }
 function escHTML(s){return String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}
-function onFirmInput(){
-  const name=document.getElementById('sh-firm').value.trim(), line=document.getElementById('sh-line').value.trim(), err=document.getElementById('sh-err');
-  // The PDF export font has Latin letters only
-  if(/[^\x20-\x7E\u00A0-\u00FF\u2013\u2014\u2018\u2019\u201C\u201D\u2022]/.test(name+line)){err.textContent='Please use English letters. Other scripts do not print in the PDF.';return}
-  err.textContent=line&&!name?'Enter a name to show the second line.':'';
-  if(name) localStorage.setItem(FIRM_KEY,JSON.stringify({name,line})); else localStorage.removeItem(FIRM_KEY);
-  drawShare();
+function dropOldSignature(){
+  const w=getWASettings(); if(!('signature' in w)) return;
+  delete w.signature; localStorage.setItem(WA_SETTINGS_KEY,JSON.stringify(w));
 }
-function clearFirm(){
+// Earlier versions kept a separate WhatsApp signature: adopt it as the name when it fits.
+function adoptOldSignature(){
+  const w=getWASettings(), sig=(w.signature||'').trim();
+  if(!sig) return;
+  if(getFirm()||sig===WA_SIGNATURE){ dropOldSignature(); return; }
+  const p=sig.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  if(p.length>2||p[0].length>NAME_MAX||(p[1]||'').length>LINE_MAX||NON_LATIN.test(p.join(''))) return; // kept for WhatsApp until a name is saved
+  localStorage.setItem(FIRM_KEY,JSON.stringify({name:p[0],line:p[1]||''}));
+  dropOldSignature();
+}
+function waSignature(){
+  const f=getFirm();
+  if(f) return f.name+(f.line?'\n'+f.line:'')+'\n\n'+FIRM_CREDIT;
+  return getWASettings().signature||WA_SIGNATURE;
+}
+function renderBrand(){
+  const f=getFirm(), full=f?f.name+(f.line?' · '+f.line:''):'';
+  document.getElementById('brandTxt').innerHTML=f
+    ?`Your name: <strong>${escHTML(full)}</strong><br>Used on WhatsApp messages, PDF and images.`
+    :'<strong>Share these dates under your own name</strong><br>Add it once for WhatsApp messages, PDF and images.';
+  document.getElementById('brandBtn').textContent=f?'Change name':'Add your name';
+  document.querySelectorAll('.brandNow').forEach(e=>{e.textContent=f?full:'CA Mayur J. Sondagar, Taxation Updates'});
+  if(shareIsOpen()) drawShare();
+  if(!document.getElementById('waSettingsOverlay').classList.contains('hide')) updateWAPreview();
+}
+let brandReturnFocus=null;
+function brandIsOpen(){return !document.getElementById('brandOverlay').classList.contains('hide')}
+function openBrand(){
+  const f=getFirm()||{name:'',line:''};
+  document.getElementById('br-name').value=f.name;document.getElementById('br-line').value=f.line;
+  document.getElementById('br-remove').hidden=!f.name;
+  onBrandInput();
+  brandReturnFocus=document.activeElement;
+  document.getElementById('brandOverlay').classList.remove('hide');
+  document.getElementById('br-name').focus();
+}
+function closeBrand(){
+  document.getElementById('brandOverlay').classList.add('hide');
+  if(brandReturnFocus&&brandReturnFocus.focus) brandReturnFocus.focus();
+}
+function brandInput(){return{name:document.getElementById('br-name').value.trim(),line:document.getElementById('br-line').value.trim()}}
+function onBrandInput(){
+  const{name,line}=brandInput();
+  document.getElementById('br-err').textContent=NON_LATIN.test(name+line)?'Please use English letters. Other scripts do not print in the PDF.':'';
+  document.getElementById('br-prev').textContent=(name||'Your name')+'\n'+(line?line+'\n':'')+FIRM_CREDIT;
+}
+function saveBrand(){
+  const{name,line}=brandInput(), err=document.getElementById('br-err');
+  if(!name){err.textContent='Please enter your name or firm / business name.';document.getElementById('br-name').focus();return}
+  if(NON_LATIN.test(name+line)){onBrandInput();return}
+  localStorage.setItem(FIRM_KEY,JSON.stringify({name,line}));
+  dropOldSignature(); renderBrand(); closeBrand();
+}
+function removeBrand(){
   localStorage.removeItem(FIRM_KEY);
-  document.getElementById('sh-firm').value='';document.getElementById('sh-line').value='';document.getElementById('sh-err').textContent='';
-  drawShare();
+  dropOldSignature(); renderBrand(); closeBrand();
 }
 
 // ══════════════════════════════════════════════
@@ -2394,8 +2457,6 @@ function openShare(){
   if(!m.options.length) FY_MONTHS.forEach(([,mo,y],i)=>m.add(new Option(`${MO_FULL[mo-1]} ${y}`,i)));
   const cur=FY_MONTHS.findIndex(([,mo,y])=>mo===REFERENCE_DATE.getMonth()+1&&y===REFERENCE_DATE.getFullYear());
   m.value=state.monthIdx!==null?state.monthIdx:Math.max(cur,0);
-  const f=getFirm()||{name:'',line:''};
-  document.getElementById('sh-firm').value=f.name;document.getElementById('sh-line').value=f.line;document.getElementById('sh-err').textContent='';
   let can=false;try{can=!!navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]})}catch(e){}
   document.getElementById('sh-share').hidden=!can;
   document.getElementById('sh-dl').className=can?'btn-cancel':'btn-save';
@@ -2523,7 +2584,6 @@ async function shareImage(){
   catch(e){if(e.name!=='AbortError') downloadShareImage()}
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&shareIsOpen())closeShare()});
-if(location.hash==='#share') openShare();
 </script>
 <!-- WA MESSAGE SETTINGS MODAL -->
 <div class="add-overlay hide" id="waSettingsOverlay" onclick="if(event.target===this)closeWASettings()">
@@ -2540,11 +2600,11 @@ if(location.hash==='#share') openShare();
         <input class="form-inp" id="wa-closing" placeholder="Kindly ensure timely compliance." autocomplete="off"/>
       </div>
       <div class="form-group">
-        <label class="form-label">Signature</label>
-        <textarea class="form-inp" id="wa-signature" rows="3" placeholder="CA Mayur J. Sondagar&#10;Taxation Updates" style="resize:vertical;font-family:inherit"></textarea>
+        <div class="form-label">Your name at the end</div>
+        <div class="brand-now"><span class="brandNow"></span><button type="button" class="brand-btn" onclick="openBrand()">Change name</button></div>
       </div>
     </div>
-    <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.7" id="waPreview"></div>
+    <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.7;overflow-wrap:anywhere" id="waPreview"></div>
     <div class="form-footer">
       <button class="btn-cancel" onclick="resetWASettings()">↺ Reset to Default</button>
       <button class="btn-cancel" onclick="closeWASettings()">Cancel</button>
@@ -2561,43 +2621,67 @@ function getWASettings(){
 }
 const WA_DEFAULTS={
   greeting:'Dear Client,',
-  closing:'Kindly ensure timely compliance.',
-  signature:'CA Mayur J. Sondagar\nTaxation Updates'
+  closing:'Kindly ensure timely compliance.'
 };
+const WA_SIGNATURE='CA Mayur J. Sondagar\nTaxation Updates';
 function openWASettings(){
   const s={...WA_DEFAULTS,...getWASettings()};
   document.getElementById('wa-greeting').value=s.greeting;
   document.getElementById('wa-closing').value=s.closing;
-  document.getElementById('wa-signature').value=s.signature;
   updateWAPreview();
   document.getElementById('waSettingsOverlay').classList.remove('hide');
 }
 function closeWASettings(){document.getElementById('waSettingsOverlay').classList.add('hide')}
 function saveWASettings(){
   localStorage.setItem(WA_SETTINGS_KEY,JSON.stringify({
+    ...getWASettings(),
     greeting:document.getElementById('wa-greeting').value.trim()||WA_DEFAULTS.greeting,
-    closing:document.getElementById('wa-closing').value.trim()||WA_DEFAULTS.closing,
-    signature:document.getElementById('wa-signature').value.trim()||WA_DEFAULTS.signature
+    closing:document.getElementById('wa-closing').value.trim()||WA_DEFAULTS.closing
   }));
   closeWASettings();
 }
 function resetWASettings(){
   document.getElementById('wa-greeting').value=WA_DEFAULTS.greeting;
   document.getElementById('wa-closing').value=WA_DEFAULTS.closing;
-  document.getElementById('wa-signature').value=WA_DEFAULTS.signature;
-  localStorage.removeItem(WA_SETTINGS_KEY);
+  const sig=getWASettings().signature;
+  if(sig) localStorage.setItem(WA_SETTINGS_KEY,JSON.stringify({signature:sig})); else localStorage.removeItem(WA_SETTINGS_KEY);
   updateWAPreview();
 }
 function updateWAPreview(){
   const g=document.getElementById('wa-greeting').value||WA_DEFAULTS.greeting;
   const c=document.getElementById('wa-closing').value||WA_DEFAULTS.closing;
-  const s=document.getElementById('wa-signature').value||WA_DEFAULTS.signature;
   document.getElementById('waPreview').innerHTML=
-    `<strong>Preview:</strong><br>${g}<br><br>This is a gentle reminder for the following compliance:<br><br><strong>[Compliance Name]</strong><br>Period: [Period]<br>Due Date: <strong>[Date]</strong><br>Status: [Status]<br><br>${c}<br><br>${s.replace(/\n/g,'<br>')}`;
+    `<strong>Preview:</strong><br>${escHTML(g)}<br><br>This is a gentle reminder for the following compliance:<br><br><strong>[Compliance Name]</strong><br>Period: [Period]<br>Due Date: <strong>[Date]</strong><br>Status: [Status]<br><br>${escHTML(c)}<br><br>${escHTML(waSignature()).replace(/\n/g,'<br>')}`;
 }
-['wa-greeting','wa-closing','wa-signature'].forEach(id=>{
+['wa-greeting','wa-closing'].forEach(id=>{
   document.getElementById(id)?.addEventListener('input',updateWAPreview);
 });
+</script>
+
+<!-- YOUR NAME MODAL -->
+<div class="add-overlay hide" id="brandOverlay" onclick="if(event.target===this)closeBrand()">
+  <form class="add-modal brand-modal" role="dialog" aria-modal="true" aria-labelledby="brandTitle" onsubmit="event.preventDefault();saveBrand()">
+    <div class="share-hd"><h3 id="brandTitle">Your name on messages, PDF and images</h3><button type="button" class="help-close" onclick="closeBrand()" aria-label="Close">✕</button></div>
+    <div class="form-group"><label class="form-label" for="br-name">Your name or firm / business name</label><input class="form-inp" id="br-name" maxlength="50" placeholder="e.g. ABC &amp; Associates" autocomplete="organization" oninput="onBrandInput()"/></div>
+    <div class="form-group"><label class="form-label" for="br-line">Second line (optional)</label><input class="form-inp" id="br-line" maxlength="60" placeholder="e.g. Tax Consultants, Surat" autocomplete="off" oninput="onBrandInput()"/></div>
+    <div class="form-label" style="margin-bottom:4px">How it will appear</div>
+    <div class="brand-prev" id="br-prev"></div>
+    <div class="form-err" id="br-err" role="status" style="margin:0 0 6px"></div>
+    <p class="share-note">Saved only on this device. Members of a professional body (such as ICAI, ICSI, ICMAI or a Bar Council): check its publicity rules before posting your name publicly.</p>
+    <div class="form-footer">
+      <button type="button" class="btn-cancel" id="br-remove" onclick="removeBrand()">Remove name</button>
+      <button type="button" class="btn-cancel" onclick="closeBrand()">Cancel</button>
+      <button type="submit" class="btn-save">Save name</button>
+    </div>
+  </form>
+</div>
+<script>
+// Escape closes only this window when it is open on top of another
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&brandIsOpen()){e.stopImmediatePropagation();closeBrand()}},true);
+adoptOldSignature();
+renderBrand();
+if(location.hash==='#share') openShare();
+if(location.hash==='#my-name') openBrand();
 </script>
 <script src="/wa-init.js" defer></script>
 
@@ -2865,7 +2949,7 @@ function saveAndDownloadICS(){
           <div class="help-item-icon">💬</div>
           <div class="help-item-body">
             <div class="help-item-label">WhatsApp Reminder</div>
-            <div class="help-item-desc">Click <span class="help-badge" style="color:#25d366">WA</span> on any row to open WhatsApp Web (or the app on mobile) with a pre-filled reminder message. The message includes your customised greeting, closing, and signature. <strong>You must select a contact manually</strong> in WhatsApp — this tool cannot auto-send.</div>
+            <div class="help-item-desc">Click <span class="help-badge" style="color:#25d366">WA</span> on any row to open WhatsApp Web (or the app on mobile) with a pre-filled reminder message. The message includes your opening line, closing line and your name. <strong>You must select a contact manually</strong> in WhatsApp — this tool cannot auto-send.</div>
           </div>
         </div>
         <div class="help-item">
@@ -2908,10 +2992,17 @@ function saveAndDownloadICS(){
           </div>
         </div>
         <div class="help-item">
+          <div class="help-item-icon">🏷</div>
+          <div class="help-item-body">
+            <div class="help-item-label">Add Your Name</div>
+            <div class="help-item-desc">Click <span class="help-badge">Add your name</span> at the top of the page. Enter your name, firm or business name and an optional second line once. It is then used in WhatsApp messages, the PDF, the month image / PDF and the share image, with a credit to taxationupdates.com.</div>
+          </div>
+        </div>
+        <div class="help-item">
           <div class="help-item-icon">📣</div>
           <div class="help-item-body">
             <div class="help-item-label">Share Image &amp; Your Name</div>
-            <div class="help-item-desc">Click <span class="help-badge">📣 Share image</span>, pick a month and size (WhatsApp Status / Instagram Story, or LinkedIn / Instagram Post), then download or share it. You can add your own name, firm or business name and a second line; it then appears on the image, the PDF export and the month image / PDF exports, with a credit to taxationupdates.com. The image shows statutory dates only: your custom entries and AGM-based dates are never included.</div>
+            <div class="help-item-desc">Click <span class="help-badge">📣 Share image</span>, pick a month and size (WhatsApp Status / Instagram Story, or LinkedIn / Instagram Post), then download or share it. The image shows statutory dates only: your custom entries and AGM-based dates are never included.</div>
           </div>
         </div>
         <div class="help-item">
@@ -2929,7 +3020,7 @@ function saveAndDownloadICS(){
           <div class="help-item-icon">✎</div>
           <div class="help-item-body">
             <div class="help-item-label">Customise WhatsApp Message</div>
-            <div class="help-item-desc">Click <span class="help-badge">✎ WA Message</span> in the category filter row. Edit the <strong>Opening Line</strong> (e.g., "Dear Client,"), <strong>Closing Line</strong> (e.g., "Kindly ensure timely compliance."), and <strong>Signature</strong>. A live preview is shown. Click <strong>Save</strong> — settings persist across sessions. Click <strong>↺ Reset to Default</strong> to restore original text.</div>
+            <div class="help-item-desc">Click <span class="help-badge">✎ WA Message</span> in the category filter row. Edit the <strong>Opening Line</strong> (e.g., "Dear Client,"), <strong>Closing Line</strong> (e.g., "Kindly ensure timely compliance."). The name at the end comes from <strong>Add your name</strong> at the top of the page. A live preview is shown. Click <strong>Save</strong> — settings persist across sessions. Click <strong>↺ Reset to Default</strong> to restore original text.</div>
           </div>
         </div>
         <div class="help-item">
@@ -3106,7 +3197,7 @@ function saveAndDownloadICS(){
           <div class="help-feat-icon">✎</div>
           <div class="help-feat-body">
             <div class="help-feat-title">WhatsApp Message Customiser</div>
-            <div class="help-feat-desc">Personalise the opening line, closing line, and signature used in all WhatsApp reminders. Live preview shown as you type. Settings saved in browser and applied to all future sends automatically.</div>
+            <div class="help-feat-desc">Personalise the opening and closing lines used in WhatsApp reminders. Your name comes from <strong>Add your name</strong>. Live preview shown as you type. Settings saved in browser and applied to all future sends automatically.</div>
             <span class="help-feat-benefit">✓ Professional, branded client communication with zero extra effort</span>
           </div>
         </div>
