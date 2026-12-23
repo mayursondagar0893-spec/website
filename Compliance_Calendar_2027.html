@@ -961,7 +961,7 @@ a:hover .logo-box::after,a:hover .stn-logo-box::after,.nav-logo:hover .logo-box:
         <input type="checkbox" id="sepToggle" checked onchange="renderCurrentView()"/>
         Month separators
       </label>
-      <button class="exp-btn share" onclick="openShare()" title="Create a due-date image for WhatsApp Status, LinkedIn or Instagram — add your firm name">📣 Share image</button>
+      <button class="exp-btn share" onclick="openShare()" title="Create a due-date image for WhatsApp Status, LinkedIn or Instagram — add your own name or firm name">📣 Share image</button>
       <button class="exp-btn" onclick="exportExcel()">⬇ Excel</button>
       <button class="exp-btn pdf" onclick="exportPDF()">⬇ PDF</button>
       <button class="exp-btn ics ics-settings-btn" onclick="openCalSettings()" title="Configure reminder settings &amp; download .ics — import into Google Calendar, Outlook, Apple Calendar">📅 .ics <span class="ics-gear-badge">⚙</span></button>
@@ -2345,11 +2345,11 @@ init();
             <option value="All">All categories</option><option>GST</option><option>TDS/TCS</option><option>PF/ESIC</option><option>Income Tax</option><option>Company Law</option>
           </select></div>
         <div class="share-firm">
-          <div class="form-group"><label class="form-label" for="sh-firm">Your firm name (optional)</label><input class="form-inp" id="sh-firm" maxlength="50" placeholder="e.g. ABC &amp; Associates" autocomplete="organization" oninput="onFirmInput()"/></div>
-          <div class="form-group"><label class="form-label" for="sh-line">Second line (optional)</label><input class="form-inp" id="sh-line" maxlength="60" placeholder="e.g. Chartered Accountants, Surat" autocomplete="off" oninput="onFirmInput()"/></div>
+          <div class="form-group"><label class="form-label" for="sh-firm">Your name or firm / business name (optional)</label><input class="form-inp" id="sh-firm" maxlength="50" placeholder="e.g. ABC &amp; Associates" autocomplete="organization" oninput="onFirmInput()"/></div>
+          <div class="form-group"><label class="form-label" for="sh-line">Second line (optional)</label><input class="form-inp" id="sh-line" maxlength="60" placeholder="e.g. Tax Consultants, Surat" autocomplete="off" oninput="onFirmInput()"/></div>
           <div class="form-err" id="sh-err" role="status"></div>
-          <p class="share-note">Your firm name also appears on the PDF and month image exports. It is saved only on this device. <button type="button" class="share-link" onclick="clearFirm()">Remove firm name</button></p>
-          <p class="share-note">Chartered Accountants: follow the ICAI Code of Ethics before posting your firm name publicly.</p>
+          <p class="share-note">This name also appears on the PDF and month image exports. It is saved only on this device. <button type="button" class="share-link" onclick="clearFirm()">Remove name</button></p>
+          <p class="share-note">Members of a professional body (such as ICAI, ICSI, ICMAI or a Bar Council): check its publicity rules before posting your name publicly.</p>
         </div>
         <div class="share-act">
           <button class="btn-save" id="sh-share" onclick="shareImage()" hidden>Share image</button>
@@ -2372,7 +2372,7 @@ function onFirmInput(){
   const name=document.getElementById('sh-firm').value.trim(), line=document.getElementById('sh-line').value.trim(), err=document.getElementById('sh-err');
   // The PDF export font has Latin letters only
   if(/[^\x20-\x7E\u00A0-\u00FF\u2013\u2014\u2018\u2019\u201C\u201D\u2022]/.test(name+line)){err.textContent='Please use English letters. Other scripts do not print in the PDF.';return}
-  err.textContent=line&&!name?'Enter a firm name to show the second line.':'';
+  err.textContent=line&&!name?'Enter a name to show the second line.':'';
   if(name) localStorage.setItem(FIRM_KEY,JSON.stringify({name,line})); else localStorage.removeItem(FIRM_KEY);
   drawShare();
 }
@@ -2910,8 +2910,8 @@ function saveAndDownloadICS(){
         <div class="help-item">
           <div class="help-item-icon">📣</div>
           <div class="help-item-body">
-            <div class="help-item-label">Share Image &amp; Firm Name</div>
-            <div class="help-item-desc">Click <span class="help-badge">📣 Share image</span>, pick a month and size (WhatsApp Status / Instagram Story, or LinkedIn / Instagram Post), then download or share it. CAs can add their firm name and a second line; it then appears on the image, the PDF export and the month image / PDF exports, with a credit to taxationupdates.com. The image shows statutory dates only: your custom entries and AGM-based dates are never included.</div>
+            <div class="help-item-label">Share Image &amp; Your Name</div>
+            <div class="help-item-desc">Click <span class="help-badge">📣 Share image</span>, pick a month and size (WhatsApp Status / Instagram Story, or LinkedIn / Instagram Post), then download or share it. You can add your own name, firm or business name and a second line; it then appears on the image, the PDF export and the month image / PDF exports, with a credit to taxationupdates.com. The image shows statutory dates only: your custom entries and AGM-based dates are never included.</div>
           </div>
         </div>
         <div class="help-item">
@@ -3157,9 +3157,9 @@ function saveAndDownloadICS(){
         <div class="help-feat-card">
           <div class="help-feat-icon">📣</div>
           <div class="help-feat-body">
-            <div class="help-feat-title">Monthly Share Image with Your Firm Name</div>
-            <div class="help-feat-desc">Create a ready-to-post image of any month's due dates for WhatsApp Status, LinkedIn or Instagram. CAs can add their firm name to the image and PDF exports.</div>
-            <span class="help-feat-benefit">✓ Send clients a due-date reminder under your firm name in a few taps</span>
+            <div class="help-feat-title">Monthly Share Image with Your Name</div>
+            <div class="help-feat-desc">Create a ready-to-post image of any month's due dates for WhatsApp Status, LinkedIn or Instagram. Add your own name, firm or business name to the image and PDF exports.</div>
+            <span class="help-feat-benefit">✓ Send clients or your team a due-date reminder under your own name in a few taps</span>
           </div>
         </div>
         <div class="help-feat-card">
