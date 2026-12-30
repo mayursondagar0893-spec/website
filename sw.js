@@ -4,7 +4,7 @@
    Strategy: Cache-first for static assets, Network-first for HTML.
 ═══════════════════════════════════════════════════════════════ */
 
-const CACHE_NAME = 'taxationupdates-v16';
+const CACHE_NAME = 'taxationupdates-v17';
 
 const PRECACHE_URLS = [
   '/',
@@ -21,7 +21,7 @@ const PRECACHE_URLS = [
   '/icons/logo.svg',
   '/manifest.json',
   '/challan-parser.js',
-  '/compliance-data.js?v=2027',
+  '/compliance-data.js?v=2027b',
   '/tu-tabbar.js',
   '/Compliance_Calendar_2027.html',
   '/tds-data.js',

@@ -3,7 +3,7 @@
  * Row shape: {id, d:'YYYY-MM-DD', n:name, p:period, c:category}.
  * ROC forms that run from the AGM have no fixed date: they live in AGM_RULES and are dated only
  * after the user enters the company's AGM date.
- * Pages load this file as /compliance-data.js?v=2027 (same URL in sw.js) so an older cached copy is
+ * Pages load this file as /compliance-data.js?v=2027b (same URL in sw.js) so an older cached copy is
  * never mixed with a newer page. Change the ?v= value everywhere when the data changes.
  * Loaded as a classic <script> in the browser; require()'d by Vitest.
  */
@@ -22,6 +22,8 @@ var COMPLIANCE_DATA = [
   {id:11, d:'2027-01-31', n:'QRMP Election Window closes', p:'Q4 FY 2026-27 (opt-in/out window: 1 Nov–31 Jan)', c:'GST'},
   {id:12, d:'2027-01-31', n:'TDS/TCS Return Q3', p:'TY 2026-27', c:'TDS/TCS'},
   {id:13, d:'2027-01-31', n:'MGT-7 / 7A – Annual Return', p:'FY 2025-26 (last date without additional fee)', c:'Company Law'},
+  // MCA General Circular 07/2026 dated 30-12-2026: fee waiver only; the s.137 due date (30 days from AGM) is unchanged
+  {id:143, d:'2027-01-31', n:'AOC-4 – Financial Statements', p:'FY 2025-26 (last date without additional fee)', c:'Company Law'},
   // ── FEBRUARY 2027 ──
   {id:14, d:'2027-02-07', n:'TDS/TCS Payment', p:'January 2027', c:'TDS/TCS'},
   {id:15, d:'2027-02-10', n:'GSTR 7 / GSTR 8', p:'January 2027', c:'GST'},
@@ -177,7 +179,6 @@ var COMPLIANCE_DEC_2026 = [
   {id:-4, d:'2026-12-25', n:'GST PMT-06 (QRMP)',            p:'November 2026',                                c:'GST'},
   {id:-3, d:'2026-12-31', n:'Belated ITR',                  p:'AY 2026-27',                                   c:'Income Tax'},
   {id:-2, d:'2026-12-31', n:'GSTR 9 / GSTR 9C',             p:'FY 2025-26',                                   c:'GST'},
-  {id:-1, d:'2026-12-31', n:'AOC-4 – Financial Statements', p:'FY 2025-26 (last date without additional fee)', c:'Company Law'},
 ];
 
 /* Next `count` deadlines on or after `today` (Date or 'YYYY-MM-DD'), soonest first. */

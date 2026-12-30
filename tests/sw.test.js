@@ -61,7 +61,7 @@ describe('PRECACHE_URLS — required assets', () => {
     '/icons/icon-192.png',
     '/icons/icon-512.png',
     '/manifest.json',
-    '/compliance-data.js?v=2027',
+    '/compliance-data.js?v=2027b',
     '/tu-tabbar.js',
     '/tds-data.js',
     '/ask-engine.js',
