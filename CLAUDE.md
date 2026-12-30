@@ -63,7 +63,7 @@ Each HTML tool is fully self-contained: its CSS lives in `<style>` tags and its 
 | `challan-parser.js` | PDF challan parsing (ITNS 280/280N/281/281N/282/283) — used by the challan tool and unit tests | **Yes** — listed in `PRECACHE_URLS` |
 | `contact-form.js` | Contact form validation + WhatsApp URL builders — used by `index.html` and tests | No |
 | `prompt-filter.js` | Filter/sort/bookmark, placeholder fill, output options and recent-prompts helpers for the prompt library — used by `CA-Prompt-Library.html` and tests | No |
-| `compliance-data.js` | Calendar-year 2027 due-date rows (`COMPLIANCE_DATA`), AGM-based ROC rules (`AGM_RULES` — dated only after the user enters an AGM date; never assume one) + `upcomingDeadlines()`. Loaded as `/compliance-data.js?v=2027`; change `?v=` in both pages, `sw.js` and its test when the data changes — the **only** copy of the calendar data; used by `Compliance_Calendar_2027.html` (`const DATA = COMPLIANCE_DATA`) and the homepage "Due next" card | **Yes** |
+| `compliance-data.js` | Calendar-year 2027 due-date rows (`COMPLIANCE_DATA`), AGM-based ROC rules (`AGM_RULES` — dated only after the user enters an AGM date; never assume one) + `upcomingDeadlines()`. Loaded as `/compliance-data.js?v=2027b`; change `?v=` in both pages, `sw.js` and its test when the data changes — the **only** copy of the calendar data; used by `Compliance_Calendar_2027.html` (`const DATA = COMPLIANCE_DATA`) and the homepage "Due next" card | **Yes** |
 | `tu-tabbar.js` | Mobile bottom tab bar (Home · Tools · Tax Check · Calendar · Contact), ≤768px only. Also injects the top page-loading bar (`.tu-loadbar`, all widths). Self-injects its CSS + markup; loaded on **every page** with `<script src="/tu-tabbar.js" defer></script>` before `</body>` | **Yes** |
 | `tds-data.js` | TDS/TCS section-code rows (`TDS_DATA`) — the **only** copy; used by `TDS-SECTION-CODE.html` (`const ALL_DATA = TDS_DATA`) and the ask box | **Yes** |
 | `ask-engine.js` | Homepage ask box: `ask()` answers from site data only (no AI, no network), plus `newRegimeTax()` and `SECTION_MAP` (from the published section-comparison PDF) | **Yes** |
@@ -87,11 +87,11 @@ Placement is flexible — the theme init can appear either:
 Both are valid as long as the `localStorage` key is `'theme'` and the attribute is `data-theme`.
 
 ### PWA / Service Worker
-`sw.js` pre-caches tool pages for offline use. Current `CACHE_NAME`: **`taxationupdates-v16`**.  
+`sw.js` pre-caches tool pages for offline use. Current `CACHE_NAME`: **`taxationupdates-v17`**.  
 Strategy: network-first for HTML, cache-first for everything else (same-origin only).  
 Bump the version number whenever you add/rename a cached file. The script `add-tool.sh` does this automatically.
 
-Current `PRECACHE_URLS` (as of `taxationupdates-v16`):
+Current `PRECACHE_URLS` (as of `taxationupdates-v17`):
 ```
 /                                       /index.html
 /TDS-SECTION-CODE.html                  /CA-Prompt-Library.html
@@ -102,7 +102,7 @@ Current `PRECACHE_URLS` (as of `taxationupdates-v16`):
 /challan-parser.js                      /Compliance_Calendar_2027.html
 /FORM-10-IEA-REFERENCE.html             /INCOME-TAX-CALCULATOR-FY2526-FY2627.html
 /KNOWLEDGE-HUB.html                     /icons/logo.svg
-/compliance-data.js?v=2027              /tu-tabbar.js
+/compliance-data.js?v=2027b             /tu-tabbar.js
 /tds-data.js                            /ask-engine.js
 ```
 

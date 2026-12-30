@@ -11,8 +11,8 @@ const { COMPLIANCE_DATA, AGM_RULES, COMPLIANCE_DEC_2026, upcomingDeadlines, isoD
 const CATEGORIES = ['GST', 'TDS/TCS', 'PF/ESIC', 'Income Tax', 'Company Law', 'Other'];
 
 describe('COMPLIANCE_DATA — shape', () => {
-  it('has the 142 rows for 2027', () => {
-    expect(COMPLIANCE_DATA.length).toBe(142);
+  it('has the 143 rows for 2027', () => {
+    expect(COMPLIANCE_DATA.length).toBe(143);
   });
 
   it('has unique ids', () => {
@@ -61,14 +61,18 @@ describe('upcomingDeadlines', () => {
   });
 
   it('has no guessed ROC dates — AGM-based forms live in AGM_RULES', () => {
+    // Only exception: AOC-4 for FY 2025-26, a fixed date given by MCA General Circular 07/2026
     const fixed = COMPLIANCE_DATA.filter(r => /^(AGM|ADT-1|AOC-4)/.test(r.n));
-    expect(fixed).toEqual([]);
+    expect(fixed.map(r => [r.d, r.n, r.p])).toEqual([
+      ['2027-01-31', 'AOC-4 – Financial Statements', 'FY 2025-26 (last date without additional fee)'],
+    ]);
+    expect(COMPLIANCE_DEC_2026.some(r => /^AOC-4/.test(r.n))).toBe(false);
     expect(AGM_RULES.map(r => r.days)).toEqual([0, 15, 30, 60]);
   });
 
   it('shows the remaining December 2026 rows first on the homepage card', () => {
-    const rows = upcomingDeadlines(COMPLIANCE_DEC_2026.concat(COMPLIANCE_DATA), '2026-12-31', 4);
-    expect(rows.map(r => r.d)).toEqual(['2026-12-31', '2026-12-31', '2026-12-31', '2027-01-07']);
+    const rows = upcomingDeadlines(COMPLIANCE_DEC_2026.concat(COMPLIANCE_DATA), '2026-12-31', 3);
+    expect(rows.map(r => r.d)).toEqual(['2026-12-31', '2026-12-31', '2027-01-07']);
   });
 
   it('returns [] after the last 2027 date', () => {
