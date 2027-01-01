@@ -89,7 +89,7 @@ Both are valid as long as the `localStorage` key is `'theme'` and the attribute 
 ### PWA / Service Worker
 `sw.js` pre-caches tool pages for offline use. Current `CACHE_NAME`: **`taxationupdates-v17`**.  
 Strategy: network-first for HTML, cache-first for everything else (same-origin only).  
-Bump the version number whenever you add/rename a cached file. The script `add-tool.sh` does this automatically.
+Bump the version number whenever you add, rename **or edit** a precached non-HTML file (`tds-data.js`, `ask-engine.js`, `tu-tabbar.js`, `challan-parser.js`, icons …): these are cache-first, so returning visitors keep the old copy until `CACHE_NAME` changes. Other same-origin assets (`wa-init.js`, `contact-form.js`, `prompt-filter.js`, `brand-icons.css`, images) are cached on first use, so the same applies to them. HTML-only edits need no bump. `add-tool.sh` bumps it only when adding a tool. `tests/sw.test.js` has its own list of precached URLs; keep it in step.
 
 Current `PRECACHE_URLS` (as of `taxationupdates-v17`):
 ```
@@ -105,6 +105,14 @@ Current `PRECACHE_URLS` (as of `taxationupdates-v17`):
 /compliance-data.js?v=2027b             /tu-tabbar.js
 /tds-data.js                            /ask-engine.js
 ```
+
+### Updating the compliance calendar data
+1. Edit `COMPLIANCE_DATA` in `compliance-data.js` with a new unique `id`; put the source (circular/notification number and date) in a comment above the row.
+2. Keep AGM-based ROC forms in `AGM_RULES`. A fixed ROC date is allowed only where the MCA has notified one, e.g. AOC-4 for FY 2025-26 on 31-01-2027 (MCA General Circular 07/2026: additional-fee waiver only, the s.137 due date is unchanged).
+3. Change `?v=` in `index.html`, `Compliance_Calendar_2027.html`, `sw.js`, `tests/sw.test.js` and this file, and bump `CACHE_NAME`.
+4. Update the row count and any fixed-date expectations in `tests/compliance-data.test.js`, then run `npm test`.
+
+`COMPLIANCE_DEC_2026` holds leftover December 2026 rows for the homepage "Due next" card and ask box only. All its dates have passed from 1 January 2027; to remove it, also edit both uses in `index.html`, the export and the test.
 
 ### Other static files
 | Path | Purpose |
@@ -141,6 +149,7 @@ Article files (PDF/JPEG) live in `/articles/` and are served directly by GitHub 
 - **Smart Tax Check** (`#tax-check`): live New Regime estimate, 3D slab chart and ready-reckoner table. Slabs, ₹75,000 standard deduction, the s.87A/s.156 rebate (₹60,000 up to ₹12 L, with marginal relief) and 4% cess must stay in sync with `INCOME-TAX-CALCULATOR-FY2526-FY2627.html` (`NR`, `rebN`). Surcharge (10% / 15% / 25% with marginal relief at ₹50 L / ₹1 Cr / ₹2 Cr) mirrors `srN` / `mrN` in the calculator for normal-rate income. It deliberately excludes special-rate income (s.111A/112A), the Old Regime and non-individuals.
 - **Ask a Tax Question** (`#ask`, directly under the hero; `ask-engine.js`): order of attempts is due dates → TDS code/section → TDS by kind of payment → GST at a rate the user gives → New Regime tax → form name → matching tools → "no answer". It must refuse rather than guess (Old Regime amounts, capital gains, companies, non-residents, other years). The "What you can ask" and "Not covered" text must match what the engine does. Never send the question text to analytics. If a limit or rate changes, edit `tds-data.js` and `TDS_CALC` together (a test compares them). `newRegimeTax()` must match the Smart Tax Check and the calculator.
 - **Calculator hand-off:** ask-box links use `#salary=N` / `#income=N`; the calculator reads and removes the hash before analytics loads.
+- **Section menus:** the desktop menu (`#nav-links`), phone section tabs (`#section-tabs`) and drawer (`#drawer`) list the same sections in the same order. Change all three together.
 - **Command palette** (`#cmdk`, Ctrl/⌘+K or `/`): edit the `ITEMS` array when adding a tool, section or article.
 - **Look:** the owner reviewed and rejected a full homepage redesign. Keep the existing olive/3D look and add to it.
 
@@ -153,6 +162,17 @@ A finished browser-only tool (page, engine, tests) was removed at the owner's re
 - **Homepage:** the hamburger/drawer is hidden ≤768px (tab bar + section tabs replace it). The "Due next" card (`#due-next`) shows the next 3 rows of `compliance-data.js`.
 - **TDS Codes & IT Calculator phones:** `.site-topnav` is hidden ≤768px; page actions live in a "⋯" menu (`#tuMore`). TDS has quick chips (`#tuQuick`) that drive the existing `.typebtn` / `toggleFavFilter()` controls and a Filters toggle (`body.tu-filters-open`). The calculator's result card (`#tuVerdict`) and lakh/crore hints (`.tu-lakh`) mirror `n-total`/`o-total` by wrapping `calc()`, and carry `data-html2canvas-ignore` so PDF/JPEG exports are unchanged.
 - **Calculator regime colours:** New = brand olive `#ADB11F`, Old = amber `#EE9A3A`, both with dark ink `#1f2006` text (the old Excel green/orange with white text failed WCAG AA).
+
+### Saved user data (`localStorage`)
+Live users have data under these keys. Do not rename one without migrating the old value.
+
+| Page | Keys |
+|---|---|
+| All pages | `theme` |
+| Compliance Calendar | `cc_2027_custom` (custom entries; imports 2027 rows from the old `cc_fy2627_custom`), `cc_agm_date_2027`, `cc_firm_branding`, `cc_wa_settings`, `cc_cal_settings` |
+| CA Prompt Library | `cpl_data` (default + custom prompts), `cpl_bm` (bookmarks), `cpl_recent`, `cpl_ver` |
+| TDS Codes | `tds_favs_v1` |
+| IT Calculator | `itc-tab` |
 
 ### Calendar share image & firm branding (Compliance_Calendar_2027.html)
 - **📣 Share image** (`openShare()`, also opened by `#share` in the URL) draws a 1080×1920 or 1080×1350 PNG directly on `<canvas>` (no html2canvas). `shareRows()` uses `DATA` only: never add custom entries or a company's AGM dates, because the image is posted publicly.
@@ -191,7 +211,7 @@ Each page has a `<style id="tu-a11y">` block immediately before `</head>` and on
 | `CA-Prompt-Library.html` | CA Prompt Library |
 | `INCOME-TAX-CHALLAN-TO-EXCEL.html` | Income Tax Challan to Excel |
 | `Compliance_Calendar_2027.html` | Compliance Calendar 2027 (Jan–Dec) |
-| `Compliance_Calendar_FY2627.html` | Redirect to `Compliance_Calendar_2027.html` (old address; not in the sitemap or cache) |
+| `Compliance_Calendar_FY2627.html` | Redirect to `Compliance_Calendar_2027.html` (old address; not in the sitemap or cache. Bare redirect: the "every page" rules for theme, tab bar and `tu-a11y` do not apply) |
 | `FORM-10-IEA-REFERENCE.html` | Form 10-IEA Reference |
 | `INCOME-TAX-CALCULATOR-FY2526-FY2627.html` | Income Tax Calculator FY 2025-26 & FY 2026-27 |
 | `KNOWLEDGE-HUB.html` | Knowledge Hub (curated GST & Income Tax links by author; edit the `AUTHORS` array to add links) |
@@ -331,7 +351,7 @@ This is optional but recommended for tools. `index.html` uses `Person` + `WebSit
 - **`brand-icons.css` path.** All pages reference it as `/brand-icons.css` (absolute). Do not rename or relocate.
 - **Google Analytics.** Do not remove or change `G-YC101DVMH7`.
 - **`localStorage` key `'theme'`.** Used by live users. Do not rename.
-- **Service Worker cache.** Renaming/moving any file in `PRECACHE_URLS` requires updating `sw.js` and bumping `CACHE_NAME`.
+- **Service Worker cache.** Renaming/moving any file in `PRECACHE_URLS` requires updating `sw.js` and bumping `CACHE_NAME`; editing a cached JS/CSS/image file also requires the bump.
 
 ---
 
